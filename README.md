@@ -8,7 +8,8 @@
 <!-- after publishing: <img alt="Stars" src="https://img.shields.io/github/stars/OWNER/omninvent-open?style=flat"> -->
 </p>
 
-<p align="center"><a href="https://omninvent.github.io/omninvent-open/"><img src="docs/assets/film/teaser.gif" alt="Omninvent Open: a device taken apart and brought to life" width="100%"></a></p>
+<p align="center"><a href="https://omninvent.github.io/omninvent-open/"><img src="docs/assets/film/teaser.gif" alt="Omninvent Open: one device, from a sentence to a full design package" width="100%"></a></p>
+<p align="center"><a href="https://omninvent.github.io/omninvent-open/">Watch the full film, one minute, with sound</a></p>
 
 > [!TIP]
 > **More from the author**

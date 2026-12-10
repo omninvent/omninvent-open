@@ -9,6 +9,7 @@
 </p>
 
 <p align="center"><a href="https://omninvent.github.io/omninvent-open/"><img src="docs/assets/film/teaser.gif" alt="Omninvent Open 宣传片" width="100%"></a></p>
+<p align="center"><a href="https://omninvent.github.io/omninvent-open/">看完整版，一分钟，带声音</a></p>
 
 > [!TIP]
 > **作者的其他项目**

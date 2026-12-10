@@ -27,6 +27,7 @@ h1 em{font-style:normal;color:var(--acc)}
 .mosaic{margin:0 calc(var(--pad)*-1);position:relative}.mosaic img,.mosaic video{width:100%;display:block}
 .spin{margin:0 calc(var(--pad)*-1);background:#d9d8d4}.spin img{width:100%}
 .count{display:flex;flex-wrap:wrap;gap:12px 56px;padding:36px 0 0}.count div{font-size:clamp(28px,3.4vw,48px);font-weight:300;letter-spacing:-.02em}.count span{display:block;margin-top:2px;color:var(--mut)}
+.film{margin:0 0 28px}.film video{display:block;width:100%;aspect-ratio:16/9;background:#0b0c0c;border-radius:6px}
 section{padding:clamp(56px,7vw,110px) var(--pad);border-top:1px solid var(--line)}
 h2{font-weight:300;font-size:clamp(30px,4.2vw,60px);letter-spacing:-.03em;line-height:1.05;margin:0 0 14px}
 .sub{max-width:62ch;color:#3a362d;margin:0 0 40px}
@@ -92,6 +93,7 @@ h1 em{display:block}.sl{font-size:clamp(19px,2vw,28px);font-weight:300;margin:0 
 <p class="sl" data-zh="从一个想法，到一台完整的智能设备：设计过，仿真过，验证过。">From one idea to a complete intelligent device — designed, simulated, verified.</p>
 <p class="lede" data-zh="以前做一台硬件产品，要一个团队忙好几个月。我们做了一套系统来干这些工程活。你说想要什么设备，它来定外形、选零件算价钱、接线、算供电、画出能直接打印的外壳、写固件和装配说明。每一步都要先过工程检查，才能往下走。">A hardware product used to need a team and several months. We built a system that does the engineering. You describe the device. It designs the form, picks and prices the parts, wires them, sizes the power, models an enclosure you can print, and writes the firmware and the build guide. Each step has to pass engineering checks before the next one starts.</p>
 <p class="note" data-zh="下面九台设备都是它做出来的，文件全在这里。它们是设计方案，过了自动化的工程检查，每台都带一张验证表。">The nine devices below came out of it. All their files are here. They are design packages, verified by automated engineering checks. Each has its own verification sheet.</p>
+<div class="film"><video controls playsinline preload="none" poster="assets/film/poster.jpg" aria-label="Film: one device, from a sentence to a full design package"><source src="assets/film/how-it-is-made.mp4" type="video/mp4"></video></div>
 <div class="mosaic"><video autoplay muted loop playsinline poster="assets/anim/montage.jpg" aria-label="Nine intelligent devices, each engineered from a one-line idea"><source src="assets/anim/montage.mp4" type="video/mp4"><img src="assets/anim/montage.gif" alt="Nine intelligent devices, each engineered from a one-line idea"></video></div>
 <div class="spin"><img src="assets/turntables.gif" alt="Turntables of five of the devices" loading="lazy"></div>
 <div class="count" id="count"></div>
