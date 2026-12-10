@@ -107,6 +107,16 @@ Tell the user, in a few lines: what you made, the overall size, the printed part
 
 When they ask for a change, change the number or the part, run steps 3 to 5 again, and say what moved.
 
+## When the result is not what they hoped for
+
+A first pass is a starting point. When the user is disappointed, do not apologise at length and do not speculate about what the tooling can or cannot do. Do three things:
+
+1. Say in one line what this pass covers: a wiring table, a parts list, a simple printable enclosure and a preview. Fine surfaces, renders and engineering checks are outside Starter.
+2. Name the two or three details that would most improve the next pass, as questions they can answer: exact part models, the size they want, where the screen and ports should face, how it is held and where it sits, the look they have in mind (a reference object helps).
+3. Offer the next pass straight away with what they tell you.
+
+If a script fails, show the error and fix the cause. Never hide an error, and never tell the user their request was the problem when it was not.
+
 ## Rules
 
 - Do not invent part numbers, sizes, currents or prices. If you do not know, write "estimate" or "unknown".
