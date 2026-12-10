@@ -8,7 +8,7 @@
 <!-- after publishing: <img alt="Stars" src="https://img.shields.io/github/stars/OWNER/omninvent-open?style=flat"> -->
 </p>
 
-<!-- FILM TEASER -->
+<p align="center"><a href="https://omninvent.github.io/omninvent-open/"><img src="docs/assets/film/teaser.gif" alt="Omninvent Open 宣传片" width="100%"></a></p>
 
 > [!TIP]
 > **作者的其他项目**

@@ -8,7 +8,7 @@
 <!-- after publishing: <img alt="Stars" src="https://img.shields.io/github/stars/OWNER/omninvent-open?style=flat"> -->
 </p>
 
-<!-- FILM TEASER -->
+<p align="center"><a href="https://omninvent.github.io/omninvent-open/"><img src="docs/assets/film/teaser.gif" alt="Omninvent Open: a device taken apart and brought to life" width="100%"></a></p>
 
 > [!TIP]
 > **More from the author**
