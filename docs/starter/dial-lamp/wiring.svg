@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 436" font-family="'IBM Plex Mono',ui-monospace,Menlo,monospace">
+<rect width="100%" height="100%" fill="#ece9e0"/>
+<text x="40" y="38" font-size="13" letter-spacing="1.5" fill="#6d675a">WIRING · 9 WIRES · 4 PARTS</text>
+<rect x="40" y="157" width="230" height="122" rx="8" fill="#f7f5ee" stroke="#cfc9b9" stroke-width="1.2"/><text x="54" y="175" font-size="12" font-weight="600" fill="#1c1a15" font-family="'IBM Plex Sans',system-ui,sans-serif">WS2812B LED ring, 16 LEDs</text><text x="54" y="189" font-size="10" fill="#6d675a">ring</text>
+<text x="54" y="213" font-size="12" fill="#1c1a15">5V</text><text x="256" y="213" font-size="10" fill="#6d675a" text-anchor="end">5 V</text>
+<text x="54" y="237" font-size="12" fill="#1c1a15">GND</text><text x="256" y="237" font-size="10" fill="#6d675a" text-anchor="end">ground</text>
+<text x="54" y="261" font-size="12" fill="#1c1a15">DIN</text><text x="256" y="261" font-size="10" fill="#6d675a" text-anchor="end">LED data</text>
+<rect x="460" y="121" width="230" height="194" rx="8" fill="#f7f5ee" stroke="#1c1a15" stroke-width="1.6"/><text x="474" y="139" font-size="12" font-weight="600" fill="#1c1a15" font-family="'IBM Plex Sans',system-ui,sans-serif">ESP32-C3-Zero controller bo…</text><text x="474" y="153" font-size="10" fill="#6d675a">mcu</text>
+<text x="474" y="177" font-size="12" fill="#1c1a15">5V</text>
+<text x="474" y="201" font-size="12" fill="#1c1a15">GND</text>
+<text x="474" y="225" font-size="12" fill="#1c1a15">GPIO10</text>
+<text x="474" y="249" font-size="12" fill="#1c1a15">GPIO4</text>
+<text x="474" y="273" font-size="12" fill="#1c1a15">GPIO5</text>
+<text x="474" y="297" font-size="12" fill="#1c1a15">GPIO6</text>
+<rect x="880" y="70" width="230" height="170" rx="8" fill="#f7f5ee" stroke="#cfc9b9" stroke-width="1.2"/><text x="894" y="88" font-size="12" font-weight="600" fill="#1c1a15" font-family="'IBM Plex Sans',system-ui,sans-serif">EC11 rotary encoder with pu…</text><text x="894" y="102" font-size="10" fill="#6d675a">encoder</text>
+<text x="894" y="126" font-size="12" fill="#1c1a15">A</text><text x="1096" y="126" font-size="10" fill="#6d675a" text-anchor="end">encoder A</text>
+<text x="894" y="150" font-size="12" fill="#1c1a15">B</text><text x="1096" y="150" font-size="10" fill="#6d675a" text-anchor="end">encoder B</text>
+<text x="894" y="174" font-size="12" fill="#1c1a15">C</text><text x="1096" y="174" font-size="10" fill="#6d675a" text-anchor="end">ground</text>
+<text x="894" y="198" font-size="12" fill="#1c1a15">SW1</text><text x="1096" y="198" font-size="10" fill="#6d675a" text-anchor="end">push switch</text>
+<text x="894" y="222" font-size="12" fill="#1c1a15">SW2</text><text x="1096" y="222" font-size="10" fill="#6d675a" text-anchor="end">ground</text>
+<rect x="880" y="268" width="230" height="98" rx="8" fill="#f7f5ee" stroke="#cfc9b9" stroke-width="1.2"/><text x="894" y="286" font-size="12" font-weight="600" fill="#1c1a15" font-family="'IBM Plex Sans',system-ui,sans-serif">330 Ohm resistor, 1/4 W</text><text x="894" y="300" font-size="10" fill="#6d675a">r1</text>
+<text x="894" y="324" font-size="12" fill="#1c1a15">a</text><text x="1096" y="324" font-size="10" fill="#6d675a" text-anchor="end">LED data</text>
+<text x="894" y="348" font-size="12" fill="#1c1a15">b</text><text x="1096" y="348" font-size="10" fill="#6d675a" text-anchor="end">LED data</text>
+<path d="M460,173 C374,173 356,209 270,209" fill="none" stroke="#c8553d" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.5V to ring.5V: 5 V</title></path><circle cx="460" cy="173" r="3.6" fill="#c8553d"/><circle cx="270" cy="209" r="3.6" fill="#c8553d"/>
+<path d="M460,197 C374,197 356,233 270,233" fill="none" stroke="#1c1a15" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GND to ring.GND: ground</title></path><circle cx="460" cy="197" r="3.6" fill="#1c1a15"/><circle cx="270" cy="233" r="3.6" fill="#1c1a15"/>
+<path d="M690,221 C776,221 794,320 880,320" fill="none" stroke="#2f6fb0" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GPIO10 to r1.a: LED data</title></path><circle cx="690" cy="221" r="3.6" fill="#2f6fb0"/><circle cx="880" cy="320" r="3.6" fill="#2f6fb0"/>
+<path d="M880,344 C606,344 544,257 270,257" fill="none" stroke="#2f6fb0" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>r1.b to ring.DIN: LED data</title></path><circle cx="880" cy="344" r="3.6" fill="#2f6fb0"/><circle cx="270" cy="257" r="3.6" fill="#2f6fb0"/>
+<path d="M690,245 C776,245 794,122 880,122" fill="none" stroke="#2f8f57" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GPIO4 to encoder.A: encoder A</title></path><circle cx="690" cy="245" r="3.6" fill="#2f8f57"/><circle cx="880" cy="122" r="3.6" fill="#2f8f57"/>
+<path d="M690,269 C776,269 794,146 880,146" fill="none" stroke="#c08a1e" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GPIO5 to encoder.B: encoder B</title></path><circle cx="690" cy="269" r="3.6" fill="#c08a1e"/><circle cx="880" cy="146" r="3.6" fill="#c08a1e"/>
+<path d="M690,197 C776,197 794,170 880,170" fill="none" stroke="#1c1a15" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GND to encoder.C: ground</title></path><circle cx="690" cy="197" r="3.6" fill="#1c1a15"/><circle cx="880" cy="170" r="3.6" fill="#1c1a15"/>
+<path d="M690,293 C776,293 794,194 880,194" fill="none" stroke="#7a4fa3" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GPIO6 to encoder.SW1: push switch</title></path><circle cx="690" cy="293" r="3.6" fill="#7a4fa3"/><circle cx="880" cy="194" r="3.6" fill="#7a4fa3"/>
+<path d="M690,197 C776,197 794,218 880,218" fill="none" stroke="#1c1a15" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GND to encoder.SW2: ground</title></path><circle cx="690" cy="197" r="3.6" fill="#1c1a15"/><circle cx="880" cy="218" r="3.6" fill="#1c1a15"/>
+<line x1="40" y1="408" x2="62" y2="408" stroke="#c8553d" stroke-width="2.4" stroke-linecap="round"/><text x="70" y="412" font-size="11" fill="#6d675a">power</text>
+<line x1="123" y1="408" x2="145" y2="408" stroke="#1c1a15" stroke-width="2.4" stroke-linecap="round"/><text x="153" y="412" font-size="11" fill="#6d675a">ground</text>
+<line x1="213" y1="408" x2="235" y2="408" stroke="#2f6fb0" stroke-width="2.4" stroke-linecap="round"/><text x="243" y="412" font-size="11" fill="#6d675a">LED data</text>
+<line x1="317" y1="408" x2="339" y2="408" stroke="#2f8f57" stroke-width="2.4" stroke-linecap="round"/><text x="347" y="412" font-size="11" fill="#6d675a">encoder A</text>
+<line x1="428" y1="408" x2="450" y2="408" stroke="#c08a1e" stroke-width="2.4" stroke-linecap="round"/><text x="458" y="412" font-size="11" fill="#6d675a">encoder B</text>
+<line x1="539" y1="408" x2="561" y2="408" stroke="#7a4fa3" stroke-width="2.4" stroke-linecap="round"/><text x="569" y="412" font-size="11" fill="#6d675a">push switch</text>
+</svg>

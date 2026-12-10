@@ -5,6 +5,9 @@ Describe a device to your coding agent. Get back a wiring table, a parts list, a
 <table><tr>
 <td width="50%"><a href="examples/desk-thermometer/"><img src="examples/desk-thermometer/preview.jpg" alt="Desk thermometer, exploded"></a></td>
 <td width="50%"><a href="examples/dial-lamp/"><img src="examples/dial-lamp/preview.jpg" alt="Dial lamp, exploded"></a></td>
+</tr>
+<tr>
+<td colspan="2"><img src="examples/dial-lamp/wiring.svg" alt="Dial lamp wiring diagram"></td>
 </tr></table>
 
 ## Quickstart
@@ -25,6 +28,7 @@ That is the Claude Code path. With Codex, Cursor or any other agent, keep the fo
 | `device.md` | The brief, the choices, and what is not settled |
 | `parts.csv` | The shopping list, with the size of each part and where that size came from |
 | `wiring.md` | Every wire, pin to pin |
+| `wiring.svg` | The same wiring as a colour diagram |
 | `enclosure.py` | The enclosure as a short build123d script. Change a number, run it again |
 | `out/assembly.step` | The whole model, for any CAD program |
 | `out/*.stl` | One file per printed part, for your slicer |
@@ -45,6 +49,7 @@ There are three small scripts in `scripts/`. Your agent runs them. You can too.
 
 ```
 python scripts/tables.py  examples/dial-lamp                 # wiring.json, parts.json -> wiring.md, parts.csv
+python scripts/diagram.py examples/dial-lamp                 # wiring.json -> wiring.svg
 python scripts/export.py  examples/dial-lamp/enclosure.py    # -> out/assembly.step, out/*.stl, out/model.glb
 python scripts/preview.py examples/dial-lamp/enclosure.py    # -> preview.html
 ```

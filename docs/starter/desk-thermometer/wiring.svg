@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 286" font-family="'IBM Plex Mono',ui-monospace,Menlo,monospace">
+<rect width="100%" height="100%" fill="#ece9e0"/>
+<text x="40" y="38" font-size="13" letter-spacing="1.5" fill="#6d675a">WIRING · 8 WIRES · 3 PARTS</text>
+<rect x="40" y="70" width="230" height="146" rx="8" fill="#f7f5ee" stroke="#cfc9b9" stroke-width="1.2"/><text x="54" y="88" font-size="12" font-weight="600" fill="#1c1a15" font-family="'IBM Plex Sans',system-ui,sans-serif">SHT30 temperature and humid…</text><text x="54" y="102" font-size="10" fill="#6d675a">sht30</text>
+<text x="54" y="126" font-size="12" fill="#1c1a15">VIN</text><text x="256" y="126" font-size="10" fill="#6d675a" text-anchor="end">3.3 V</text>
+<text x="54" y="150" font-size="12" fill="#1c1a15">GND</text><text x="256" y="150" font-size="10" fill="#6d675a" text-anchor="end">ground</text>
+<text x="54" y="174" font-size="12" fill="#1c1a15">SDA</text><text x="256" y="174" font-size="10" fill="#6d675a" text-anchor="end">I2C data</text>
+<text x="54" y="198" font-size="12" fill="#1c1a15">SCL</text><text x="256" y="198" font-size="10" fill="#6d675a" text-anchor="end">I2C clock</text>
+<rect x="460" y="70" width="230" height="146" rx="8" fill="#f7f5ee" stroke="#1c1a15" stroke-width="1.6"/><text x="474" y="88" font-size="12" font-weight="600" fill="#1c1a15" font-family="'IBM Plex Sans',system-ui,sans-serif">ESP32-C3-Zero controller bo…</text><text x="474" y="102" font-size="10" fill="#6d675a">mcu</text>
+<text x="474" y="126" font-size="12" fill="#1c1a15">3V3</text>
+<text x="474" y="150" font-size="12" fill="#1c1a15">GND</text>
+<text x="474" y="174" font-size="12" fill="#1c1a15">GPIO6</text>
+<text x="474" y="198" font-size="12" fill="#1c1a15">GPIO7</text>
+<rect x="880" y="70" width="230" height="146" rx="8" fill="#f7f5ee" stroke="#cfc9b9" stroke-width="1.2"/><text x="894" y="88" font-size="12" font-weight="600" fill="#1c1a15" font-family="'IBM Plex Sans',system-ui,sans-serif">0.96-inch OLED module, SSD1…</text><text x="894" y="102" font-size="10" fill="#6d675a">oled</text>
+<text x="894" y="126" font-size="12" fill="#1c1a15">VCC</text><text x="1096" y="126" font-size="10" fill="#6d675a" text-anchor="end">3.3 V</text>
+<text x="894" y="150" font-size="12" fill="#1c1a15">GND</text><text x="1096" y="150" font-size="10" fill="#6d675a" text-anchor="end">ground</text>
+<text x="894" y="174" font-size="12" fill="#1c1a15">SDA</text><text x="1096" y="174" font-size="10" fill="#6d675a" text-anchor="end">I2C data</text>
+<text x="894" y="198" font-size="12" fill="#1c1a15">SCL</text><text x="1096" y="198" font-size="10" fill="#6d675a" text-anchor="end">I2C clock</text>
+<path d="M690,122 C776,122 794,122 880,122" fill="none" stroke="#c8553d" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.3V3 to oled.VCC: 3.3 V</title></path><circle cx="690" cy="122" r="3.6" fill="#c8553d"/><circle cx="880" cy="122" r="3.6" fill="#c8553d"/>
+<path d="M690,146 C776,146 794,146 880,146" fill="none" stroke="#1c1a15" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GND to oled.GND: ground</title></path><circle cx="690" cy="146" r="3.6" fill="#1c1a15"/><circle cx="880" cy="146" r="3.6" fill="#1c1a15"/>
+<path d="M690,170 C776,170 794,170 880,170" fill="none" stroke="#2f6fb0" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GPIO6 to oled.SDA: I2C data</title></path><circle cx="690" cy="170" r="3.6" fill="#2f6fb0"/><circle cx="880" cy="170" r="3.6" fill="#2f6fb0"/>
+<path d="M690,194 C776,194 794,194 880,194" fill="none" stroke="#2f8f57" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GPIO7 to oled.SCL: I2C clock</title></path><circle cx="690" cy="194" r="3.6" fill="#2f8f57"/><circle cx="880" cy="194" r="3.6" fill="#2f8f57"/>
+<path d="M460,122 C374,122 356,122 270,122" fill="none" stroke="#c8553d" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.3V3 to sht30.VIN: 3.3 V</title></path><circle cx="460" cy="122" r="3.6" fill="#c8553d"/><circle cx="270" cy="122" r="3.6" fill="#c8553d"/>
+<path d="M460,146 C374,146 356,146 270,146" fill="none" stroke="#1c1a15" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GND to sht30.GND: ground</title></path><circle cx="460" cy="146" r="3.6" fill="#1c1a15"/><circle cx="270" cy="146" r="3.6" fill="#1c1a15"/>
+<path d="M460,170 C374,170 356,170 270,170" fill="none" stroke="#2f6fb0" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GPIO6 to sht30.SDA: I2C data</title></path><circle cx="460" cy="170" r="3.6" fill="#2f6fb0"/><circle cx="270" cy="170" r="3.6" fill="#2f6fb0"/>
+<path d="M460,194 C374,194 356,194 270,194" fill="none" stroke="#2f8f57" stroke-width="2.4" stroke-linecap="round" opacity=".92"><title>mcu.GPIO7 to sht30.SCL: I2C clock</title></path><circle cx="460" cy="194" r="3.6" fill="#2f8f57"/><circle cx="270" cy="194" r="3.6" fill="#2f8f57"/>
+<line x1="40" y1="258" x2="62" y2="258" stroke="#c8553d" stroke-width="2.4" stroke-linecap="round"/><text x="70" y="262" font-size="11" fill="#6d675a">power</text>
+<line x1="123" y1="258" x2="145" y2="258" stroke="#1c1a15" stroke-width="2.4" stroke-linecap="round"/><text x="153" y="262" font-size="11" fill="#6d675a">ground</text>
+<line x1="213" y1="258" x2="235" y2="258" stroke="#2f6fb0" stroke-width="2.4" stroke-linecap="round"/><text x="243" y="262" font-size="11" fill="#6d675a">I2C data</text>
+<line x1="317" y1="258" x2="339" y2="258" stroke="#2f8f57" stroke-width="2.4" stroke-linecap="round"/><text x="347" y="262" font-size="11" fill="#6d675a">I2C clock</text>
+</svg>

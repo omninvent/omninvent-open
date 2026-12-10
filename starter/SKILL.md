@@ -67,7 +67,10 @@ Then run:
 
 ```
 python scripts/tables.py <device-folder>
+python scripts/diagram.py <device-folder>
 ```
+
+The second line draws `wiring.svg`, a colour wiring picture with one box per part. Show it to the user.
 
 ### 4. Script the enclosure
 
