@@ -8,6 +8,15 @@
 <!-- after publishing: <img alt="Stars" src="https://img.shields.io/github/stars/OWNER/omninvent-open?style=flat"> -->
 </p>
 
+<!-- FILM TEASER -->
+
+> [!TIP]
+> **作者的其他项目**
+> - **[Academic Humanizer](https://github.com/AIScientists-Dev/academic-humanizer)**：给 AI 辅助写的学术稿做个性化修改，保留你自己的文风，论点、数字和引用一个不动。
+> - **[WorldSeed](https://github.com/AIScientists-Dev/WorldSeed)**：一个多智能体世界引擎，AI 智能体在里面生活、交谈、竞争、结盟。
+>
+> 欢迎关注 [YouTube](https://www.youtube.com/@MorphMindAI) 和[小红书](#关注作者)。
+
 <p align="center"><img src="docs/assets/anim/montage.gif" alt="九台智能设备" width="100%"></p>
 
 <p align="center"><a href="README.md">English</a> · <a href="https://omninvent.github.io/omninvent-open/">网站</a> · <a href="https://omninvent.github.io/omninvent-open/starter/">Starter</a> · <a href="https://omninvent.github.io/omninvent-open/report.html">评测报告</a></p>
@@ -35,13 +44,79 @@ Starter 是公开的轻量版。下面那些作品出自 Omninvent 的完整系�
 
 ## 作品
 
-完整系统做出来的九台设备。点开就是它的全部文件。
+完整系统做出来的九台设备。每条动图从用户说的那句话走到成品：想法、外形、电路、供电或固件、装配、成品。
 
-<table>
-<tr><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/desk-robot-companion/"><img src="docs/assets/anim/desk-robot-companion.gif" alt="Desk Robot Companion"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/desk-robot-companion/"><b>桌面机器人伙伴</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/egg-character-speaker/"><img src="docs/assets/anim/egg-character-speaker.gif" alt="Egg Character Speaker"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/egg-character-speaker/"><b>蛋形 AI 角色音箱</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/focus-timer/"><img src="docs/assets/anim/focus-timer.gif" alt="Desk Focus Timer"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/focus-timer/"><b>桌面专注计时器</b></a></td></tr>
-<tr><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/desk-weather-clock/"><img src="docs/assets/anim/desk-weather-clock.gif" alt="Indoor Climate Clock"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/desk-weather-clock/"><b>室内温湿度钟</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/air-beacon/"><img src="docs/assets/anim/air-beacon.gif" alt="Desk Air Beacon"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/air-beacon/"><b>桌面空气小灯塔</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/pebble-weather-clock/"><img src="docs/assets/anim/pebble-weather-clock.gif" alt="Rain Pebble"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/pebble-weather-clock/"><b>报雨鹅卵石</b></a></td></tr>
-<tr><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/lyric-lightbox/"><img src="docs/assets/anim/lyric-lightbox.gif" alt="Lyric Lightbox"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/lyric-lightbox/"><b>歌词光盒</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/living-portrait/"><img src="docs/assets/anim/living-portrait.gif" alt="Wall Portrait"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/living-portrait/"><b>墙上肖像</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/living-photo-frame/"><img src="docs/assets/anim/living-photo-frame.gif" alt="Desk Photo Frame"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/living-photo-frame/"><b>桌面相框</b></a></td></tr>
-</table>
+### 桌面机器人伙伴
+
+> “立在桌上的小机器人，圆角屏做脸会眨眼做表情，头能左右转和点头，两片小鳍手臂会摆，听到说话会转头看你。”
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/desk-robot-companion/"><img src="docs/assets/journey/desk-robot-companion.gif" alt="Desk Robot Companion: from the idea to the finished device" width="100%"></a>
+
+7 个零件 · 43 根线 · 11 个打印件 · 11 项逻辑测试通过 · 查了 36 对零件，0 处相碰 · [打开工程档案 →](https://omninvent.github.io/omninvent-open/gallery/desk-robot-companion/)
+
+### 蛋形 AI 角色音箱
+
+> “放在客厅或书架上的蛋形小音箱，能和你聊天、换角色，正面圆屏做表情，说话时一圈灯跟着声音跳。”
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/egg-character-speaker/"><img src="docs/assets/journey/egg-character-speaker.gif" alt="Egg Character Speaker: from the idea to the finished device" width="100%"></a>
+
+4 个零件 · 8 根线 · 8 个打印件 · 8 项逻辑测试通过 · 查了 22 对零件，0 处相碰 · [打开工程档案 →](https://omninvent.github.io/omninvent-open/gallery/egg-character-speaker/)
+
+### 桌面专注计时器
+
+> “转顶上的旋钮定时间，正面小屏显示剩余分钟，一圈灯随时间慢慢熄灭，到点轻响一声。”
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/focus-timer/"><img src="docs/assets/journey/focus-timer.gif" alt="Desk Focus Timer: from the idea to the finished device" width="100%"></a>
+
+7 个零件 · 22 根线 · 6 个打印件 · 11 项逻辑测试通过 · 查了 18 对零件，0 处相碰 · [打开工程档案 →](https://omninvent.github.io/omninvent-open/gallery/focus-timer/)
+
+### 室内温湿度钟
+
+> “平放在书桌上的小钟，一块屏同时显示时间、今天的天气和屋里的温湿度，连 Wi-Fi 自动对时。”
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/desk-weather-clock/"><img src="docs/assets/journey/desk-weather-clock.gif" alt="Indoor Climate Clock: from the idea to the finished device" width="100%"></a>
+
+4 个零件 · 14 根线 · 5 个打印件 · 7 项逻辑测试通过 · 查了 16 对零件，0 处相碰 · [打开工程档案 →](https://omninvent.github.io/omninvent-open/gallery/desk-weather-clock/)
+
+### 桌面空气小灯塔
+
+> “放在书桌上的手掌大小摆件，测二氧化碳、温度、湿度，小屏显示读数，空气变差时底部一圈灯由绿变橙提醒开窗。”
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/air-beacon/"><img src="docs/assets/journey/air-beacon.gif" alt="Desk Air Beacon: from the idea to the finished device" width="100%"></a>
+
+7 个零件 · 20 根线 · 6 个打印件 · 7 项逻辑测试通过 · 查了 15 对零件，0 处相碰 · [打开工程档案 →](https://omninvent.github.io/omninvent-open/gallery/air-beacon/)
+
+### 报雨鹅卵石
+
+> “手掌大的鹅卵石形桌面钟，显示时间和今天的天气，一小时内要下雨时发出柔和的蓝光。”（原话是英文）
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/pebble-weather-clock/"><img src="docs/assets/journey/pebble-weather-clock.gif" alt="Rain Pebble: from the idea to the finished device" width="100%"></a>
+
+4 个零件 · 15 根线 · 3 个打印件 · 8 项逻辑测试通过 · 查了 11 对零件，0 处相碰 · [打开工程档案 →](https://omninvent.github.io/omninvent-open/gallery/pebble-weather-clock/)
+
+### 歌词光盒
+
+> “一个手掌大的透明盒子：手机用蓝牙放歌，它出声，屏幕滚动显示这首歌的歌词，灯光跟着音乐变。”
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/lyric-lightbox/"><img src="docs/assets/journey/lyric-lightbox.gif" alt="Lyric Lightbox: from the idea to the finished device" width="100%"></a>
+
+8 个零件 · 25 根线 · 5 个打印件 · 5 项逻辑测试通过 · 查了 25 对零件，0 处相碰 · [打开工程档案 →](https://omninvent.github.io/omninvent-open/gallery/lyric-lightbox/)
+
+### 墙上肖像
+
+> “挂在墙上的肖像画框，里面藏着一块 7 寸屏。画里的人几乎不动，有人走近时才动起来，夜里画面自己变暗。”（原话是英文）
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/living-portrait/"><img src="docs/assets/journey/living-portrait.gif" alt="Wall Portrait: from the idea to the finished device" width="100%"></a>
+
+6 个零件 · 13 根线 · 15 个打印件 · 10 项逻辑测试通过 · 查了 33 对零件，0 处相碰 · [打开工程档案 →](https://omninvent.github.io/omninvent-open/gallery/living-portrait/)
+
+### 桌面相框
+
+> “立在桌上的相框，4 寸彩屏循环播放家人的无声短片，有人经过时亮起，用手机通过 Wi-Fi 传新片段，不用装 App。”（原话是英文）
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/living-photo-frame/"><img src="docs/assets/journey/living-photo-frame.gif" alt="Desk Photo Frame: from the idea to the finished device" width="100%"></a>
+
+4 个零件 · 11 根线 · 3 个打印件 · 6 项逻辑测试通过 · 查了 24 对零件，0 处相碰 · [打开工程档案 →](https://omninvent.github.io/omninvent-open/gallery/living-photo-frame/)
 
 每个文件夹里有需求、带价钱的零件、三个外形方案、接线、供电的数、CAD、固件、装配说明和检查结果。它们是设计方案，过了自动化的工程检查，每台都带一张验证表。
 
@@ -99,6 +174,16 @@ python benchmark/score.py predictions.jsonl
 ```
 python3 -m http.server -d docs 4310
 ```
+
+## 关注作者
+
+[YouTube @MorphMindAI](https://www.youtube.com/@MorphMindAI) · 小红书：扫下面的码。
+
+<img src="docs/assets/rednote-qr.jpg" alt="小红书二维码" width="180">
+
+## 联系
+
+有问题、有想法：提一个 issue。其他事情：support@omninvent.ai
 
 ## 许可
 

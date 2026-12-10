@@ -8,6 +8,15 @@
 <!-- after publishing: <img alt="Stars" src="https://img.shields.io/github/stars/OWNER/omninvent-open?style=flat"> -->
 </p>
 
+<!-- FILM TEASER -->
+
+> [!TIP]
+> **More from the author**
+> - **[Academic Humanizer](https://github.com/AIScientists-Dev/academic-humanizer)**: personalized editing for AI-assisted academic drafts that keeps your voice and every claim, number and citation intact.
+> - **[WorldSeed](https://github.com/AIScientists-Dev/WorldSeed)**: a multi-agent world engine where AI agents live, talk, compete and ally.
+>
+> Follow on [YouTube](https://www.youtube.com/@MorphMindAI) and [Rednote](#follow-the-author).
+
 <p align="center"><img src="docs/assets/anim/montage.gif" alt="Nine intelligent devices, each designed from a one-line idea" width="100%"></p>
 
 <p align="center"><a href="README.zh-CN.md">中文</a> · <a href="https://omninvent.github.io/omninvent-open/">Site</a> · <a href="https://omninvent.github.io/omninvent-open/starter/">Starter</a> · <a href="https://omninvent.github.io/omninvent-open/report.html">Evaluation report</a></p>
@@ -35,13 +44,79 @@ Starter is the open, lightweight path. The showcase below was produced by Omninv
 
 ## Showcase
 
-Nine devices our full system designed. Click one to open its files.
+Nine devices our full system designed. Each strip runs from the sentence the user typed to the finished device: idea, form, electronics, power or firmware, assembly, device.
 
-<table>
-<tr><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/desk-robot-companion/"><img src="docs/assets/anim/desk-robot-companion.gif" alt="Desk Robot Companion"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/desk-robot-companion/"><b>Desk Robot Companion</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/egg-character-speaker/"><img src="docs/assets/anim/egg-character-speaker.gif" alt="Egg Character Speaker"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/egg-character-speaker/"><b>Egg Character Speaker</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/focus-timer/"><img src="docs/assets/anim/focus-timer.gif" alt="Desk Focus Timer"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/focus-timer/"><b>Desk Focus Timer</b></a></td></tr>
-<tr><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/desk-weather-clock/"><img src="docs/assets/anim/desk-weather-clock.gif" alt="Indoor Climate Clock"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/desk-weather-clock/"><b>Indoor Climate Clock</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/air-beacon/"><img src="docs/assets/anim/air-beacon.gif" alt="Desk Air Beacon"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/air-beacon/"><b>Desk Air Beacon</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/pebble-weather-clock/"><img src="docs/assets/anim/pebble-weather-clock.gif" alt="Rain Pebble"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/pebble-weather-clock/"><b>Rain Pebble</b></a></td></tr>
-<tr><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/lyric-lightbox/"><img src="docs/assets/anim/lyric-lightbox.gif" alt="Lyric Lightbox"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/lyric-lightbox/"><b>Lyric Lightbox</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/living-portrait/"><img src="docs/assets/anim/living-portrait.gif" alt="Wall Portrait"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/living-portrait/"><b>Wall Portrait</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/living-photo-frame/"><img src="docs/assets/anim/living-photo-frame.gif" alt="Desk Photo Frame"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/living-photo-frame/"><b>Desk Photo Frame</b></a></td></tr>
-</table>
+### Desk Robot Companion
+
+> "A small robot that stands on your desk: a rounded screen for a face that blinks and makes expressions, a head that turns and nods, two little fin arms that wave, and it turns to look at you when you speak." (translated from the Chinese original)
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/desk-robot-companion/"><img src="docs/assets/journey/desk-robot-companion.gif" alt="Desk Robot Companion: from the idea to the finished device" width="100%"></a>
+
+7 parts · 43 wires · 11 printed parts · 11 logic tests passed · 36 part pairs checked, 0 collisions · [Open the engineering dossier →](https://omninvent.github.io/omninvent-open/gallery/desk-robot-companion/)
+
+### Egg Character Speaker
+
+> "An egg-shaped speaker for the living room or bookshelf that chats with you and switches characters, with a round screen for a face and a ring of light that dances with its voice." (translated from the Chinese original)
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/egg-character-speaker/"><img src="docs/assets/journey/egg-character-speaker.gif" alt="Egg Character Speaker: from the idea to the finished device" width="100%"></a>
+
+4 parts · 8 wires · 8 printed parts · 8 logic tests passed · 22 part pairs checked, 0 collisions · [Open the engineering dossier →](https://omninvent.github.io/omninvent-open/gallery/egg-character-speaker/)
+
+### Desk Focus Timer
+
+> "Turn the knob on top to set the time. A small screen shows the minutes left, a ring of light slowly goes out, and it chimes softly when time is up." (translated from the Chinese original)
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/focus-timer/"><img src="docs/assets/journey/focus-timer.gif" alt="Desk Focus Timer: from the idea to the finished device" width="100%"></a>
+
+7 parts · 22 wires · 6 printed parts · 11 logic tests passed · 18 part pairs checked, 0 collisions · [Open the engineering dossier →](https://omninvent.github.io/omninvent-open/gallery/focus-timer/)
+
+### Indoor Climate Clock
+
+> "A small clock that sits on your desk: one screen shows the time, today's weather and the room's temperature and humidity, and it sets itself over Wi-Fi." (translated from the Chinese original)
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/desk-weather-clock/"><img src="docs/assets/journey/desk-weather-clock.gif" alt="Indoor Climate Clock: from the idea to the finished device" width="100%"></a>
+
+4 parts · 14 wires · 5 printed parts · 7 logic tests passed · 16 part pairs checked, 0 collisions · [Open the engineering dossier →](https://omninvent.github.io/omninvent-open/gallery/desk-weather-clock/)
+
+### Desk Air Beacon
+
+> "A palm-sized desk piece that measures CO2, temperature and humidity, shows the readings on a small screen, and turns its light ring from green to orange when it is time to open a window." (translated from the Chinese original)
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/air-beacon/"><img src="docs/assets/journey/air-beacon.gif" alt="Desk Air Beacon: from the idea to the finished device" width="100%"></a>
+
+7 parts · 20 wires · 6 printed parts · 7 logic tests passed · 15 part pairs checked, 0 collisions · [Open the engineering dossier →](https://omninvent.github.io/omninvent-open/gallery/air-beacon/)
+
+### Rain Pebble
+
+> "A palm-sized, pebble-shaped desk clock that shows the time and today's weather, and glows soft blue when rain is coming within the hour."
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/pebble-weather-clock/"><img src="docs/assets/journey/pebble-weather-clock.gif" alt="Rain Pebble: from the idea to the finished device" width="100%"></a>
+
+4 parts · 15 wires · 3 printed parts · 8 logic tests passed · 11 part pairs checked, 0 collisions · [Open the engineering dossier →](https://omninvent.github.io/omninvent-open/gallery/pebble-weather-clock/)
+
+### Lyric Lightbox
+
+> "A palm-sized clear box: your phone plays music over Bluetooth, the box plays it out loud, the screen scrolls the lyrics and the light follows the music." (translated from the Chinese original)
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/lyric-lightbox/"><img src="docs/assets/journey/lyric-lightbox.gif" alt="Lyric Lightbox: from the idea to the finished device" width="100%"></a>
+
+8 parts · 25 wires · 5 printed parts · 5 logic tests passed · 25 part pairs checked, 0 collisions · [Open the engineering dossier →](https://omninvent.github.io/omninvent-open/gallery/lyric-lightbox/)
+
+### Wall Portrait
+
+> "A wall-hung portrait frame with a hidden 7-inch screen. The person in the picture stays almost still, then moves when someone walks up, and the picture dims at night."
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/living-portrait/"><img src="docs/assets/journey/living-portrait.gif" alt="Wall Portrait: from the idea to the finished device" width="100%"></a>
+
+6 parts · 13 wires · 15 printed parts · 10 logic tests passed · 33 part pairs checked, 0 collisions · [Open the engineering dossier →](https://omninvent.github.io/omninvent-open/gallery/living-portrait/)
+
+### Desk Photo Frame
+
+> "An upright desk frame that plays short silent video loops of your family on a 4-inch color screen, wakes when someone walks by, and gets new clips from your phone over Wi-Fi with no app."
+
+<a href="https://omninvent.github.io/omninvent-open/gallery/living-photo-frame/"><img src="docs/assets/journey/living-photo-frame.gif" alt="Desk Photo Frame: from the idea to the finished device" width="100%"></a>
+
+4 parts · 11 wires · 3 printed parts · 6 logic tests passed · 24 part pairs checked, 0 collisions · [Open the engineering dossier →](https://omninvent.github.io/omninvent-open/gallery/living-photo-frame/)
 
 Each folder has the requirement, the priced parts, three form studies, the wiring, the power numbers, the CAD, the firmware, the build guide and the check results. These are design packages, verified by automated engineering checks. Each has its own verification sheet.
 
@@ -99,6 +174,16 @@ A template is a starting point built on an open design that many people already 
 ```
 python3 -m http.server -d docs 4310
 ```
+
+## Follow the author
+
+[YouTube @MorphMindAI](https://www.youtube.com/@MorphMindAI) · Rednote: scan the code below.
+
+<img src="docs/assets/rednote-qr.jpg" alt="Rednote QR code" width="180">
+
+## Contact
+
+Questions and ideas: open an issue. Anything else: support@omninvent.ai
 
 ## Licence
 
