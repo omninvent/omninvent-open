@@ -18,6 +18,7 @@ from build123d import Color, Compound, export_gltf, export_step, export_stl
 
 def load(script):
     """Run the enclosure script and return its PARTS list, with defaults filled in."""
+    sys.path.insert(0, str(Path(__file__).parent))          # so an enclosure script can "from shapes import ..."
     parts = runpy.run_path(str(script)).get("PARTS")
     if not parts:
         sys.exit(f"{script} must define a non-empty list called PARTS")

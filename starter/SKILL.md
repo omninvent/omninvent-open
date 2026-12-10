@@ -80,6 +80,8 @@ Write `enclosure.py` with build123d. Follow the examples:
 - Give every bought part something to rest on or screw to. Cut an opening for every connector, screen, button and sensor that must reach the outside.
 - Leave room for wires and for plugs.
 
+Make it look like a product, not a box. `scripts/shapes.py` has ready shapes: `rounded_box`, `rounded_shell` (open shell with rounded corners), `lipped_lid` (a lid whose lip drops inside that shell) and `wedge_shell` (a desk wedge that tilts a screen toward the user). Import them with `from shapes import at, rounded_shell, lipped_lid`. Round the corners a hand touches, soften the top rim, and pick two colours at most for the printed parts.
+
 End the script with `PARTS`, the list the tools read:
 
 ```python
@@ -90,7 +92,7 @@ PARTS = [
 ]
 ```
 
-`printed` marks parts that get an STL. `explode` is how far the part travels, in millimetres, when the preview is fully exploded. Order the distances so parts come apart the way they would be assembled. `"clear": True` draws a part see-through.
+`finish` sets how a part is drawn in the preview: `plastic` (default), `matte`, `gloss`, `metal`, `rubber`, `pcb`, `screen` or `glass`. `printed` marks parts that get an STL. `explode` is how far the part travels, in millimetres, when the preview is fully exploded. Order the distances so parts come apart the way they would be assembled. `"clear": True` draws a part see-through.
 
 ### 5. Export and preview
 
@@ -99,7 +101,7 @@ python scripts/export.py <device-folder>/enclosure.py
 python scripts/preview.py <device-folder>/enclosure.py "Device name"
 ```
 
-If a script fails, read the error, fix `enclosure.py` and run it again. Open `preview.html` or ask the user to. Look at the exploded view: is every part inside the shell, does every opening line up with its connector, does anything float?
+If a script fails, read the error, fix `enclosure.py` and run it again. Open `preview.html` or ask the user to. The page has studio lighting, a turntable switch and a Save image button that writes a high-resolution PNG of the current view; offer the user that picture. Look at the exploded view: is every part inside the shell, does every opening line up with its connector, does anything float?
 
 ### 6. Hand over
 

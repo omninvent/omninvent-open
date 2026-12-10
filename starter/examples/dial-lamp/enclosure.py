@@ -56,11 +56,11 @@ knob = at(Cylinder(*KNOB), 0, 0, knob_z + KNOB[1] / 2) - at(Cylinder(ENC_SHAFT[0
 
 # --- what the tools read ---------------------------------------------------------------
 PARTS = [
-    {"name": "base", "shape": base, "printed": True, "color": "#2e2c27"},
-    {"name": "mcu", "shape": mcu, "color": "#3b6ea5", "explode": (0, 0, 0)},
-    {"name": "deck", "shape": deck, "printed": True, "color": "#d9d4c7", "explode": (0, 0, 28)},
-    {"name": "encoder", "shape": encoder, "color": "#8a8f96", "explode": (0, 0, 28)},
-    {"name": "ring", "shape": ring, "color": "#f2c14e", "explode": (0, 0, 46)},
+    {"name": "base", "shape": base, "printed": True, "color": "#2e2c27", "finish": "matte"},
+    {"name": "mcu", "shape": mcu, "color": "#3b6ea5", "finish": "pcb", "explode": (0, 0, 0)},
+    {"name": "deck", "shape": deck, "printed": True, "color": "#d9d4c7", "finish": "matte", "explode": (0, 0, 28)},
+    {"name": "encoder", "shape": encoder, "color": "#b8bcc2", "finish": "metal", "explode": (0, 0, 28)},
+    {"name": "ring", "shape": ring, "color": "#f2c14e", "finish": "pcb", "explode": (0, 0, 46)},
     {"name": "diffuser", "shape": diffuser, "printed": True, "color": "#f6f3ea", "clear": True, "explode": (0, 0, 70)},
-    {"name": "knob", "shape": knob, "printed": True, "color": "#2f8f57", "explode": (0, 0, 92)},
+    {"name": "knob", "shape": knob, "printed": True, "color": "#2f8f57", "finish": "gloss", "explode": (0, 0, 92)},
 ]
