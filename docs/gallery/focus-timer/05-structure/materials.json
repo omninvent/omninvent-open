@@ -1,0 +1,122 @@
+{
+ "print_bottom": {
+  "kind": "plastic",
+  "color": [
+   0.93,
+   0.91,
+   0.87
+  ]
+ },
+ "print_body": {
+  "kind": "plastic",
+  "color": [
+   0.93,
+   0.91,
+   0.87
+  ]
+ },
+ "print_plate": {
+  "kind": "plastic",
+  "color": [
+   0.96,
+   0.96,
+   0.94
+  ]
+ },
+ "print_cap": {
+  "kind": "plastic",
+  "color": [
+   0.98,
+   0.97,
+   0.95
+  ]
+ },
+ "print_knob": {
+  "kind": "plastic",
+  "color": [
+   0.55,
+   0.53,
+   0.5
+  ]
+ },
+ "oled_13_sh1106": {
+  "kind": "screen",
+  "color": [
+   0.04,
+   0.04,
+   0.05
+  ]
+ },
+ "esp32_c3_zero": {
+  "kind": "pcb",
+  "color": [
+   0.08,
+   0.08,
+   0.1
+  ]
+ },
+ "ec11_alps": {
+  "kind": "metal",
+  "color": [
+   0.78,
+   0.78,
+   0.8
+  ]
+ },
+ "ws2812_ring12": {
+  "kind": "led",
+  "color": [
+   1.0,
+   0.78,
+   0.5
+  ]
+ },
+ "speaker_8ohm_1w": {
+  "kind": "metal",
+  "color": [
+   0.18,
+   0.18,
+   0.2
+  ]
+ },
+ "aux_electronics": {
+  "kind": "pcb",
+  "color": [
+   0.2,
+   0.45,
+   0.28
+  ]
+ },
+ "aux_foot_front_right": {
+  "kind": "rubber",
+  "color": [
+   0.15,
+   0.15,
+   0.15
+  ]
+ },
+ "aux_foot_rear_right": {
+  "kind": "rubber",
+  "color": [
+   0.15,
+   0.15,
+   0.15
+  ]
+ },
+ "aux_foot_front_left": {
+  "kind": "rubber",
+  "color": [
+   0.15,
+   0.15,
+   0.15
+  ]
+ },
+ "aux_foot_rear_left": {
+  "kind": "rubber",
+  "color": [
+   0.15,
+   0.15,
+   0.15
+  ]
+ }
+}

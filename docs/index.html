@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omninvent · Engineering, redefined by AI</title>
+<meta name="description" content="From one idea to a complete intelligent device: designed, simulated, verified. Nine devices with every file open, a benchmark, the verification tools, a starter kit and templates.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#ece9e0;--panel:#f4f1e8;--ink:#1c1a15;--mut:#6d675a;--line:#d3cebf;--acc:#2f8f57;--h:clamp(112px,8.9vw,190px);--pad:clamp(20px,4vw,64px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mono,nav,.lab,.stat,.links a,button{font-family:"IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+a{color:inherit}img{display:block;max-width:100%}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:28px;align-items:center;padding:14px var(--pad);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav b{font-weight:500;letter-spacing:.14em;margin-right:auto}nav a{text-decoration:none;color:var(--mut);transition:color .2s ease}nav a:hover{color:var(--ink)}
+button{background:var(--ink);color:var(--panel);border:0;padding:10px 16px;cursor:pointer;transition:background .2s ease}button:hover{background:var(--acc)}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}button.ghost:hover{background:var(--ink);color:var(--panel)}
+#lang{padding:6px 10px}
+header{padding:clamp(48px,8vw,120px) var(--pad) 0}
+h1{font-weight:300;font-size:clamp(40px,7.2vw,112px);line-height:.98;letter-spacing:-.035em;margin:0 0 28px;max-width:20ch}
+h1 em{font-style:normal;color:var(--acc)}
+.lede{font-size:clamp(18px,1.6vw,23px);max-width:58ch;color:#3a362d;margin:0 0 14px}
+.note{color:var(--mut);font-size:14px;margin:0 0 40px}
+.mosaic{margin:0 calc(var(--pad)*-1);position:relative}.mosaic img,.mosaic video{width:100%;display:block}
+.spin{margin:0 calc(var(--pad)*-1);background:#d9d8d4}.spin img{width:100%}
+.count{display:flex;flex-wrap:wrap;gap:12px 56px;padding:36px 0 0}.count div{font-size:clamp(28px,3.4vw,48px);font-weight:300;letter-spacing:-.02em}.count span{display:block;margin-top:2px;color:var(--mut)}
+section{padding:clamp(56px,7vw,110px) var(--pad);border-top:1px solid var(--line)}
+h2{font-weight:300;font-size:clamp(30px,4.2vw,60px);letter-spacing:-.03em;line-height:1.05;margin:0 0 14px}
+.sub{max-width:62ch;color:#3a362d;margin:0 0 40px}
+.prod{padding:clamp(48px,6vw,96px) var(--pad);border-top:1px solid var(--line)}
+.top{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:clamp(24px,4vw,64px);align-items:end}
+.top h3{font-weight:300;font-size:clamp(30px,4vw,58px);letter-spacing:-.03em;line-height:1.02;margin:10px 0 18px}
+.idea{font-size:clamp(17px,1.35vw,20px);margin:0 0 22px;max-width:46ch}
+.stat{color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 22px}.stat b{color:var(--ink);font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.banner{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.lab{color:var(--mut)}.lab i{font-style:normal;color:var(--acc)}
+.strip{display:flex;gap:10px;margin-top:28px;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}
+.tile{flex:none}.tile .lab{display:block;margin-bottom:8px;white-space:nowrap}
+.tile .box{height:var(--h);background:#cfcecb;overflow:hidden;position:relative;cursor:zoom-in}
+.tile img{height:100%;width:100%;object-fit:cover;transition:transform .25s ease}.tile .box:hover img{transform:scale(1.02)}
+.t-idea .box{width:calc(var(--h)*1.6);background:var(--ink);color:var(--panel);padding:14px;font-size:clamp(10.5px,.8vw,13px);line-height:1.38;cursor:default;display:flex;align-items:flex-end}
+.t-con .box{width:calc(var(--h)*2.25 + 4px);display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:4px;background:none}.t-con .box img:first-child{grid-row:1/3}
+.t-wir .box{width:calc(var(--h)*1.5);background:var(--panel)}.t-wir img{object-fit:contain;padding:6px}
+.t-exp .box{width:calc(var(--h)*.667)}.t-exp.wide .box{width:calc(var(--h)*1.5)}
+.t-turn .box{width:var(--h);cursor:pointer}.t-turn .box::after{content:"hover to spin";position:absolute;left:8px;bottom:6px;font:500 10px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#4a463c}.t-turn .box.on::after{content:""}
+.t-fin .box{width:calc(var(--h)*1.5)}
+.arrow{flex:none;align-self:center;color:var(--acc);margin-top:20px;font-family:"IBM Plex Mono",monospace}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.links a{text-decoration:none;color:var(--mut);border-bottom:1px solid transparent;transition:color .2s ease,border-color .2s ease}.links a:hover{color:var(--acc);border-color:var(--acc)}
+.ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px 12px}
+.ideas figure{margin:0;cursor:pointer}.ideas .ph{aspect-ratio:3/2;position:relative;overflow:hidden;background:#cfcecb}
+.ideas .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s ease}.ideas .ph img.on{opacity:1}
+.ideas figcaption{margin-top:8px;display:flex;justify-content:space-between}
+.tpl{display:grid;grid-template-columns:minmax(220px,3fr) 4fr 4fr;gap:24px 40px;padding:30px 0;border-top:1px solid var(--line)}
+.tpl h4{font-weight:400;font-size:26px;letter-spacing:-.02em;margin:8px 0 8px}.tpl p{margin:0 0 8px;font-size:15.5px}.tpl .lab{display:block;margin-bottom:6px}
+.tpl .lab.badge,.badge{display:inline-block;border:1px solid var(--acc);color:var(--acc);padding:2px 8px}
+.bench{display:grid;grid-template-columns:minmax(280px,5fr) 7fr;gap:clamp(24px,4vw,64px);align-items:start}
+.big{font-size:clamp(56px,8vw,128px);font-weight:300;letter-spacing:-.04em;line-height:1}.big small{font-size:.32em;color:var(--mut);letter-spacing:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}td.n{font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap}
+.bar{display:inline-block;height:6px;background:var(--acc);vertical-align:middle;margin-right:8px}
+pre{background:var(--ink);color:#e7e3d6;padding:18px 20px;overflow:auto;font:13px/1.6 "IBM Plex Mono",monospace;margin:24px 0 0}
+footer{padding:40px var(--pad) 70px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(28,26,21,.94);display:none;align-items:center;justify-content:center;padding:54px 3vw 3vw}
+#lb.on{display:flex}#lb .in{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#lb img,#lb video{max-width:100%;max-height:100%;object-fit:contain}#lb iframe,#lb canvas{width:100%;height:100%;border:0;background:var(--panel)}
+#lb .x{position:absolute;top:10px;right:3vw;background:transparent;border:1px solid #8d8778;color:#e7e3d6}
+#lb .msg{color:#e7e3d6;max-width:52ch;font-size:15px}
+@media(max-width:820px){.top,.bench{grid-template-columns:1fr}.tpl{grid-template-columns:1fr}nav a{display:none}:root{--h:150px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}}
+
+.what{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;border-top:1px solid var(--line)}.what a{display:block;text-decoration:none;padding:22px 22px 26px 0;border-bottom:1px solid var(--line)}.what b{display:block;font-weight:400;font-size:26px;letter-spacing:-.02em;margin:6px 0 8px;transition:color .2s ease}.what a:hover b{color:var(--acc)}.what span{font-size:15px;color:#3a362d}
+h1 em{display:block}.sl{font-size:clamp(19px,2vw,28px);font-weight:300;margin:0 0 22px;max-width:40ch}
+.cta{display:inline-block;margin-top:26px;font:500 13px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--panel);padding:14px 20px;transition:background .2s ease}.cta:hover{background:var(--acc)}
+.top h3 a{text-decoration:none}.top h3 a:hover{color:var(--acc)}a.btn{display:inline-block;font:500 12px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--acc);color:#fff;padding:10px 16px}
+.list{border-top:1px solid var(--line);max-width:1100px}.list div{display:grid;grid-template-columns:minmax(150px,1fr) 3fr;gap:20px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}.list b{font:500 13px "IBM Plex Mono",monospace;letter-spacing:.03em}
+.fn{font-size:13px;color:var(--mut);max-width:80ch;margin-top:34px}sup a{color:var(--acc);text-decoration:none}.soon{font-weight:300;font-size:clamp(30px,4.2vw,60px);letter-spacing:-.03em;color:var(--ink);margin:0 0 30px}
+@media(max-width:900px){.what{grid-template-columns:1fr 1fr}.list div{grid-template-columns:1fr}}
+.qs{background:#14130f;color:#cfe8d6;padding:20px 22px;font:13px/1.7 'IBM Plex Mono',monospace;max-width:760px;overflow:auto;margin:0 0 26px}.ex{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:1100px}.ex a{text-decoration:none}.ex img{width:100%;display:block}.ex span{display:block;font:12px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-top:8px}
+.word{font-weight:300;font-size:clamp(30px,3.4vw,52px);letter-spacing:-.03em;margin:0 0 clamp(18px,3vw,40px)}.word i,.wm i{font:500 .32em 'IBM Plex Mono',monospace;font-style:normal;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-left:.7em;vertical-align:.9em}.wm i{font-size:.8em;vertical-align:0;margin-left:.6em}.kn{display:flex;flex-wrap:wrap;gap:14px 44px;margin:8px 0 34px}.kn b{display:block;font-weight:300;font-size:clamp(30px,3.4vw,50px);letter-spacing:-.02em;line-height:1.05}.kn span{font:12px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}.bf{width:100%;display:block;margin:10px 0 8px}.bh{font-weight:500;font-size:18px;margin:40px 0 4px}.bp{max-width:74ch;margin:0 0 10px}.addt{margin-top:40px;max-width:74ch}.addt h3{font-weight:400;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;margin:0 0 10px}
+</style>
+</head>
+<body>
+<nav><b class="wm">Omninvent<i>Open</i></b><a href="#showcase">Showcase</a><a href="starter/index.html">Starter</a><a href="#bench">Bench</a><a href="#templates">Templates</a><button id="lang" class="ghost">中文</button></nav>
+
+<header>
+<div class="word">Omninvent<i>Open</i></div><!-- to drop the OPEN label, delete <i>Open</i> here and in the nav -->
+<h1 data-zh="工程，由 AI 重新定义。">Engineering, redefined by AI.</h1>
+<p class="sl" data-zh="从一个想法，到一台完整的智能设备：设计过，仿真过，验证过。">From one idea to a complete intelligent device — designed, simulated, verified.</p>
+<p class="lede" data-zh="以前做一台硬件产品，要一个团队忙好几个月。我们做了一套系统来干这些工程活。你说想要什么设备，它来定外形、选零件算价钱、接线、算供电、画出能直接打印的外壳、写固件和装配说明。每一步都要先过工程检查，才能往下走。">A hardware product used to need a team and several months. We built a system that does the engineering. You describe the device. It designs the form, picks and prices the parts, wires them, sizes the power, models an enclosure you can print, and writes the firmware and the build guide. Each step has to pass engineering checks before the next one starts.</p>
+<p class="note" data-zh="下面九台设备都是它做出来的，文件全在这里。它们是设计方案，过了自动化的工程检查，每台都带一张验证表。">The nine devices below came out of it. All their files are here. They are design packages, verified by automated engineering checks. Each has its own verification sheet.</p>
+<div class="mosaic"><video autoplay muted loop playsinline poster="assets/anim/montage.jpg" aria-label="Nine intelligent devices, each engineered from a one-line idea"><source src="assets/anim/montage.mp4" type="video/mp4"><img src="assets/anim/montage.gif" alt="Nine intelligent devices, each engineered from a one-line idea"></video></div>
+<div class="spin"><img src="assets/turntables.gif" alt="Turntables of five of the devices" loading="lazy"></div>
+<div class="count" id="count"></div>
+<div class="what">
+<a href="#showcase"><span class="lab">01</span><b>Showcase</b><span data-zh="完整系统做出来的九台设备，文件全部公开。">Nine devices our full system designed. All files included.</span></a>
+<a href="#starter"><span class="lab">02</span><b>Starter</b><span data-zh="给编程助手用的技能，今天就能用。说出你想做的设备，拿到接线表、零件清单、能打印的外壳和三维预览。">A skill for your coding agent. It works today. Describe a device and get a wiring table, a parts list, a printable enclosure and a 3D preview.</span></a>
+<a href="#bench"><span class="lab">03</span><b>Bench</b><span data-zh="161 个各埋了一处错的设计，49 个没错的，20 道题，外加给你的检查器打分的办法。">161 designs with one seeded fault each, 49 correct ones, 20 task briefs, and a way to score your own checker.</span></a>
+<a href="#templates"><span class="lab">04</span><b>Templates</b><span data-zh="从一台已经跑通的开源设计改起，做成你自己的。">Start from an open design that already works and make it yours.</span></a>
+</div>
+</header>
+
+<div id="showcase"></div><div id="gallery"></div>
+
+<section id="starter">
+<div class="lab"><i>02</i> Starter</div>
+<h2 data-zh="带上你的编程助手，今天就做一台。">Bring your coding agent. Make a device today.</h2>
+<p class="sub" data-zh="Starter 是一个技能文件夹，Claude Code、Codex、Cursor 都能用。告诉助手你想做什么，它会写出接线表和零件清单，用脚本画一个能打印的外壳，再生成一页三维预览，可以转着看，也可以拆开看。">Starter is a skill folder for Claude Code, Codex or Cursor. Tell the agent what you want to build. It writes the wiring table and the parts list, scripts an enclosure you can print, and builds a 3D page you can spin and pull apart. <a href="starter/index.html">See how it works →</a></p>
+<pre class="qs">cp -r starter ~/.claude/skills/omninvent-starter
+pip install build123d</pre>
+<div class="ex"><a href="starter/desk-thermometer/preview.html"><img src="starter/desk-thermometer/preview.jpg" alt="Desk thermometer, exploded preview" loading="lazy"><span data-zh="例子一：桌面温度计 · 打开三维预览">Example 1 · desk thermometer · open the 3D preview</span></a><a href="starter/dial-lamp/preview.html"><img src="starter/dial-lamp/preview.jpg" alt="Dial lamp, exploded preview" loading="lazy"><span data-zh="例子二：旋钮台灯 · 打开三维预览">Example 2 · dial lamp · open the 3D preview</span></a></div>
+<p class="sub" style="margin-top:26px" data-zh="Starter 是公开的轻量版。上面那些作品出自 Omninvent 的完整系统，完整系统很快就来。">Starter is the open, lightweight path. The showcase above was produced by Omninvent's full system — coming soon.</p>
+</section>
+
+<section id="ideas">
+<div class="lab"><i>+</i> <span data-zh="还在路上">In progress</span></div>
+<h2 data-zh="还有十八个想法，五十四个外形方向。">Eighteen more ideas. Fifty-four form directions.</h2>
+<p class="sub" data-zh="这些想法做到了第三步：需求写好了，零件和价钱列好了，外形各出了三个三维方案。点图片看下一个方案。">These got as far as a requirement, a priced parts list and three 3D form studies. Click a picture to see the next study.</p>
+<div class="ideas" id="ideaGrid"></div>
+</section>
+
+<section id="bench">
+<div class="lab"><i>03</i> Bench</div>
+<h2 data-zh="第一个端到端的智能设备 AI 工程基准：从需求到固件。">The first end-to-end benchmark for AI engineering of intelligent devices, from requirement to firmware.</h2>
+<p class="sub" data-zh="AI 做工程，也会犯工程上的错。舵机接到了不对的那路电上。螺丝画上了，其实什么都没拧住。交付单上写着“已验证”，可没人查过。我们拿正确的设计，每个故意埋一处错，一共 161 个；又放进 49 个看着怪、其实没错的设计。然后数：错的拦住了几个，对的被冤枉了几个。">An AI doing engineering makes engineering mistakes. It puts a servo on the wrong rail. It draws a screw that joins nothing. It writes “verified” next to something nobody checked. We took correct designs and seeded one fault in each, 161 in all. We added 49 designs that look odd but are correct. Then we counted how many faults were caught and how many correct designs were blocked.</p>
+<div class="kn"><div><b>6</b><span data-zh="个打分维度">scored dimensions</span></div><div><b>20</b><span data-zh="道公开题，另有一组封存">public tasks + a sealed set</span></div><div><b>161</b><span data-zh="个埋下的错">seeded faults</span></div><div><b>49</b><span data-zh="个没错的对照">correct controls</span></div><div><b>199</b><span data-zh="个案例文件夹">case folders</span></div></div>
+<img class="bf" src="assets/bench/pipeline.svg" alt="The stages of a device design and the cases at each stage" loading="lazy">
+<div class="bh" data-zh="一个案例是怎么来的">How a case is made</div><p class="bp" data-zh="拿一份正确的设计，改错一处，把答案记下来。">Take a correct design. Change one thing so that it is wrong. Keep the label.</p>
+<img class="bf" src="assets/bench/case.svg" alt="A correct design, one seeded fault, the label, and what a checker answers" loading="lazy">
+<div class="bh" data-zh="覆盖了什么">What is covered</div><p class="bp" data-zh="一个方块是一个案例。实心的埋了错，空心的是对照：看着怪、其实没错。放对照是因为，一个什么都拒绝的检查器能拦住所有的错，可它一点用也没有。">One tile per case. Filled tiles have a seeded fault. Outlined tiles are controls: designs that look odd and are correct. Controls are there because a checker that rejects everything would catch every fault and still be useless.</p>
+<img class="bf" src="assets/bench/coverage.svg" alt="Coverage grid" loading="lazy">
+<div class="bh" data-zh="参考成绩">Reference result</div>
+<div class="bench">
+<div>
+<div class="big" id="bCatch"></div><div class="lab" data-zh="埋下的错，被拦住">seeded faults caught</div>
+<div class="big" id="bFalse" style="margin-top:28px"></div><div class="lab" data-zh="没错的设计，被误拦">false alarms on correct designs</div>
+<p style="margin-top:28px;max-width:44ch" data-zh="这是 Omninvent 自己的验证系统跑出来的数，验证系统不在这个仓库里。案例、答案和打分规则都在 benchmark/ 里，拿你的检查器或智能体跑一遍，比一比。另外还有 10 道题封着没公开。">These numbers come from Omninvent's verification stack, which is not in this repo. The cases, their labels and the scoring rules are in <code>benchmark/</code>. Run your own checker or agent on them and compare. Ten more tasks are kept sealed.</p>
+<a class="cta" href="report.html" data-zh="看评测报告 →">Read the evaluation report →</a>
+</div>
+<div><table id="bTable"></table><img src="assets/radar.png" alt="Radar: faults caught and correct designs passed, per dimension" style="margin-top:28px;width:100%" loading="lazy"></div>
+</div>
+<img class="bf" src="assets/bench/families.svg" alt="Reference result by fault family" loading="lazy" style="margin-top:30px">
+<div class="bh" data-zh="交一份成绩">Submit a result</div><pre class="qs">echo '{"id": "pw-ldo-overloaded", "faulty": true, "step": "wiring"}' &gt;&gt; predictions.jsonl
+python benchmark/score.py predictions.jsonl
+# open an issue with the table it prints</pre>
+</section>
+
+<section id="templates">
+<div class="lab"><i>04</i> Templates</div>
+<h2 data-zh="从一台已经跑通的设计改起。">Start from a design that already works.</h2>
+<p class="sub" data-zh="模板是一个起点。它基于一台很多人已经在用的开源设计，所以最难的那部分是跑通了的。你挑一个，改外壳、布局、角色和配件；让它稳定工作的那些部分不动。下面四个的规格已经写好（spec ready），展示区里还没有用它们做出来的成品。">A template is a starting point built on an open design that many people already use, so the hard part is known to work. You pick one and change the enclosure, the layout, the character and the add-ons. The parts that make it work reliably stay fixed. The four below are spec ready: fully specified, with no finished device from them in the showcase yet.</p>
+<div id="tplList"></div>
+<div class="addt"><h3 data-zh="加一个你自己的模板">Add your own template</h3><p data-zh="这是我们最需要帮手的地方。你要是知道一台跑得通的开源设计，就把它写成模板：填一份 template.json，写一页简短的 README，提一个 pull request。要填的字段和要带的东西都在 templates/README.md 里。">This is where we most want help. If you know an open design that works, write it down as a template: fill in one <code>template.json</code>, add a short README, and open a pull request. The fields and the checklist are in <code>templates/README.md</code>.</p></div>
+</section>
+
+<section id="soon">
+<p class="soon" data-zh="还有更多，很快。">More soon.</p>
+</section>
+
+<footer><span data-zh="代码和我们自己的设计用 Apache-2.0 许可。第三方声明见 NOTICE。">Code and our own designs are under Apache-2.0. Third-party notices are in NOTICE.</span> · Omninvent</footer>
+
+<div id="lb"><button class="x">Close</button><div class="in"></div></div>
+
+<script src="assets/data.js"></script>
+<script>const SITE=window.SITE;
+let L='en';const $=s=>document.querySelector(s),T=(en,zh)=>L==='zh'&&zh?zh:en,G=s=>'gallery/'+s+'/';
+const STEP=[['Idea','想法'],['Form concepts','外形方向'],['Wiring','接线'],['Structure','结构'],['Turntable','转一圈'],['Final render','成品图'],['Assembly','装配'],['In the dark','关灯以后']];
+function tile(c,i,name,inner,extra=''){return `<div class="tile ${c} ${extra}"><span class="lab"><i>0${i}</i> ${T(...STEP[name])}</span><div class="box">${inner}</div></div><span class="arrow">→</span>`}
+function prod(p,i){const g=G(p.slug),im=(f,a='')=>`<img loading="lazy" src="${f.startsWith('../')?g+f:g+f}" alt="${a}" data-full="${g+f}">`;
+ const con=[p.chosen,...p.concepts.filter(c=>c!==p.chosen)].map(c=>im(`03-form/concept_${c}_hero.jpg`,'concept '+c)).join('');
+ const turn=p.turntable?tile('t-turn',5,4,`<img loading="lazy" src="${g}05-structure/render_hero.jpg" data-gif="${g}05-structure/turntable.gif" data-still="${g}05-structure/render_hero.jpg" alt="turntable">`):tile('t-fin',5,7,im('05-structure/render_dark.jpg','dark'));
+ const exp=p.slug==='air-beacon'?tile('t-exp',4,6,`<img loading="lazy" src="assets/air-beacon/assembly.jpg" data-full="assets/air-beacon/assembly.jpg" alt="assembly">`,'wide'):tile('t-exp',4,3,im('05-structure/render_exploded.jpg','exploded'));
+ const acts=[`<a class="btn" href="${g}index.html">${T('Open the engineering dossier','打开工程档案')} →</a>`,`<button class="ghost" data-3d="${g+p.glb}">${T('Open in 3D','三维查看')}</button>`,p.guide?`<button class="ghost" data-frame="${g}07-deliver/guide.html">${T('Step-by-step assembly guide','一步一步装配指南')}</button>`:'',p.film?`<button class="ghost" data-video="${g}10-film/film_en.mp4">${T('Intro film','介绍短片')}</button>`:'',p.explainer?`<button class="ghost" data-frame="${g}explainer/index.html">${T('Take-apart mini-game','拆解小游戏')}</button>`:''].join('');
+ const lk=[['index.html','Dossier','工程档案'],['README.md','Package','整套方案'],['01-need/need.md','Need','需求'],['02-plan/plan.md','Plan','方案'],['07-deliver/bom.csv','BOM','零件清单'],['04-wiring/wiring.md','Wiring','接线表'],['05-structure/assembly.step','STEP','STEP'],['06-firmware/platformio.ini','Firmware','程序'],['07-deliver/assembly.md','Build guide','装配说明'],[p.verification,'Verification sheet','验证页']];
+ return `<article class="prod" id="${p.slug}"><div class="top"><div><span class="lab"><i>${String(i+1).padStart(2,'0')}</i> / ${String(SITE.products.length).padStart(2,'0')}</span><h3><a href="${g}index.html">${T(p.title,p.title_zh)}</a></h3><p class="idea">${T(p.idea,p.idea_zh)}</p>
+ <div class="stat"><span><b>${p.parts}</b> ${T('parts','种零件')}</span><span><b>CNY ${p.bom}</b> ${T('parts cost','零件成本')}</span><span><b>${p.printed}</b> ${T('printed parts','个打印件')}</span><span><b>${p.hours} h</b> ${T('print time','打印')}</span><span><b>${p.pairs}</b> ${T('part pairs, 0 collisions','对零件，0 处相碰')}</span><span><b>${p.tests}</b> ${T('logic tests passed','条逻辑测试通过')}</span><span><b>${p.nchecks}</b> ${T('machine check reports','份机器检查报告')}</span></div>
+ <div class="acts">${acts}</div></div><video class="banner" autoplay muted loop playsinline preload="metadata" poster="assets/anim/${p.slug}.jpg" aria-label="${p.title}"><source src="assets/anim/${p.slug}.mp4" type="video/mp4"><img src="assets/anim/${p.slug}.gif" alt="${p.title}"></video></div>
+ <div class="strip">${tile('t-idea',1,0,`<span>“${T(p.idea,p.idea_zh)}”</span>`)}${tile('t-con',2,1,con)}${tile('t-wir',3,2,`<img loading="lazy" src="assets/${p.slug}/wiring.png" data-full="assets/${p.slug}/wiring.png" alt="wiring">`)}${exp}${turn}${tile('t-fin',6,5,im('05-structure/render_hero.jpg','hero')).replace('<span class="arrow">→</span>','')}</div>
+ <div class="links">${lk.map(([f,a,b])=>`<a href="${g+f}">${T(a,b)}</a>`).join('')}</div></article>`}
+function render(){
+ $('#gallery').innerHTML=SITE.products.map(prod).join('');
+ const s=SITE.products.reduce((a,p)=>({parts:a.parts+p.parts,pr:a.pr+p.printed,t:a.t+p.tests}),{parts:0,pr:0,t:0});
+ $('#count').innerHTML=[[SITE.products.length,T('complete devices','台完整的设备')],[s.pr,T('printable parts, all sliced','个打印件，全部切过片')],[s.t,T('firmware logic tests passed','条程序逻辑测试通过')],[SITE.refs.length*3,T('more form directions','个外形方向')]].map(([n,t])=>`<div>${n}<span class="lab">${t}</span></div>`).join('');
+ $('#ideaGrid').innerHTML=SITE.refs.map(r=>`<figure><div class="ph">${'abc'.split('').map((c,i)=>`<img loading="lazy" class="${i?'':'on'}" src="assets/concepts/${r.id}_${c}.jpg" alt="${r.title} ${c}">`).join('')}</div><figcaption class="lab"><span>${T(r.title,r.title_zh)}</span><span class="k">A</span></figcaption></figure>`).join('');
+ $('#tplList').innerHTML=SITE.templates.map(t=>`<div class="tpl"><div><span class="lab badge">${T('Template','模板')}</span><h4>${T(t.title,t.title_zh)}</h4><p>${T(t.line,t.line_zh)}</p><p class="lab">templates/${t.id}</p></div>
+ <div><span class="lab">${T('You can change','你可以改')}</span><p>${T(t.open,t.open_zh)}</p></div>
+ <div><span class="lab">${T('Kept fixed for reliability','为了可靠而固定')}</span><p>${T(t.locked,t.locked_zh)}</p><p class="lab">${T('Built on','基于')} <a href="${t.url}">${t.up.split('/').pop()}</a></p></div></div>`).join('');
+ const b=SITE.bench;$('#bCatch').innerHTML=`${b.caught}<small> / ${b.faults}</small>`;$('#bFalse').innerHTML=`${b.false_alarms}<small> / ${b.controls}</small>`;
+ $('#bTable').innerHTML=`<tr><th>${T('Dimension','维度')}</th><th>${T('Faults caught','拦住的故障')}</th><th>${T('False alarms','误拦')}</th></tr>`+b.dims.map(d=>`<tr><td>${T(d.name,d.name_zh)}</td><td class="n"><span class="bar" style="width:${Math.round(90*d.caught/d.faults)}px"></span>${d.caught} / ${d.faults}</td><td class="n">${d.fa} / ${d.controls}</td></tr>`).join('');
+ document.querySelectorAll('[data-zh]').forEach(e=>{if(!e.dataset.en)e.dataset.en=e.innerHTML;e.innerHTML=L==='zh'?e.dataset.zh:e.dataset.en});
+ $('#lang').textContent=L==='zh'?'English':'中文';document.documentElement.lang=L==='zh'?'zh-CN':'en'}
+render();
+$('#lang').onclick=()=>{L=L==='en'?'zh':'en';render()};
+const lb=$('#lb'),box=$('#lb .in');let stop=null;
+function show(h){box.innerHTML=h;lb.classList.add('on')}function hide(){lb.classList.remove('on');box.innerHTML='';if(stop){stop();stop=null}}
+$('#lb .x').onclick=hide;lb.onclick=e=>{if(e.target===lb||e.target===box)hide()};addEventListener('keydown',e=>e.key==='Escape'&&hide());
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.dataset.gif){const b=t.parentElement,on=b.classList.toggle('on');t.src=on?t.dataset.gif:t.dataset.still;return}
+ if(t.dataset.full)return show(`<img src="${t.dataset.full}">`);
+ if(t.dataset.frame)return show(`<iframe src="${t.dataset.frame}"></iframe>`);
+ if(t.dataset.video)return show(`<video src="${t.dataset.video}" controls autoplay playsinline></video>`);
+ if(t.dataset['3d'])return view3d(t.dataset['3d']);
+ const f=t.closest('.ideas figure');if(f){const im=[...f.querySelectorAll('img')],i=(im.findIndex(x=>x.classList.contains('on'))+1)%im.length;im.forEach((x,k)=>x.classList.toggle('on',k===i));f.querySelector('.k').textContent='ABC'[i]}});
+document.addEventListener('mouseover',e=>{const t=e.target;if(t.dataset&&t.dataset.gif&&!t.parentElement.classList.contains('on')){t.parentElement.classList.add('on');t.src=t.dataset.gif}});
+document.addEventListener('mouseout',e=>{const t=e.target;if(t.dataset&&t.dataset.gif){t.parentElement.classList.remove('on');t.src=t.dataset.still}});
+async function view3d(url){
+ if(location.protocol==='file:')return show(`<p class="msg">${T('The 3D viewer loads the model over http, which a page opened straight from disk cannot do. From the repo folder run <code>python3 -m http.server -d docs 4310</code> and open http://localhost:4310.','三维查看要通过 http 读模型，直接从硬盘打开的页面做不到。在仓库目录下运行 <code>python3 -m http.server -d docs 4310</code>，再打开 http://localhost:4310。')}</p>`);
+ show('<canvas></canvas>');const cv=box.firstChild;
+ try{const THREE=await import('three'),{GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js'),{OrbitControls}=await import('three/addons/controls/OrbitControls.js'),{RoomEnvironment}=await import('three/addons/environments/RoomEnvironment.js');
+  const r=new THREE.WebGLRenderer({canvas:cv,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.toneMapping=THREE.ACESFilmicToneMapping;
+  const sc=new THREE.Scene();sc.background=new THREE.Color(0xe4e1d7);sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+  const cam=new THREE.PerspectiveCamera(32,1,.001,100),ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.autoRotate=true;ctl.autoRotateSpeed=1.2;
+  const g=(await new GLTFLoader().loadAsync(url)).scene;sc.add(g);const bb=new THREE.Box3().setFromObject(g),c=bb.getCenter(new THREE.Vector3()),s=bb.getSize(new THREE.Vector3()).length();
+  ctl.target.copy(c);cam.position.copy(c).add(new THREE.Vector3(.9,.55,1.1).multiplyScalar(s*1.15));cam.near=s/100;cam.far=s*20;
+  let live=true;stop=()=>{live=false;r.dispose()};(function loop(){if(!live)return;const w=cv.clientWidth,h=cv.clientHeight;if(cv.width!==w*r.getPixelRatio()){r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}ctl.update();r.render(sc,cam);requestAnimationFrame(loop)})();
+ }catch(err){show(`<p class="msg">3D viewer could not load: ${err.message}</p>`)}}
+</script>
+</body>
+</html>

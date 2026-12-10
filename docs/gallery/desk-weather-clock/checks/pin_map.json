@@ -1,0 +1,33 @@
+{
+ "status": "pass",
+ "expected": {
+  "PIN_LCD_SCK": 6,
+  "PIN_LCD_MOSI": 7,
+  "PIN_LCD_CS": 5,
+  "PIN_LCD_DC": 4,
+  "PIN_LCD_RST": 3,
+  "PIN_LCD_BL": 1,
+  "PIN_I2C_SDA": 20,
+  "PIN_I2C_SCL": 21
+ },
+ "found": {
+  "PIN_LCD_SCK": 6,
+  "PIN_LCD_MOSI": 7,
+  "PIN_LCD_CS": 5,
+  "PIN_LCD_DC": 4,
+  "PIN_LCD_RST": 3,
+  "PIN_LCD_BL": 1,
+  "PIN_I2C_SDA": 20,
+  "PIN_I2C_SCL": 21
+ },
+ "problems": [],
+ "scope": "逐个核对了接线表里每个信号的名字和引脚号，和程序里 pins.h 的定义一致。没有核对程序别处有没有绕开 pins.h 直接写数字，也没有核对实物上线是不是照表接的。",
+ "_meta": {
+  "inputs": {
+   "04-wiring/interface.json": "109a788b509a13e2",
+   "06-firmware/include/pins.h": "bea73d17707c03e7"
+  },
+  "rules": 2,
+  "at": "2026-12-09 22:10:54"
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "passed": 7,
+ "failed": 0,
+ "ran": true,
+ "exit_code": 0,
+ "status": "pass",
+ "scope": "程序里不碰硬件的判断逻辑，在电脑上跑的测试。不说明接了真的零件以后工作正常。",
+ "_meta": {
+  "inputs": {
+   "04-wiring/interface.json": "109a788b509a13e2",
+   "06-firmware/include/config.h": "c8d38613a8b3fb42",
+   "06-firmware/include/pins.h": "bea73d17707c03e7",
+   "06-firmware/lib/core/clock_core.cpp": "4ceae71c253b7373",
+   "06-firmware/lib/core/clock_core.h": "562947f1544292be",
+   "06-firmware/src/main.cpp": "e17b9d7ec490ec88",
+   "06-firmware/test/test_core/test_core.cpp": "47dc6dd8564d9b9e",
+   "06-firmware/platformio.ini": "c68d088045158f03"
+  },
+  "rules": 2,
+  "at": "2026-12-09 22:10:56"
+ }
+}

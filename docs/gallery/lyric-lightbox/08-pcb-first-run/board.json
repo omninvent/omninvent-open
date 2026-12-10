@@ -1,0 +1,262 @@
+{
+ "name": "lyric-lightbox-carrier",
+ "size_mm": [
+  89,
+  49
+ ],
+ "layers": 2,
+ "holes": [
+  {
+   "x": 3.5,
+   "y": 3.5,
+   "d": 3.2
+  },
+  {
+   "x": 85.5,
+   "y": 3.5,
+   "d": 3.2
+  },
+  {
+   "x": 3.5,
+   "y": 45.5,
+   "d": 3.2
+  },
+  {
+   "x": 85.5,
+   "y": 45.5,
+   "d": 3.2
+  }
+ ],
+ "components": [
+  {
+   "ref": "J1",
+   "value": "FireBeetle 左排 18 脚（RST 端靠 USB）",
+   "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x18_P2.54mm_Vertical",
+   "x": 13,
+   "y": 27.86,
+   "rot": 90,
+   "side": "front",
+   "pads": {
+    "2": "+3V3",
+    "4": "GND",
+    "10": "BTN",
+    "12": "I2S_DIN",
+    "15": "I2S_BCLK",
+    "16": "I2S_LRC"
+   }
+  },
+  {
+   "ref": "J2",
+   "value": "FireBeetle 右排 14 脚（VCC 端靠 USB）",
+   "footprint": "Connector_PinSocket_2.54mm:PinSocket_1x14_P2.54mm_Vertical",
+   "x": 23.16,
+   "y": 5,
+   "rot": 90,
+   "side": "front",
+   "pads": {
+    "1": "+5V",
+    "3": "GND",
+    "12": "LED_3V3",
+    "13": "UART_RX",
+    "14": "UART_TX"
+   }
+  },
+  {
+   "ref": "J3",
+   "value": "按键 XH-2",
+   "footprint": "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal",
+   "x": 24.5,
+   "y": 36.3,
+   "rot": 0,
+   "side": "front",
+   "pads": {
+    "1": "BTN",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "J4",
+   "value": "屏幕板 XH-4",
+   "footprint": "Connector_JST:JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal",
+   "x": 10.5,
+   "y": 36.3,
+   "rot": 0,
+   "side": "front",
+   "pads": {
+    "1": "+5V",
+    "2": "GND",
+    "3": "UART_TX",
+    "4": "UART_RX"
+   }
+  },
+  {
+   "ref": "J5",
+   "value": "灯环 XH-3",
+   "footprint": "Connector_JST:JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal",
+   "x": 36,
+   "y": 36.3,
+   "rot": 0,
+   "side": "front",
+   "pads": {
+    "1": "+5V",
+    "2": "GND",
+    "3": "LED_DIN"
+   }
+  },
+  {
+   "ref": "J6",
+   "value": "5V 电源进 XH-2（来自电源开关）",
+   "footprint": "Connector_JST:JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal",
+   "x": 76.3,
+   "y": 15,
+   "rot": 90,
+   "side": "front",
+   "pads": {
+    "1": "+5V",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "J7",
+   "value": "功放 XH-5",
+   "footprint": "Connector_JST:JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal",
+   "x": 76.3,
+   "y": 39,
+   "rot": 90,
+   "side": "front",
+   "pads": {
+    "1": "+5V",
+    "2": "GND",
+    "3": "I2S_BCLK",
+    "4": "I2S_LRC",
+    "5": "I2S_DIN"
+   }
+  },
+  {
+   "ref": "U1",
+   "value": "74AHCT125 电平转换",
+   "footprint": "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm",
+   "x": 40,
+   "y": 16.5,
+   "rot": 0,
+   "side": "front",
+   "pads": {
+    "1": "GND",
+    "2": "LED_3V3",
+    "3": "LED_5V",
+    "4": "+5V",
+    "5": "GND",
+    "7": "GND",
+    "9": "GND",
+    "10": "+5V",
+    "12": "GND",
+    "13": "+5V",
+    "14": "+5V"
+   }
+  },
+  {
+   "ref": "C2",
+   "value": "100nF U1 电源脚",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "x": 47.5,
+   "y": 12.7,
+   "rot": 0,
+   "side": "front",
+   "pads": {
+    "1": "+5V",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "R1",
+   "value": "330R 灯环数据串联",
+   "footprint": "Resistor_SMD:R_0805_2012Metric",
+   "x": 32,
+   "y": 20,
+   "rot": 0,
+   "side": "front",
+   "pads": {
+    "1": "LED_5V",
+    "2": "LED_DIN"
+   }
+  },
+  {
+   "ref": "C3",
+   "value": "100nF FireBeetle VCC 脚",
+   "footprint": "Capacitor_SMD:C_0805_2012Metric",
+   "x": 24,
+   "y": 9.5,
+   "rot": 0,
+   "side": "front",
+   "pads": {
+    "1": "+5V",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C1",
+   "value": "1000uF 6.3V+ 灯环稳压",
+   "footprint": "Capacitor_SMD:CP_Elec_10x12.5",
+   "x": 66,
+   "y": 13,
+   "rot": 90,
+   "side": "front",
+   "pads": {
+    "1": "+5V",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "C4",
+   "value": "100uF 10V 电源入口",
+   "footprint": "Capacitor_SMD:CP_Elec_6.3x7.7",
+   "x": 64.5,
+   "y": 27.5,
+   "rot": 90,
+   "side": "front",
+   "pads": {
+    "1": "+5V",
+    "2": "GND"
+   }
+  },
+  {
+   "ref": "TP1",
+   "value": "测试排针 2x6",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_2x06_P2.54mm_Vertical",
+   "x": 50,
+   "y": 41.5,
+   "rot": 90,
+   "side": "front",
+   "pads": {
+    "3": "+5V",
+    "4": "+3V3",
+    "5": "I2S_BCLK",
+    "6": "I2S_LRC",
+    "7": "I2S_DIN",
+    "8": "UART_TX",
+    "9": "UART_RX",
+    "10": "BTN",
+    "11": "LED_DIN",
+    "12": "LED_3V3"
+   }
+  },
+  {
+   "ref": "TP2",
+   "value": "地测试焊盘（穿孔，2.5 毫米）",
+   "footprint": "TestPoint:TestPoint_THTPad_D2.5mm_Drill1.2mm",
+   "x": 69.5,
+   "y": 43.5,
+   "rot": 0,
+   "side": "front",
+   "pads": {
+    "1": "GND"
+   }
+  }
+ ],
+ "power_nets": [
+  "GND",
+  "+5V",
+  "+3V3"
+ ],
+ "single_pad_ok": []
+}

@@ -1,0 +1,35 @@
+[
+ {
+  "id": "a",
+  "name": "立式光盒",
+  "size_mm": [
+   116,
+   84,
+   146
+  ],
+  "fits": true,
+  "problems": []
+ },
+ {
+  "id": "b",
+  "name": "横放小电视",
+  "size_mm": [
+   176,
+   72,
+   104
+  ],
+  "fits": true,
+  "problems": []
+ },
+ {
+  "id": "c",
+  "name": "圆柱灯笼",
+  "size_mm": [
+   116,
+   116,
+   148
+  ],
+  "fits": true,
+  "problems": []
+ }
+]

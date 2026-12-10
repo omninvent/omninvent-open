@@ -1,0 +1,63 @@
+{
+ "name": "lyric-lightbox-carrier",
+ "size_mm": [
+  89,
+  49
+ ],
+ "precheck_errors": [],
+ "n_components": 15,
+ "n_nets": 12,
+ "build_errors": [],
+ "drc_errors": 0,
+ "drc_warnings": 2,
+ "unconnected": 0,
+ "drc_error_list": [],
+ "unconnected_list": [],
+ "readback": {
+  "files": [
+   "board-B_Adhesive.gba",
+   "board-B_Courtyard.gbr",
+   "board-B_Cu.gbl",
+   "board-B_Fab.gbr",
+   "board-B_Mask.gbs",
+   "board-B_Paste.gbp",
+   "board-B_Silkscreen.gbo",
+   "board-Edge_Cuts.gm1",
+   "board-F_Adhesive.gta",
+   "board-F_Courtyard.gbr",
+   "board-F_Cu.gtl",
+   "board-F_Fab.gbr",
+   "board-F_Mask.gts",
+   "board-F_Paste.gtp",
+   "board-F_Silkscreen.gto",
+   "board-Margin.gbr",
+   "board-User_1.gbr",
+   "board-User_2.gbr",
+   "board-User_3.gbr",
+   "board-User_4.gbr",
+   "board-User_Comments.gbr",
+   "board-User_Drawings.gbr",
+   "board-User_Eco1.gbr",
+   "board-User_Eco2.gbr",
+   "board-job.gbrjob",
+   "board.drl",
+   "positions.csv"
+  ],
+  "copper_layers": 2,
+  "outline_mm": [
+   89.0,
+   49.0
+  ],
+  "min_drill_mm": 0.3,
+  "drill_sizes_mm": [
+   0.3,
+   0.4,
+   0.95,
+   1.0,
+   1.2,
+   3.2
+  ]
+ },
+ "readback_mismatch": [],
+ "passed": true
+}

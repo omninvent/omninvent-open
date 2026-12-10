@@ -1,0 +1,171 @@
+{
+ "parts": [
+  {
+   "file": "print_base_bottom.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    85.5,
+    73.5,
+    7.0
+   ],
+   "bed_cm2": 48.11,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 60,
+   "warning": ""
+  },
+  {
+   "file": "print_base_shell.stl",
+   "overhang_cm2": 2.9,
+   "size_mm": [
+    90.0,
+    78.0,
+    37.0
+   ],
+   "bed_cm2": 42.95,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 183,
+   "warning": ""
+  },
+  {
+   "file": "print_body_bottom.stl",
+   "overhang_cm2": 2.8,
+   "size_mm": [
+    58.0,
+    48.0,
+    33.2
+   ],
+   "bed_cm2": 20.38,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 99,
+   "warning": ""
+  },
+  {
+   "file": "print_body_top.stl",
+   "overhang_cm2": 3.6,
+   "size_mm": [
+    58.0,
+    48.0,
+    14.8
+   ],
+   "bed_cm2": 18.12,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 52,
+   "warning": ""
+  },
+  {
+   "file": "print_face_panel.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    50.0,
+    46.0,
+    4.7
+   ],
+   "bed_cm2": 12.95,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 12,
+   "warning": ""
+  },
+  {
+   "file": "print_fin_L.stl",
+   "overhang_cm2": 0.3,
+   "size_mm": [
+    31.0,
+    18.8,
+    7.2
+   ],
+   "bed_cm2": 3.24,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 9,
+   "warning": ""
+  },
+  {
+   "file": "print_fin_R.stl",
+   "overhang_cm2": 0.3,
+   "size_mm": [
+    31.0,
+    18.8,
+    7.2
+   ],
+   "bed_cm2": 3.24,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 9,
+   "warning": ""
+  },
+  {
+   "file": "print_head_back.stl",
+   "overhang_cm2": 2.5,
+   "size_mm": [
+    62.0,
+    58.0,
+    12.0
+   ],
+   "bed_cm2": 27.93,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 74,
+   "warning": ""
+  },
+  {
+   "file": "print_head_front.stl",
+   "overhang_cm2": 3.6,
+   "size_mm": [
+    62.0,
+    58.0,
+    30.0
+   ],
+   "bed_cm2": 7.94,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 110,
+   "warning": ""
+  },
+  {
+   "file": "print_neck.stl",
+   "overhang_cm2": 0.3,
+   "size_mm": [
+    26.0,
+    22.0,
+    27.7
+   ],
+   "bed_cm2": 4.85,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 17,
+   "warning": ""
+  },
+  {
+   "file": "print_test_fit.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    72.0,
+    22.0,
+    12.0
+   ],
+   "bed_cm2": 15.79,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 40,
+   "warning": ""
+  }
+ ],
+ "total_hours": 11.1,
+ "all_sliced": true
+}

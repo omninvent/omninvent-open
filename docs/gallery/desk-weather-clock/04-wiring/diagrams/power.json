@@ -1,0 +1,89 @@
+{
+ "type": "architecture",
+ "title": "电从哪来，到哪去",
+ "eyebrow": "",
+ "lang": "zh-CN",
+ "legend": false,
+ "budget": "off",
+ "dir": "TB",
+ "nodes": [
+  {
+   "id": "n0",
+   "label": "USB",
+   "sub": "5 V · 最多 500 mA",
+   "kind": "input",
+   "row": 0,
+   "col": 1
+  },
+  {
+   "id": "n1",
+   "label": "ESP32-C3 迷你开发板（主控，连 Wi…",
+   "sub": "线性稳压 → 3.3 V · 最多 待测",
+   "row": 2,
+   "col": 1
+  },
+  {
+   "id": "n2",
+   "label": "5 V 这一路",
+   "sub": "5v",
+   "kind": "store",
+   "row": 1,
+   "col": 1
+  },
+  {
+   "id": "n3",
+   "label": "3.3 V 这一路",
+   "sub": "3v3",
+   "kind": "store",
+   "row": 3,
+   "col": 1
+  },
+  {
+   "id": "n4",
+   "label": "ESP32-C3 迷你开发板（主控，连 Wi…",
+   "sub": "平均 84 mA · 峰值 335 mA",
+   "row": 4,
+   "col": 0
+  },
+  {
+   "id": "n5",
+   "label": "2.0 寸 IPS 彩屏",
+   "sub": "平均 待测 · 峰值 46 mA",
+   "row": 4,
+   "col": 1
+  },
+  {
+   "id": "n6",
+   "label": "温湿度传感器",
+   "sub": "平均 待测 · 峰值 待测",
+   "row": 4,
+   "col": 2
+  }
+ ],
+ "edges": [
+  [
+   "n2",
+   "n1"
+  ],
+  [
+   "n0",
+   "n2"
+  ],
+  [
+   "n1",
+   "n3"
+  ],
+  [
+   "n3",
+   "n4"
+  ],
+  [
+   "n3",
+   "n5"
+  ],
+  [
+   "n3",
+   "n6"
+  ]
+ ]
+}

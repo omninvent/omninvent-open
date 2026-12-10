@@ -1,0 +1,75 @@
+{
+ "type": "architecture",
+ "title": "谁和主控说话",
+ "eyebrow": "",
+ "lang": "zh-CN",
+ "legend": false,
+ "budget": "off",
+ "nodes": [
+  {
+   "id": "mcu",
+   "label": "ESP32-C3 迷你开发板（主控，连 Wi…",
+   "sub": "微雪 ESP32-C3-Zero (ESP32-C3FH…",
+   "focal": true,
+   "row": 0,
+   "col": 1
+  },
+  {
+   "id": "p1",
+   "label": "2.0 寸 IPS 彩屏",
+   "sub": "CLK DIN CS DC RST BL",
+   "row": 0,
+   "col": 0
+  },
+  {
+   "id": "p2",
+   "label": "温湿度传感器",
+   "sub": "SDA SCL",
+   "row": 1,
+   "col": 0
+  },
+  {
+   "id": "p3",
+   "label": "splice_3v3",
+   "sub": "引脚表里没有，只有连线",
+   "kind": "muted",
+   "row": 0,
+   "col": 2
+  },
+  {
+   "id": "p4",
+   "label": "splice_gnd",
+   "sub": "引脚表里没有，只有连线",
+   "kind": "muted",
+   "row": 1,
+   "col": 2
+  }
+ ],
+ "edges": [
+  {
+   "from": "mcu",
+   "to": "p1",
+   "label": "SPI+PWM · GPIO 6,7,5,4,3,1"
+  },
+  {
+   "from": "mcu",
+   "to": "p2",
+   "label": "I2C · GPIO 20,21",
+   "both": true
+  },
+  {
+   "from": "mcu",
+   "to": "p3",
+   "label": "3.3",
+   "kind": "muted",
+   "both": true
+  },
+  {
+   "from": "mcu",
+   "to": "p4",
+   "label": "1 根线",
+   "kind": "muted",
+   "both": true
+  }
+ ]
+}

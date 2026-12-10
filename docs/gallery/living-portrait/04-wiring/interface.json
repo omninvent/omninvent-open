@@ -1,0 +1,84 @@
+{
+  "mcu": {
+    "part_id": "screen_board",
+    "model": "Waveshare ESP32-S3-LCD-7 (ESP32-S3, 8 MB PSRAM, 7-inch 800x480, no touch)",
+    "chip_note": "This is an ESP32-S3, not the classic ESP32. The classic-ESP32 pin rules (GPIO 34-39 input only, 6-11 flash) do not apply. On the S3 the start-up pins are 0, 3, 45 and 46, and the memory chips use 26-37. We add no new GPIO wiring at all: both sensors plug into the board's own I2C header (GPIO 8 and 9), which are none of those pins. Every other GPIO is already used by the screen, microSD slot, RS485 and USB on this board (maker's wiki)."
+  },
+  "pins": [
+    {"gpio": 8, "dir": "io", "to_part": "distance_sensor", "to_pin": "D (SDA)", "signal": "I2C data", "note": "Reached through the board's I2C header and the I2C hub. Shared bus. Distance sensor address 0x29."},
+    {"gpio": 9, "dir": "out", "to_part": "distance_sensor", "to_pin": "C (SCL)", "signal": "I2C clock", "note": "Reached through the board's I2C header and the I2C hub. Shared bus."},
+    {"gpio": 8, "dir": "io", "to_part": "light_sensor", "to_pin": "D (SDA)", "signal": "I2C data", "note": "Same bus as above, second hub port. Light sensor address 0x10."},
+    {"gpio": 9, "dir": "out", "to_part": "light_sensor", "to_pin": "C (SCL)", "signal": "I2C clock", "note": "Same bus as above, second hub port."}
+  ],
+  "bus": {
+    "i2c": {
+      "sda_gpio": 8,
+      "scl_gpio": 9,
+      "already_on_bus": "The board's CH422G IO expander. The maker's wiki marks addresses 0x20-0x27, 0x30-0x3F and 0x5D as taken.",
+      "added": [
+        {"part_id": "distance_sensor", "address": "0x29"},
+        {"part_id": "light_sensor", "address": "0x10"}
+      ],
+      "conflict": "none",
+      "warning": "The same two wires also control the screen backlight and the microSD card (through the IO expander). A shorted or crushed sensor cable can freeze the bus, so the screen goes dark and clips stop. Unplug the sensor cable to test."
+    }
+  },
+  "wires": [
+    {"id": "W1", "from": "power_adapter.USB-C plug", "to": "screen_board.USB (native USB-C port)", "color": "as supplied (identify by tag W1)", "length_mm": 180, "voltage": "5 V", "gauge": "as supplied, unknown", "purpose": "Powers the whole frame. 180 mm is the run inside the frame (bottom notch, up the back channel). The adapter's full cable length is unknown.", "connector": "USB-C"},
+    {"id": "W2a", "from": "screen_board.I2C header VCC", "to": "i2c_hub.IN +", "color": "as supplied (identify by tag W2a)", "length_mm": 150, "voltage": "3.3 V", "gauge": "as supplied, thin signal wire", "purpose": "Power for both sensors.", "connector": "PH2.0 4-pin on board; Gravity 4-pin on hub"},
+    {"id": "W2b", "from": "screen_board.I2C header GND", "to": "i2c_hub.IN -", "color": "as supplied (identify by tag W2b)", "length_mm": 150, "voltage": "0 V (ground)", "gauge": "as supplied, thin signal wire", "purpose": "Ground for both sensors. The hub splits it; no other ground wires.", "connector": "PH2.0 4-pin on board; Gravity 4-pin on hub"},
+    {"id": "W2c", "from": "screen_board.I2C header SCL (GPIO9)", "to": "i2c_hub.IN C", "color": "as supplied (identify by tag W2c)", "length_mm": 150, "voltage": "3.3 V logic", "gauge": "as supplied, thin signal wire", "purpose": "I2C clock.", "connector": "PH2.0 4-pin on board; Gravity 4-pin on hub"},
+    {"id": "W2d", "from": "screen_board.I2C header SDA (GPIO8)", "to": "i2c_hub.IN D", "color": "as supplied (identify by tag W2d)", "length_mm": 150, "voltage": "3.3 V logic", "gauge": "as supplied, thin signal wire", "purpose": "I2C data.", "connector": "PH2.0 4-pin on board; Gravity 4-pin on hub"},
+    {"id": "W3a", "from": "i2c_hub.OUT1 +", "to": "distance_sensor.+", "color": "as supplied (identify by tag W3)", "length_mm": 100, "voltage": "3.3 V", "gauge": "as supplied", "purpose": "Distance sensor power.", "connector": "Gravity 4-pin both ends"},
+    {"id": "W3b", "from": "i2c_hub.OUT1 -", "to": "distance_sensor.-", "color": "as supplied (identify by tag W3)", "length_mm": 100, "voltage": "0 V (ground)", "gauge": "as supplied", "purpose": "Distance sensor ground.", "connector": "Gravity 4-pin both ends"},
+    {"id": "W3c", "from": "i2c_hub.OUT1 C", "to": "distance_sensor.C", "color": "as supplied (identify by tag W3)", "length_mm": 100, "voltage": "3.3 V logic", "gauge": "as supplied", "purpose": "Distance sensor clock.", "connector": "Gravity 4-pin both ends"},
+    {"id": "W3d", "from": "i2c_hub.OUT1 D", "to": "distance_sensor.D", "color": "as supplied (identify by tag W3)", "length_mm": 100, "voltage": "3.3 V logic", "gauge": "as supplied", "purpose": "Distance sensor data.", "connector": "Gravity 4-pin both ends"},
+    {"id": "W4a", "from": "i2c_hub.OUT2 +", "to": "light_sensor.+", "color": "as supplied (identify by tag W4)", "length_mm": 100, "voltage": "3.3 V", "gauge": "as supplied", "purpose": "Light sensor power.", "connector": "Gravity 4-pin both ends"},
+    {"id": "W4b", "from": "i2c_hub.OUT2 -", "to": "light_sensor.-", "color": "as supplied (identify by tag W4)", "length_mm": 100, "voltage": "0 V (ground)", "gauge": "as supplied", "purpose": "Light sensor ground.", "connector": "Gravity 4-pin both ends"},
+    {"id": "W4c", "from": "i2c_hub.OUT2 C", "to": "light_sensor.C", "color": "as supplied (identify by tag W4)", "length_mm": 100, "voltage": "3.3 V logic", "gauge": "as supplied", "purpose": "Light sensor clock.", "connector": "Gravity 4-pin both ends"},
+    {"id": "W4d", "from": "i2c_hub.OUT2 D", "to": "light_sensor.D", "color": "as supplied (identify by tag W4)", "length_mm": 100, "voltage": "3.3 V logic", "gauge": "as supplied", "purpose": "Light sensor data.", "connector": "Gravity 4-pin both ends"}
+  ],
+  "ports": [
+    {"port": "screen_board USB-C (native USB)", "have": 1, "need": 1, "used_by": "W1 power"},
+    {"port": "screen_board USB-C (UART)", "have": 1, "need": 0, "used_by": "empty"},
+    {"port": "screen_board I2C header", "have": 1, "need": 1, "used_by": "W2 to the hub (two sensors need a splitter)"},
+    {"port": "screen_board sensor/ADC header", "have": 1, "need": 0, "used_by": "empty"},
+    {"port": "screen_board UART, CAN, RS485 headers", "have": 3, "need": 0, "used_by": "empty"},
+    {"port": "screen_board battery PH2.0 socket", "have": 1, "need": 0, "used_by": "empty, never plug a battery in (no battery in this product)"},
+    {"port": "screen_board microSD slot", "have": 1, "need": 1, "used_by": "sd_card"},
+    {"port": "i2c_hub outputs", "have": "unknown (3 or more on typical hubs; check the listing)", "need": 2, "used_by": "W3, W4"}
+  ],
+  "extras": [
+    {"what": "Gravity I2C hub (DFRobot, 1 in, several out). Price unknown.", "why": "The board has one I2C header and we have two sensors. One header takes one cable, so a hub splits it. Price was not found, so it is not in the parts total yet."},
+    {"what": "Gravity 4-pin to Dupont female cable, 1 piece (DFRobot). Price unknown.", "why": "The board's included lead ends in Dupont male pins (maker's wiki). This cable joins those pins to the hub's input. The board header's pin order is not published, so match each pin by its printed label."},
+    {"what": "Heat-shrink sleeve, about 20 mm, over the Dupont joint", "why": "Stops the joint from pulling apart or touching anything inside the frame."},
+    {"what": "Wire label tags W1, W2, W3, W4", "why": "Wires are matched by tag, not color. Cable colors from different sellers do not match."},
+    {"what": "Set the board's I2C level jumper to 3.3 V", "why": "The ESP32-S3 pins are 3.3 V parts. At 3.3 V nothing on the bus can push 5 V into the chip. Both sensor boards are sold for 3.3 V and 5 V use. No level converter is needed."},
+    {"what": "Cable slot about 10 x 6 mm through the inner wall of the bottom rail, near the middle (for step 5)", "why": "The sensors sit in the bottom rail's hollow. The sensor cables need a way in from behind the screen board."},
+    {"what": "Foam tape for the hub, and 2 adhesive cable-tie mounts", "why": "Holds the hub and the spare cable length so nothing rattles when the frame is hung."}
+  ],
+  "power": {
+    "items": [
+      {"part_id": "screen_board", "avg_ma": 450, "peak_ma": null, "source": "Maker's wiki: 5 V 450 mA. It is one figure, not split into average and peak. Peak is unknown."},
+      {"part_id": "distance_sensor", "avg_ma": 19, "peak_ma": null, "source": "VL53L0X chip datasheet, typical while measuring. Board LED and regulator not counted. Peak unknown."},
+      {"part_id": "light_sensor", "avg_ma": 0.05, "peak_ma": null, "source": "VEML7700 chip datasheet, typical. Board LED and regulator not counted."}
+    ],
+    "total_avg_ma": 469,
+    "supply": "5 V 3 A USB-C wall adapter (3000 mA)",
+    "headroom": "The known average is about 470 mA, so the adapter has about 6 times that. Peaks are unknown, but a 3 A adapter is far above anything this board is rated for.",
+    "battery_mah": 0,
+    "runtime_h": 0,
+    "required_h": 0,
+    "runtime_note": "No battery by design. It runs while plugged in, all the time. Unplugged, it is off. There is nothing to run flat, and no battery protection to lock up.",
+    "standby": "At night, when the room is fully dark, the screen backlight is switched off. The board's current in that state is not published (unknown). It is always below the 450 mA figure.",
+    "switch": "The switch on the adapter cable cuts 5 V to everything. There is no charging path and no protection board, because there is no battery. Only one power source and no step-down modules, so nothing is wired in parallel.",
+    "power_loss": "If the plug is pulled, it starts again by itself when power comes back. Uploads save to a temp file first and are renamed when done, so a power cut can lose only the clip being uploaded."
+  },
+  "self_tests": [
+    {"input": "I2C bus (both sensors)", "test": "Open the frame's web page and go to the Check page. It lists devices found on the bus. You should see 0x10 (light) and 0x29 (distance). If one is missing, its cable is loose or plugged into the wrong place."},
+    {"input": "distance_sensor", "test": "Hold your hand about 30 cm in front of the small round hole in the bottom rail for 2 seconds. The Check page should read about 300 mm. Take your hand away and it should read more than 1500 mm or 'out of range'."},
+    {"input": "light_sensor", "test": "Cover the tiny clear dot in the bottom rail with a fingertip for 2 seconds. The light reading should drop close to 0. Shine a phone flashlight on it and the reading should jump up."},
+    {"input": "setup pinhole (RESET button)", "test": "Press it once. The screen should go black and the portrait should come back within about 10 seconds."}
+  ],
+  "view": "Diagrams in wiring.md are drawn from the back: frame lying face down on a soft towel, top edge away from you. Left and right are swapped compared with the front."
+}

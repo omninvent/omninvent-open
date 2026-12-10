@@ -1,0 +1,181 @@
+{
+ "status": "pass",
+ "items": [
+  {
+   "spec": "M2.5×8 沉头自攻螺丝",
+   "at": [
+    -32.5,
+    13.0,
+    1.5
+   ],
+   "dia": 2.5,
+   "length": 8.0,
+   "joins": [
+    "print_base",
+    "print_shell"
+   ],
+   "bite_mm": 5.8,
+   "bites": "print_shell",
+   "nut": false,
+   "driver_blocked_by": []
+  },
+  {
+   "spec": "M2.5×8 沉头自攻螺丝",
+   "at": [
+    32.5,
+    13.0,
+    1.5
+   ],
+   "dia": 2.5,
+   "length": 8.0,
+   "joins": [
+    "print_base",
+    "print_shell"
+   ],
+   "bite_mm": 5.8,
+   "bites": "print_shell",
+   "nut": false,
+   "driver_blocked_by": []
+  },
+  {
+   "spec": "M2.5×8 沉头自攻螺丝",
+   "at": [
+    -32.0,
+    50.0,
+    1.5
+   ],
+   "dia": 2.5,
+   "length": 8.0,
+   "joins": [
+    "print_base",
+    "print_shell"
+   ],
+   "bite_mm": 5.8,
+   "bites": "print_shell",
+   "nut": false,
+   "driver_blocked_by": []
+  },
+  {
+   "spec": "M2.5×8 沉头自攻螺丝",
+   "at": [
+    32.0,
+    50.0,
+    1.5
+   ],
+   "dia": 2.5,
+   "length": 8.0,
+   "joins": [
+    "print_base",
+    "print_shell"
+   ],
+   "bite_mm": 5.8,
+   "bites": "print_shell",
+   "nut": false,
+   "driver_blocked_by": []
+  },
+  {
+   "spec": "M2×5 盘头自攻螺丝",
+   "at": [
+    -26.5,
+    9.1,
+    13.1
+   ],
+   "dia": 2.0,
+   "length": 5.0,
+   "joins": [
+    "display",
+    "print_shell"
+   ],
+   "bite_mm": 3.4,
+   "bites": "print_shell",
+   "nut": false,
+   "driver_blocked_by": []
+  },
+  {
+   "spec": "M2×5 盘头自攻螺丝",
+   "at": [
+    -26.5,
+    20.3,
+    40.9
+   ],
+   "dia": 2.0,
+   "length": 5.0,
+   "joins": [
+    "display",
+    "print_shell"
+   ],
+   "bite_mm": 3.4,
+   "bites": "print_shell",
+   "nut": false,
+   "driver_blocked_by": []
+  },
+  {
+   "spec": "M2×5 盘头自攻螺丝",
+   "at": [
+    26.5,
+    9.1,
+    13.1
+   ],
+   "dia": 2.0,
+   "length": 5.0,
+   "joins": [
+    "display",
+    "print_shell"
+   ],
+   "bite_mm": 3.4,
+   "bites": "print_shell",
+   "nut": false,
+   "driver_blocked_by": []
+  },
+  {
+   "spec": "M2×5 盘头自攻螺丝",
+   "at": [
+    26.5,
+    20.3,
+    40.9
+   ],
+   "dia": 2.0,
+   "length": 5.0,
+   "joins": [
+    "display",
+    "print_shell"
+   ],
+   "bite_mm": 3.4,
+   "bites": "print_shell",
+   "nut": false,
+   "driver_blocked_by": []
+  },
+  {
+   "spec": "M2.5×6 盘头自攻螺丝",
+   "at": [
+    -14.0,
+    33.0,
+    10.1
+   ],
+   "dia": 2.5,
+   "length": 6.0,
+   "joins": [
+    "print_base",
+    "print_mcu_clip"
+   ],
+   "bite_mm": 4.0,
+   "bites": "print_base",
+   "nut": false,
+   "driver_blocked_by": []
+  }
+ ],
+ "errors": [],
+ "scope": "只查写了位置的螺丝：沿螺丝的轴线，看它外面一圈有没有两个零件的料（真的连起了两样东西）、比螺丝细的地方有没有料可咬、螺丝刀的杆沿轴线伸不伸得进来。不查螺纹强度、拧紧力，也不查螺丝会不会从另一头顶出来。",
+ "_meta": {
+  "inputs": {
+   "05-structure/assembly.step": "a4f3d4eb69fa9326",
+   "05-structure/structure.json": "6bd7f5ef25d7d9dc",
+   "05-structure/materials.json": "c0809b762aee9674",
+   "04-wiring/interface.json": "109a788b509a13e2",
+   "02-plan/plan.json": "4fe60f582e06c79c",
+   "01-need/need.json": "06c2f6f28e5a80d8"
+  },
+  "rules": 2,
+  "at": "2026-12-09 22:04:37"
+ }
+}

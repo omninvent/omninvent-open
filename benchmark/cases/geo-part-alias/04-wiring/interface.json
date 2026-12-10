@@ -1,0 +1,1 @@
+{"wires": [{"id": "W1", "from": "board.J1", "to": "misc.按键", "length_mm": 60}], "pins": []}

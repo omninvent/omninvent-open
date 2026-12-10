@@ -1,0 +1,60 @@
+{
+ "parts": [
+  {
+   "file": "print_base.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 1,
+   "overhang_cm2": 4.0
+  },
+  {
+   "file": "print_bezel.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_mcu_clip.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_shell.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": 46.7,
+   "knife_edges": 3,
+   "tight_gaps": 0,
+   "overhang_cm2": 41.2
+  },
+  {
+   "file": "print_test_fit.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 1,
+   "overhang_cm2": 0.0
+  }
+ ],
+ "_meta": {
+  "inputs": {
+   "05-structure/print_base.stl": "c4b4c567d7162ee5",
+   "05-structure/print_bezel.stl": "bcd5226399c380eb",
+   "05-structure/print_mcu_clip.stl": "22c70c0494ee9a95",
+   "05-structure/print_shell.stl": "2c6f5a23a09172ee",
+   "05-structure/print_test_fit.stl": "fec7b97d073aeb01"
+  },
+  "rules": 2,
+  "at": "2026-12-09 22:04:20"
+ }
+}

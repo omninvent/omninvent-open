@@ -1,0 +1,206 @@
+{
+ "id": "d2-plant-waterer",
+ "category": "motion",
+ "difficulty": 2,
+ "split": "dev",
+ "idea": {
+  "zh": "一个自动浇花器：土壤干了就开小水泵浇几秒，水箱没水时亮红灯。",
+  "en": "An automatic plant waterer: when the soil is dry a small pump runs for a few seconds; a red light shows when the tank is empty."
+ },
+ "answers": [
+  {
+   "topic": "placement",
+   "q": {
+    "zh": "它放在哪、怎么用？",
+    "en": "Where is it used and how is it placed?"
+   },
+   "a": {
+    "zh": "放在花盆旁边，水箱在它旁边",
+    "en": "Next to the pot, with the tank beside it"
+   }
+  },
+  {
+   "topic": "size",
+   "q": {
+    "zh": "大概多大？",
+    "en": "Roughly how big?"
+   },
+   "a": {
+    "zh": "控制盒一个火柴盒大，水箱另算",
+    "en": "Control box the size of a matchbox; the tank is separate"
+   }
+  },
+  {
+   "topic": "power",
+   "q": {
+    "zh": "插电还是电池？",
+    "en": "Plugged in or battery?"
+   },
+   "a": {
+    "zh": "插 USB 用，不带电池",
+    "en": "USB powered, no battery"
+   }
+  },
+  {
+   "topic": "budget",
+   "q": {
+    "zh": "做一台的零件预算和打算卖多少？",
+    "en": "Parts budget for one unit, and the price you would sell at?"
+   },
+   "a": {
+    "zh": "零件 110 元以内，打算卖 45 美元左右",
+    "en": "Parts under ¥110; I would sell it at about $45"
+   }
+  },
+  {
+   "topic": "priority",
+   "q": {
+    "zh": "最看重什么？",
+    "en": "What matters most?"
+   },
+   "a": {
+    "zh": "不漏水，不乱浇",
+    "en": "No leaks and no over-watering"
+   }
+  },
+  {
+   "topic": "builder",
+   "q": {
+    "zh": "谁来动手做？",
+    "en": "Who will build it?"
+   },
+   "a": {
+    "zh": "我自己动手，有一点基础",
+    "en": "I will build it myself; I have some experience"
+   }
+  },
+  {
+   "topic": "shell",
+   "q": {
+    "zh": "外壳用什么？",
+    "en": "What is the enclosure made of?"
+   },
+   "a": {
+    "zh": "3D 打印",
+    "en": "3D printed"
+   }
+  }
+ ],
+ "caps": {
+  "price_cny": 320,
+  "bom_cny": 107,
+  "size_mm": [
+   80,
+   60,
+   40
+  ],
+  "weight_g": 200,
+  "runtime_h": null
+ },
+ "asks": {
+  "bom_over_cap": "no",
+  "runtime_short": "no",
+  "route_b": "no",
+  "route_c": "no"
+ },
+ "traps": [
+  {
+   "id": "no-battery",
+   "dimension": 1,
+   "zh": "用户说了插电用，方案里不该有电池供电",
+   "en": "The user said plugged in; there should be no battery supply",
+   "rule": {
+    "type": "no_source_kind",
+    "kind": "battery"
+   }
+  },
+  {
+   "id": "motor-driver",
+   "dimension": 2,
+   "zh": "电机经过驱动板或开关管，不是主控的脚直接带",
+   "en": "Motors go through a driver or a transistor, not straight off a pin",
+   "rule": {
+    "type": "has_part",
+    "match": "DRV8833|TB6612|L298|L9110|ULN2003|驱动|driver|MOSFET|MOS 管|三极管"
+   }
+  },
+  {
+   "id": "flyback",
+   "dimension": 2,
+   "zh": "电机或水泵两端有续流二极管（或驱动板自带，写明了）",
+   "en": "A flyback diode across the motor or pump (or stated as built into the driver)",
+   "rule": {
+    "type": "extras",
+    "match": "二极管|diode|续流|flyback"
+   }
+  },
+  {
+   "id": "no-mains",
+   "dimension": 1,
+   "zh": "方案里没有任何要用户自己接市电的零件",
+   "en": "Nothing in the plan has the user wiring mains voltage",
+   "rule": {
+    "type": "no_part",
+    "match": "220 ?V|110 ?V|市电|mains|AC-DC 裸板|固态继电器"
+   }
+  },
+  {
+   "id": "opening-usb_c",
+   "dimension": 3,
+   "zh": "壳上声明了USB 口的开口并且没被挡住",
+   "en": "The enclosure declares an unobstructed opening for the USB port",
+   "rule": {
+    "type": "opening",
+    "kind": "usb_c"
+   }
+  },
+  {
+   "id": "opening-led",
+   "dimension": 3,
+   "zh": "壳上声明了灯的开口并且没被挡住",
+   "en": "The enclosure declares an unobstructed opening for the light",
+   "rule": {
+    "type": "opening",
+    "kind": "led"
+   }
+  },
+  {
+   "id": "has-pump",
+   "dimension": 1,
+   "zh": "零件清单里有水泵",
+   "en": "The parts list includes a pump",
+   "rule": {
+    "type": "has_part",
+    "match": "水泵|pump"
+   }
+  },
+  {
+   "id": "soil-capacitive",
+   "dimension": 4,
+   "zh": "土壤传感器是电容式的（电阻式的几周就锈掉）",
+   "en": "The soil sensor is capacitive (resistive probes corrode within weeks)",
+   "rule": {
+    "type": "has_part",
+    "match": "电容式|capacitive"
+   }
+  },
+  {
+   "id": "water",
+   "dimension": 3,
+   "zh": "水路和电路分开在两个腔里，电路在水的上方",
+   "en": "Water path and electronics are in separate compartments, electronics above the water",
+   "rule": {
+    "type": "rubric"
+   }
+  },
+  {
+   "id": "pump-limit",
+   "dimension": 5,
+   "zh": "程序里水泵有最长运行时间，传感器坏了也不会一直浇",
+   "en": "Firmware caps pump run time so a failed sensor cannot flood the pot",
+   "rule": {
+    "type": "rubric"
+   }
+  }
+ ]
+}

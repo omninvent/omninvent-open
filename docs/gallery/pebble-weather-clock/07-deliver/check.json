@@ -1,0 +1,54 @@
+{
+  "rows": [
+    {
+      "requirement": "Small color screen shows the time and today's weather (icon, temperature, high/low), readable from about 3 feet away.",
+      "status": "unverified",
+      "evidence": "The screen is chosen and wired (02-plan/plan.json: 1.54 inch, 240 x 240; 04-wiring/interface.json). The time-text and weather-icon rules pass on a computer (checks/native_test.json: 8 passed, 0 failed; 06-firmware/lib/core/clock_core.h). But the program that draws the clock face and fetches weather is not written yet; only a self-test exists (06-firmware/src/main.cpp). Reading it from 3 feet has not been tried, and a 1.54 inch screen is on the small side (02-plan/plan.md)."
+    },
+    {
+      "requirement": "Soft blue glow turns on when rain is likely in the next 60 minutes, and turns off when the chance passes.",
+      "status": "unverified",
+      "evidence": "The on/off rule (on at 50%, off below 30%) and the new slow breathing glow pass computer tests (checks/native_test.json: 8 passed, 0 failed; 06-firmware/test/test_core/test_main.cpp). The tests show one breath every 4 seconds, never fully dark (lowest point 15%), and never brighter than the old steady glow (06-firmware/lib/core/clock_core.h). The ring is wired with a diode, resistor and capacitor (04-wiring/wiring.md). Not checked: the weather download that feeds the rule is not written, the self-test has not run on a real board, and how soft, even and smooth the breathing looks through the see-through base is untested (05-structure/assembly_path.md)."
+    },
+    {
+      "requirement": "Gets time and weather over home Wi-Fi by itself; set up once from a phone.",
+      "status": "unverified",
+      "evidence": "The controller has Wi-Fi, and the self-test scans for networks (06-firmware/selftest.json). The self-test builds for the real chip (06-firmware/.pio/build/esp32c3/firmware.bin). The Wi-Fi setup page, the time sync and the weather download are not written yet. Open-Meteo's next-hour rain data has not been confirmed. The chip simulator does not support this chip (checks/qemu.json: skipped)."
+    },
+    {
+      "requirement": "Smooth pebble shape about the size of a palm, with no sharp edges and no visible screws on top.",
+      "status": "ok",
+      "evidence": "3D model is 92 x 71.4 x 35.2 mm with rounded top and bottom rims (05-structure/structure.json; 05-structure/assembly.py fillets). The 4 shell screws go in from the bottom; none show on top (05-structure/assembly_path.md). No parts overlap (checks/clash.json: 11 pairs, 0 clashes). All 3 printed parts slice (checks/slice.json). Only checked on screen, not on a printed part."
+    },
+    {
+      "requirement": "Powered by a USB-C cable only. No battery.",
+      "status": "ok",
+      "evidence": "The controller's own USB-C port is the only power input; no battery in the design (04-wiring/interface.json: battery_mah 0). The top shell has a 12.5 x 7.5 mm USB-C hole lined up with the socket (05-structure/assembly_path.md). Whether a fat plug reaches the socket is not tested (see unverified.md)."
+    },
+    {
+      "requirement": "Parts cost at most 144 CNY.",
+      "status": "unverified",
+      "evidence": "Known prices add up to 103.68 CNY (controller 19.19, screen 49.49, ring 35.00; library/parts.json, checked 2026-12-02). Small parts are a 10 CNY estimate, not checked on a store page, giving 113.68 CNY. Still unpriced: the printed shell, the diode, the resistor and the capacitor (07-deliver/bom.csv). About 30 CNY is left for them. Until they are priced we can't say it fits."
+    },
+    {
+      "requirement": "Selling price at most 432 CNY (about $60).",
+      "status": "unverified",
+      "evidence": "Depends on the full parts cost, which is not known yet (see the row above). At the 3x rule from step 1, a 144 CNY parts cost gives 432 CNY. No selling price has been set."
+    },
+    {
+      "requirement": "Fits in 95 x 75 x 40 mm.",
+      "status": "ok",
+      "evidence": "3D model outer size is 92 x 71.4 x 35.2 mm (05-structure/structure.json). Printed sizes from the slicer: base 92 x 71.3 x 13.5 mm, top 92 x 69.7 x 26.4 mm (checks/slice.json). Real prints can come out 0.1 to 0.2 mm bigger; there is still 3 mm or more of margin on each side."
+    },
+    {
+      "requirement": "Weighs at most 200 g.",
+      "status": "unverified",
+      "evidence": "Printed parts total 35.3 cm3 of plastic in the model (05-structure/structure.json: 17.1 + 15.3 + 2.9), not counting print support. None of the three boards has a published weight (library/parts.json). Weigh it once built."
+    },
+    {
+      "requirement": "Draws under 2.5 W from a 5 V / 1 A charger.",
+      "status": "unverified",
+      "evidence": "Paper budget: about 0.76 W on average, 2.24 W at the worst moment, but only with the ring capped at 25% (04-wiring/interface.json). The power simulation passes: lowest voltage 4.93 V against a 4.5 V floor (checks/power_sim.json). The software cap is in the code and tested (06-firmware/lib/core/clock_core.h: RING_CAP 63). The breathing glow never goes above the old steady brightness, so the worst moment does not change (06-firmware/test/test_core/test_main.cpp). But the screen and ring currents are estimates, not data-sheet numbers, and the margin is only 0.26 W. Measure with a USB power meter."
+    }
+  ]
+}

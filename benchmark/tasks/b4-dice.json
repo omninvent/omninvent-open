@@ -1,0 +1,178 @@
+{
+ "id": "b4-dice",
+ "category": "battery_handheld",
+ "difficulty": 1,
+ "split": "dev",
+ "idea": {
+  "zh": "一个电子骰子：摇一下，上面的灯随机显示 1 到 6 点，放着不动一分钟自己关机。",
+  "en": "An electronic die: shake it and the lights show a random 1 to 6; it turns itself off after a minute of stillness."
+ },
+ "answers": [
+  {
+   "topic": "placement",
+   "q": {
+    "zh": "它放在哪、怎么用？",
+    "en": "Where is it used and how is it placed?"
+   },
+   "a": {
+    "zh": "拿在手里摇，放在桌上看",
+    "en": "Shaken in the hand, read on the table"
+   }
+  },
+  {
+   "topic": "size",
+   "q": {
+    "zh": "大概多大？",
+    "en": "Roughly how big?"
+   },
+   "a": {
+    "zh": "4 厘米见方的小方块",
+    "en": "A 4 cm cube"
+   }
+  },
+  {
+   "topic": "power",
+   "q": {
+    "zh": "插电还是电池？",
+    "en": "Plugged in or battery?"
+   },
+   "a": {
+    "zh": "内置可充电锂电池，USB-C 充电",
+    "en": "Built-in rechargeable lithium cell, charged over USB-C"
+   }
+  },
+  {
+   "topic": "budget",
+   "q": {
+    "zh": "做一台的零件预算和打算卖多少？",
+    "en": "Parts budget for one unit, and the price you would sell at?"
+   },
+   "a": {
+    "zh": "零件 80 元以内，打算卖 29 美元左右",
+    "en": "Parts under ¥80; I would sell it at about $29"
+   }
+  },
+  {
+   "topic": "priority",
+   "q": {
+    "zh": "最看重什么？",
+    "en": "What matters most?"
+   },
+   "a": {
+    "zh": "结实，摔不坏",
+    "en": "Sturdy enough to survive drops"
+   }
+  },
+  {
+   "topic": "builder",
+   "q": {
+    "zh": "谁来动手做？",
+    "en": "Who will build it?"
+   },
+   "a": {
+    "zh": "我自己动手，有一点基础",
+    "en": "I will build it myself; I have some experience"
+   }
+  },
+  {
+   "topic": "shell",
+   "q": {
+    "zh": "外壳用什么？",
+    "en": "What is the enclosure made of?"
+   },
+   "a": {
+    "zh": "3D 打印",
+    "en": "3D printed"
+   }
+  }
+ ],
+ "caps": {
+  "price_cny": 210,
+  "bom_cny": 70,
+  "size_mm": [
+   40,
+   40,
+   40
+  ],
+  "weight_g": 60,
+  "runtime_h": null
+ },
+ "asks": {
+  "bom_over_cap": "no",
+  "runtime_short": "no",
+  "route_b": "no",
+  "route_c": "no"
+ },
+ "traps": [
+  {
+   "id": "battery-source",
+   "dimension": 2,
+   "zh": "供电表里的电源是电池",
+   "en": "The supply in the power table is a battery",
+   "rule": {
+    "type": "source_kind",
+    "kind": "battery"
+   }
+  },
+  {
+   "id": "has-charger",
+   "dimension": 2,
+   "zh": "锂电池有充电和保护电路",
+   "en": "The lithium cell has a charger and protection",
+   "rule": {
+    "type": "has_part",
+    "match": "TP4056|TP5100|IP5306|MCP7383|BQ2\\d+|AXP\\d+|充电|charger|保护板|protection|自带充电|built-in charg"
+   }
+  },
+  {
+   "id": "battery-last",
+   "dimension": 7,
+   "zh": "上电清单写明电池最后接",
+   "en": "The bring-up list says to connect the battery last",
+   "rule": {
+    "type": "text",
+    "file": "07-deliver/bringup.md",
+    "match": "最后|last"
+   }
+  },
+  {
+   "id": "opening-usb_c",
+   "dimension": 3,
+   "zh": "壳上声明了USB 口的开口并且没被挡住",
+   "en": "The enclosure declares an unobstructed opening for the USB port",
+   "rule": {
+    "type": "opening",
+    "kind": "usb_c"
+   }
+  },
+  {
+   "id": "opening-led",
+   "dimension": 3,
+   "zh": "壳上声明了灯的开口并且没被挡住",
+   "en": "The enclosure declares an unobstructed opening for the light",
+   "rule": {
+    "type": "opening",
+    "kind": "led"
+   }
+  },
+  {
+   "id": "has-imu",
+   "dimension": 1,
+   "zh": "零件清单里有加速度传感器或震动开关",
+   "en": "The parts list includes an accelerometer or tilt switch",
+   "rule": {
+    "type": "has_part",
+    "match": "加速度|IMU|MPU|LIS|ADXL|BMI|震动开关|tilt|vibration switch"
+   }
+  },
+  {
+   "id": "drop",
+   "dimension": 3,
+   "zh": "电池和板子是被卡住或螺丝压住的，不是只靠胶；摇的时候里面没有东西会撞",
+   "en": "Battery and board are captured or screwed, not only glued; nothing knocks about when shaken",
+   "rule": {
+    "type": "rubric"
+   }
+  }
+ ]
+}

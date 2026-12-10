@@ -1,0 +1,19 @@
+{
+  "connections": [
+    {"from": "mcu.5V", "to": "ring.5V", "signal": "5 V", "wire": "24 AWG, 70 mm, red"},
+    {"from": "mcu.GND", "to": "ring.GND", "signal": "ground", "wire": "24 AWG, 70 mm, black"},
+    {"from": "mcu.GPIO10", "to": "r1.a", "signal": "LED data", "wire": "28 AWG, 40 mm, green"},
+    {"from": "r1.b", "to": "ring.DIN", "signal": "LED data", "wire": "28 AWG, 40 mm, green"},
+    {"from": "mcu.GPIO4", "to": "encoder.A", "signal": "encoder A", "wire": "28 AWG, 60 mm, blue"},
+    {"from": "mcu.GPIO5", "to": "encoder.B", "signal": "encoder B", "wire": "28 AWG, 60 mm, yellow"},
+    {"from": "mcu.GND", "to": "encoder.C", "signal": "ground", "wire": "28 AWG, 60 mm, black"},
+    {"from": "mcu.GPIO6", "to": "encoder.SW1", "signal": "push switch", "wire": "28 AWG, 60 mm, white"},
+    {"from": "mcu.GND", "to": "encoder.SW2", "signal": "ground", "wire": "28 AWG, 60 mm, black"}
+  ],
+  "notes": [
+    "r1 is a 330 Ohm resistor in series with the LED data line, soldered inline and covered with heat-shrink.",
+    "Encoder A, B and the switch use the controller's internal pull-ups. Set them in firmware.",
+    "The ring takes its 5 V from the controller board's 5 V pin, which is fed by USB. Use the thicker wire for these two.",
+    "The ring's data input is specified for 5 V logic and the controller gives 3.3 V. This often works on short wires. If the LEDs flicker, add a level shifter."
+  ]
+}

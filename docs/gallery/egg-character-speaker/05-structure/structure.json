@@ -1,0 +1,414 @@
+{
+ "size_mm": [
+  104.0,
+  103.4,
+  148.2
+ ],
+ "front": [
+  0,
+  -1,
+  0
+ ],
+ "screen_area_mm": [
+  37.1,
+  37.1
+ ],
+ "printed_parts": [
+  {
+   "file": "print_base.stl",
+   "name": "底座",
+   "material": "PLA 米白",
+   "support": false,
+   "orientation": "底面朝下"
+  },
+  {
+   "file": "print_band.stl",
+   "name": "出声带",
+   "material": "PLA 灰色",
+   "support": false,
+   "orientation": "小口（下沿）朝下"
+  },
+  {
+   "file": "print_top_shell.stl",
+   "name": "上壳",
+   "material": "PLA 米白",
+   "support": true,
+   "orientation": "分缝面朝下（开口朝下）；支撑只从打印床长，从下面大开口拆"
+  },
+  {
+   "file": "print_face_panel.stl",
+   "name": "正面导光面板",
+   "material": "PETG 半透明白（磨砂）",
+   "support": false,
+   "orientation": "正面朝下"
+  },
+  {
+   "file": "print_face_frame.stl",
+   "name": "脸部框",
+   "material": "PLA 米白",
+   "support": false,
+   "orientation": "背面朝下，灯环槽朝上"
+  },
+  {
+   "file": "print_button.stl",
+   "name": "顶部按键帽",
+   "material": "PLA 橙色",
+   "support": false,
+   "orientation": "凸缘朝下"
+  },
+  {
+   "file": "print_button_holder.stl",
+   "name": "按键托片",
+   "material": "PLA",
+   "support": false,
+   "orientation": "平放"
+  },
+  {
+   "file": "print_test_fit.stl",
+   "name": "配合试件（第一盘先打它）",
+   "material": "PLA",
+   "support": false,
+   "orientation": "平放"
+  }
+ ],
+ "fasteners": [
+  {
+   "spec": "M3×5.7 热熔铜螺母（外径约 4.6，滚花）",
+   "qty": 3,
+   "into": "上壳分缝面上的三个螺丝柱，烙铁压入",
+   "at": [
+    [
+     -29.0,
+     0.0,
+     52.5
+    ],
+    [
+     29.0,
+     0.0,
+     52.5
+    ],
+    [
+     0.0,
+     29.0,
+     52.5
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "after": "print_top_shell"
+  },
+  {
+   "spec": "M3×50 内六角沉头螺丝（ISO 10642）",
+   "qty": 3,
+   "into": "穿过底座的长柱，拧进上壳的热熔铜螺母",
+   "at": [
+    [
+     -29.0,
+     0.0,
+     7.4
+    ],
+    [
+     29.0,
+     0.0,
+     7.4
+    ],
+    [
+     0.0,
+     29.0,
+     7.4
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "after": "print_top_shell"
+  },
+  {
+   "spec": "M2×5 盘头自攻螺丝",
+   "qty": 2,
+   "into": "按键托片 → 上壳按键管两侧的耳（塑料）",
+   "at": [
+    [
+     -13.5,
+     0,
+     136.5
+    ],
+    [
+     13.5,
+     0,
+     136.5
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "after": "print_button_holder"
+  },
+  {
+   "spec": "M2×4 盘头自攻螺丝",
+   "qty": 4,
+   "into": "主控板四角 → 脸部框背面（塑料，孔位是猜的）",
+   "at": [
+    [
+     -24.5,
+     -23.01,
+     68.76
+    ],
+    [
+     -24.5,
+     -10.33,
+     116.09
+    ],
+    [
+     24.5,
+     -23.01,
+     68.76
+    ],
+    [
+     24.5,
+     -10.33,
+     116.09
+    ]
+   ],
+   "from": [
+    0,
+    0.9659,
+    -0.2588
+   ],
+   "after": "print_face_frame"
+  },
+  {
+   "spec": "M2×10 沉头自攻螺丝",
+   "qty": 2,
+   "into": "脸部框 → 上壳脸部大孔里的三个固定耳（塑料）",
+   "at": [
+    [
+     38.6,
+     -24.21,
+     94.45
+    ],
+    [
+     -38.6,
+     -24.21,
+     94.45
+    ]
+   ],
+   "from": [
+    0,
+    -0.9659,
+    0.2588
+   ],
+   "after": "print_face_frame"
+  },
+  {
+   "spec": "环形双面胶（泡棉型，厚约 0.2，内径 72 外径 83）",
+   "qty": 1,
+   "into": "导光面板贴在脸部框外圈"
+  },
+  {
+   "spec": "泡棉双面胶 10×20",
+   "qty": 2,
+   "into": "喇叭底面贴在底座的喇叭槽里"
+  },
+  {
+   "spec": "热熔胶",
+   "qty": 1,
+   "into": "USB-C 母座固定在底座托架里"
+  }
+ ],
+ "assembly_order": [
+  {
+   "name": "print_base",
+   "label": "底座",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "放在桌上，三根长柱朝上"
+  },
+  {
+   "name": "misc_foot_1",
+   "label": "脚垫（左前）",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "",
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "misc_foot_2",
+   "label": "脚垫（右前）",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "",
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "misc_foot_3",
+   "label": "脚垫（右后）",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "",
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "misc_foot_4",
+   "label": "脚垫（左后）",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "",
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "misc_usb_jack",
+   "label": "底座背面的 USB-C 插口",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "套上出声带以后就够不着它的胶点了",
+   "held_by": "托架两边夹住 + 热熔胶"
+  },
+  {
+   "name": "print_band",
+   "label": "出声带（灰色有竖缝的环）",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "USB 插口被围住",
+   "held_by": "上下被底座和上壳夹住，四条定位筋管住前后左右"
+  },
+  {
+   "name": "speaker",
+   "label": "喇叭",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "",
+   "held_by": "前后挡边 + 两块泡棉双面胶，左右靠出声带内壁挡住"
+  },
+  {
+   "name": "print_button_holder",
+   "label": "顶部按键的托片",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "",
+   "held_by": "两颗 M2×5 自攻螺丝（实际在上壳里先装好）"
+  },
+  {
+   "name": "misc_tact_switch",
+   "label": "顶部按键开关",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "",
+   "held_by": "夹在托片和按键帽之间"
+  },
+  {
+   "name": "print_button",
+   "label": "顶部橙色按键帽",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "",
+   "held_by": "凸缘卡在壳里面，掉不出去"
+  },
+  {
+   "name": "print_top_shell",
+   "label": "上壳（米白蛋壳）",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "出声带、喇叭被封住；之后只能从脸部大孔往里够",
+   "held_by": "三颗 M3×50 沉头螺丝从底面拧进铜螺母"
+  },
+  {
+   "name": "main_board",
+   "label": "主控板（脸后面那块板）",
+   "from": [
+    0,
+    -0.9659,
+    0.2588
+   ],
+   "note": "",
+   "held_by": "四颗 M2×4 自攻螺丝拧在脸部框背面"
+  },
+  {
+   "name": "main_board_screen",
+   "label": "圆屏",
+   "from": [
+    0,
+    -0.9659,
+    0.2588
+   ],
+   "note": "",
+   "held_by": "是主控板的一部分，随板子一起装"
+  },
+  {
+   "name": "print_face_frame",
+   "label": "脸部框",
+   "from": [
+    0,
+    -0.9659,
+    0.2588
+   ],
+   "note": "主控板和所有插头被封住",
+   "held_by": "两颗 M2×10 沉头自攻螺丝（左右各一）"
+  },
+  {
+   "name": "led_ring",
+   "label": "灯环",
+   "from": [
+    0,
+    -0.9659,
+    0.2588
+   ],
+   "note": "",
+   "held_by": "放进脸部框的槽里，前面被导光面板压住"
+  },
+  {
+   "name": "print_face_panel",
+   "label": "正面导光面板",
+   "from": [
+    0,
+    -0.9659,
+    0.2588
+   ],
+   "note": "灯环和框上的螺丝被盖住",
+   "held_by": "环形双面胶"
+  }
+ ]
+}

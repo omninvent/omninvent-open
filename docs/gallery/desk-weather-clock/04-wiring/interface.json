@@ -1,0 +1,80 @@
+{
+ "mcu": {
+  "part_id": "mcu",
+  "model": "微雪 ESP32-C3-Zero (ESP32-C3FH4)",
+  "io_v": 3.3,
+  "pin_rules_note": "这块是 ESP32-C3，不是经典 ESP32，引脚规矩不一样。按乐鑫 ESP32-C3 规格书 v2.5：启动时要看电平的脚是 GPIO2、8、9（第 3 章）；GPIO12 到 17 接内部存储，板子上没引出；GPIO18、19 是 USB，接着供电和下载口，不能用；GPIO4 到 7 只是调试口（JTAG），我们不用调试口，可以当普通脚用；GPIO20、21 是串口 0（微雪资料页）。经典 ESP32 的 6 到 11 号脚的限制在 C3 上不适用。微雪资料页：GPIO10 接板上的彩色灯，GPIO9 接板上 BOOT 键，这两个不用。"
+ },
+ "pins": [
+  {"gpio": 6, "name": "LCD_SCK", "dir": "out", "to_part": "display", "to_pin": "CLK", "signal": "SPI 时钟", "note": "C3 上 GPIO6 是普通脚（调试口之一），不接存储。"},
+  {"gpio": 7, "name": "LCD_MOSI", "dir": "out", "to_part": "display", "to_pin": "DIN", "signal": "SPI 数据（主控发给屏）", "note": "屏不往回发数据，不用 MISO。"},
+  {"gpio": 5, "name": "LCD_CS", "dir": "out", "to_part": "display", "to_pin": "CS", "signal": "屏片选", "note": "GPIO5 属于 ADC2，这里只当数字脚用，不做模拟输入。"},
+  {"gpio": 4, "name": "LCD_DC", "dir": "out", "to_part": "display", "to_pin": "DC", "signal": "数据/命令切换", "note": ""},
+  {"gpio": 3, "name": "LCD_RST", "dir": "out", "to_part": "display", "to_pin": "RST", "signal": "屏复位", "note": ""},
+  {"gpio": 1, "name": "LCD_BL", "dir": "out", "to_part": "display", "to_pin": "BL", "signal": "背光开关/调光（PWM）", "note": "程序用 PWM 调暗夜里的背光。微雪资料页没写 BL 脚能不能接 PWM，只写了接普通脚；到货先试，不行就只做开关。"},
+  {"gpio": 20, "name": "I2C_SDA", "dir": "io", "to_part": "th_sensor", "to_pin": "SDA", "signal": "I2C 数据", "i2c_addr": "0x38", "note": "地址 0x38 出自 DFRobot SEN0527 资料页。总线上只有这一个器件。GPIO20 是串口 0 的收脚，本机日志走 USB，不用这个串口。"},
+  {"gpio": 21, "name": "I2C_SCL", "dir": "out", "to_part": "th_sensor", "to_pin": "SCL", "signal": "I2C 时钟", "i2c_addr": "0x38", "note": "GPIO21 是串口 0 的发脚，开机时芯片会往这里打一串开机信息。放在时钟线上而不是数据线上：数据线一直是高电平，时钟线乱跳凑不出 I2C 的开始信号，传感器不会理它。"}
+ ],
+ "spare_pins": [
+  {"gpio": 0, "note": "空着，以后加按键可以用"},
+  {"gpio": 2, "note": "启动要看电平的脚，空着"},
+  {"gpio": 8, "note": "启动要看电平的脚，空着"},
+  {"gpio": 9, "note": "接板上 BOOT 键，空着"},
+  {"gpio": 10, "note": "接板上彩色灯，空着"},
+  {"gpio": 18, "note": "USB，不能用"},
+  {"gpio": 19, "note": "USB，不能用"}
+ ],
+ "wires": [
+  {"id": "W1", "from": "mcu.3V3", "to": "splice_3v3.in", "color": "红", "length_mm": 30, "voltage": 3.3, "gauge": "26AWG", "purpose": "主控 3.3 伏出口到 3.3 伏分线点"},
+  {"id": "W2", "from": "splice_3v3.out1", "to": "display.VCC", "color": "红", "length_mm": 80, "voltage": 3.3, "gauge": "26AWG", "purpose": "屏供电"},
+  {"id": "W3", "from": "splice_3v3.out2", "to": "th_sensor.VCC", "color": "红", "length_mm": 60, "voltage": 3.3, "gauge": "26AWG", "purpose": "传感器供电"},
+  {"id": "W4", "from": "mcu.GND", "to": "splice_gnd.in", "color": "黑", "length_mm": 30, "voltage": 0, "gauge": "26AWG", "purpose": "主控地线到地线分线点"},
+  {"id": "W5", "from": "splice_gnd.out1", "to": "display.GND", "color": "黑", "length_mm": 80, "voltage": 0, "gauge": "26AWG", "purpose": "屏地线"},
+  {"id": "W6", "from": "splice_gnd.out2", "to": "th_sensor.GND", "color": "黑", "length_mm": 60, "voltage": 0, "gauge": "26AWG", "purpose": "传感器地线"},
+  {"id": "W7", "from": "mcu.GP7", "to": "display.DIN", "color": "蓝", "length_mm": 80, "voltage": 3.3, "gauge": "28AWG", "purpose": "LCD_MOSI 屏数据"},
+  {"id": "W8", "from": "mcu.GP6", "to": "display.CLK", "color": "黄", "length_mm": 80, "voltage": 3.3, "gauge": "28AWG", "purpose": "LCD_SCK 屏时钟"},
+  {"id": "W9", "from": "mcu.GP5", "to": "display.CS", "color": "橙", "length_mm": 80, "voltage": 3.3, "gauge": "28AWG", "purpose": "LCD_CS 屏片选"},
+  {"id": "W10", "from": "mcu.GP4", "to": "display.DC", "color": "绿", "length_mm": 80, "voltage": 3.3, "gauge": "28AWG", "purpose": "LCD_DC 数据/命令"},
+  {"id": "W11", "from": "mcu.GP3", "to": "display.RST", "color": "白", "length_mm": 80, "voltage": 3.3, "gauge": "28AWG", "purpose": "LCD_RST 屏复位"},
+  {"id": "W12", "from": "mcu.GP1", "to": "display.BL", "color": "紫", "length_mm": 80, "voltage": 3.3, "gauge": "28AWG", "purpose": "LCD_BL 背光"},
+  {"id": "W13", "from": "mcu.GP20", "to": "th_sensor.SDA", "color": "绿", "length_mm": 60, "voltage": 3.3, "gauge": "28AWG", "purpose": "I2C_SDA 传感器数据"},
+  {"id": "W14", "from": "mcu.GP21", "to": "th_sensor.SCL", "color": "黄", "length_mm": 60, "voltage": 3.3, "gauge": "28AWG", "purpose": "I2C_SCL 传感器时钟"}
+ ],
+ "extras": [
+  {"what": "3.3 伏分线点 splice_3v3：一根进线、两根出线焊在一起，套热缩管", "why": "主控只有一个 3V3 焊盘，一个焊盘只焊一根线；屏和传感器都要 3.3 伏，在线中间分出去。用辅料里的线和热缩管，不另花钱。"},
+  {"what": "地线分线点 splice_gnd：做法同上", "why": "主控的地线焊盘只用一个，屏和传感器的地线在这里汇合。"},
+  {"what": "写着 W1 到 W14 的小标签（纸胶带写号绕在线头上）", "why": "线只按编号认，不按颜色认；屏自带的排线颜色可能和表里不一样。"},
+  {"what": "（到货看情况）SDA、SCL 各一个 4.7 千欧上拉电阻到 3.3 伏", "why": "I2C 线要上拉。DFRobot 资料页正文没写板上有没有上拉电阻，到货用万用表量 SDA 到 VCC 之间的电阻：量出几千到十几千欧就是有，不用加；量不出就加这两个电阻。"}
+ ],
+ "power": {
+  "sources": [
+   {"id": "usb", "kind": "usb", "v_nom": 5.0, "v_min": 4.75, "i_max_ma": 500, "source": "estimate", "note": "用户手边的 USB 线和充电头，接主控板上的 USB-C 口。按最保守的电脑 USB 2.0 口 500 毫安算，充电头一般给得更多。v_min 4.75 伏是 USB 标准的下限。板子 USB-C 口上有没有让 C 对 C 充电头出电的电阻，资料页没写：先用 A 转 C 的线最稳。"}
+  ],
+  "converters": [
+   {"id": "ldo", "part_id": "mcu", "kind": "ldo", "in": "5v", "v_out": 3.3, "i_out_max_ma": null, "dropout_v": null, "source": "unknown", "note": "主控板上自带的 3.3 伏稳压芯片。微雪资料页没写型号，也没写最多能出多少电流。", "measure": "到货用放大镜看 USB 口旁边那颗五脚小芯片上的字，查它的规格书得到最大电流和压差；再用 USB 电流表看整机屏全亮、连着 Wi-Fi 时的电流。"}
+  ],
+  "rails": [
+   {"id": "5v", "v_nom": 5.0, "from": "usb"},
+   {"id": "3v3", "v_nom": 3.3, "from": "ldo"}
+  ],
+  "loads": [
+   {"part_id": "mcu", "rail": "3v3", "avg_ma": 84, "peak_ma": 335, "peak_ms": 10, "source": "datasheet", "note": "乐鑫 ESP32-C3 规格书 v2.5 表 5-7：收信号时 84 毫安，按最大功率发 Wi-Fi 时峰值 335 毫安。平时按 84 算偏保守。峰值持续 10 毫秒是工作台估的（发一包数据的时间量级），不是规格书的数。"},
+   {"part_id": "display", "rail": "3v3", "avg_ma": null, "peak_ma": 46, "source": "listing", "note": "微雪 2 寸屏资料页常见问题里写的最大功耗“3.3V 46mA”，工作台是转述读到的，没逐字核对。背光一直亮，平时大概接近这个数。", "measure": "到货把屏单独接 3.3 伏，背光全亮、全屏白色，用万用表串在 VCC 线上读电流。"},
+   {"part_id": "th_sensor", "rail": "3v3", "avg_ma": null, "peak_ma": null, "source": "unknown", "note": "DFRobot 资料页只写了供电 2 到 5 伏，没写电流。这类温湿度芯片一般很省电，但没查到数，不填。", "measure": "到货把传感器单独接 3.3 伏，万用表打到毫安档串在 VCC 线上，程序每秒读一次时看最大读数。"}
+  ],
+  "unpowered": [
+   {"part_id": "misc", "why": "线、螺丝、热缩管、打印外壳，不用电。"},
+   {"part_id": "splice_3v3", "why": "只是三根线焊在一起的分线点，不耗电。"},
+   {"part_id": "splice_gnd", "why": "只是三根线焊在一起的分线点，不耗电。"}
+  ],
+  "required_h": null,
+  "runtime_h": null,
+  "switch_note": "没有电源开关。插上 USB 线就开机，拔掉就关。没有电池，不存在充电和放空锁死的问题。",
+  "standby_note": "一直插着用，没有待机续航的说法。平时约 84 毫安（主控）加约 46 毫安（屏，转述的上限）加传感器（未知，很小），在 3.3 伏这一路一共约 130 毫安，离 USB 口 500 毫安还远；但板载稳压芯片能出多少还不知道，要到货查型号。"
+ },
+ "self_tests": [
+  {"signal": "I2C_SDA / I2C_SCL", "how": "上电后程序扫一遍 I2C 总线，串口里应该看到 0x38。再对着传感器哈一口气，几秒内湿度读数应该明显上升。"},
+  {"signal": "LCD_*", "how": "上电后屏先整屏红、绿、蓝各显示一秒；有颜色不对或花屏，先查 W7、W8、W10。"},
+  {"signal": "LCD_BL", "how": "程序让背光从暗到亮慢慢变两遍；只会全亮全灭说明这个脚不吃 PWM，改成只做开关。"}
+ ]
+}

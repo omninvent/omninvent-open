@@ -1,0 +1,11 @@
+{
+ "status": "pass",
+ "conditional": true,
+ "_meta": {
+  "inputs": {
+   "04-wiring/interface.json": "aaa029fd7d17e476"
+  },
+  "rules": 2,
+  "at": "2026-12-10 11:11:21"
+ }
+}

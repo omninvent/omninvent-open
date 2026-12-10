@@ -1,0 +1,8 @@
+id,name,qty,size_mm,size_source,buy,note
+mcu,ESP32-C3-Zero controller board,1,18 x 23.5 x 5,maker's drawing; height is an estimate,ESP32-C3-Zero,USB-C on the short edge
+oled,"0.96-inch OLED module, SSD1306, I2C, 4 pins",1,33 x 33.5 x 4,estimate from listings; clones differ,0.96 OLED SSD1306 I2C,Check the mounting hole spacing before printing
+sht30,SHT30 temperature and humidity breakout,1,19 x 16 x 3,estimate from listings,SHT30 breakout I2C,
+screw_m2x6,M2 x 6 pan-head self-tapping screw,4,,,M2x6 self tapping pan head,Holds the screen on its posts
+screw_m2x8,M2 x 8 pan-head self-tapping screw,2,,,M2x8 self tapping pan head,Holds the lid
+wire,"28 AWG silicone wire, four colours",1,,,28AWG silicone wire kit,About 0.6 m in total
+usb_cable,USB-C cable and 5 V charger,1,,,,Any phone charger

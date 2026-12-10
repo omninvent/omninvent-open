@@ -1,0 +1,38 @@
+名称,型号,数量,单价,小计,链接
+"PARTS (go into the product)",,,,,
+"7-inch screen board with ESP32-S3, no touch","Waveshare ESP32-S3-LCD-7 (8 MB PSRAM, microSD slot) - pick the no-touch version",1,165,165,https://spotpear.cn/shop/ESP32-S3N8R8-7inch-LCD-Display-TouchScreen-800x480-LVGL-CAN-Sensor-RS485.html
+"Laser distance sensor","DFRobot Gravity VL53L0X ToF",1,99,99,https://www.dfrobot.com.cn/goods-1643.html
+"Ambient light sensor","DFRobot Gravity I2C VEML7700 (SEN0228)",1,68,68,https://www.dfrobot.com.cn/goods-1430.html
+"microSD card 8 GB","SanDisk Micro SD 8GB Class10",1,64,64,https://spotpear.cn/index/product/detail/id/80.html
+"USB-C wall adapter 5 V 3 A, US plug, with switch","spotpear PI4-Type-C-5V-3A-US",1,16,16,https://spotpear.cn/index/product/detail/id/77.html
+"I2C hub (one sensor plug in, several out)","DFRobot Gravity I2C hub - exact model to be confirmed",1,unknown,unknown,https://www.dfrobot.com.cn/
+"Gravity 4-pin to Dupont female cable","DFRobot - exact model to be confirmed",1,unknown,unknown,https://www.dfrobot.com.cn/
+"Small parts allowance (estimate, not a quote)","Covers the items marked 'in allowance' below",1,20,20,
+"SCREWS - into brass inserts in the printed frame",,,,,
+"M3 flat-head (countersunk) screw, 8 mm, steel","M3 x 8 countersunk",6,in allowance,in allowance,
+"M3 heat-set brass insert","About 4.5 mm outside, 5 mm long or shorter, for a 4.0 mm hole",6,in allowance,in allowance,
+"SCREWS - into the wall",,,,,
+"Wall screw plus drywall anchor (buyer's own)","Head 6 to 8.5 mm across, shank under 4.5 mm",1,not included,not included,
+"SUPPLIES",,,,,
+"Adhesive cable-tie mounts","Small, self-adhesive",2,in allowance,in allowance,
+"Heat-shrink sleeve","About 20 mm, to fit over a Dupont joint",1,in allowance,in allowance,
+"Wire label tags","W1 to W4",4,in allowance,in allowance,
+"Self-adhesive felt pads","10 mm round, 1.5 mm thick",4,unknown,unknown,
+"Foam mounting tape","3 mm thick",1,unknown,unknown,
+"Two-part epoxy","5-minute or slower",1,unknown,unknown,
+"Filler putty for the seams","Any sandable filler for plastic - type to be confirmed",1,unknown,unknown,
+"PLA filament, dark brown or black","For the frame, back tray and holders. About 450 to 650 g in total, all colors",1,unknown,unknown,
+"PLA filament, ivory or white matte","For the mat strips",1,unknown,unknown,
+"Paint: dark walnut, gold, primer","Type to be confirmed",1,unknown,unknown,
+"Sandpaper","Assorted grits",1,unknown,unknown,
+"TOTAL OF PRICED ITEMS (CNY)",,,,432,
+"NOTE","Unknown prices are not added. Any of them pushes the total over the 432 CNY limit.",,,,
+"TOOLS (not part of the product)",,,,,
+"Soldering iron","For pressing in the brass inserts",1,not included,not included,
+"Digital multimeter","Continuity and DC volts",1,not included,not included,
+"Flush cutters and small pliers","For removing supports",1,not included,not included,
+"#1 Phillips or 2 mm hex driver","Matches the M3 flat-head screws",1,not included,not included,
+"USB-C power meter (inline tester)","Shows voltage on a USB-C cable; used to find which way the adapter switch is on",1,not included,not included,
+"USB-C data cable","For loading the program from a computer",1,not included,not included,
+"3D printer","Bed at least 180 x 180 mm",1,not included,not included,
+"Masking tape and a marker","For labeling parts as they come off the printer",1,not included,not included,

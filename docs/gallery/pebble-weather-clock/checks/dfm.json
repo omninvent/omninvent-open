@@ -1,0 +1,31 @@
+{
+ "parts": [
+  {
+   "file": "print_base.stl",
+   "errors": [],
+   "thin_wall_mm": 0.8,
+   "bridge_mm": 8.9,
+   "knife_edges": 1,
+   "tight_gaps": 0,
+   "overhang_cm2": 27.8
+  },
+  {
+   "file": "print_bracket.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_top.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": 12.5,
+   "knife_edges": 0,
+   "tight_gaps": 2,
+   "overhang_cm2": 17.4
+  }
+ ]
+}

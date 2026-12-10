@@ -1,0 +1,785 @@
+{
+  "mcu": {
+    "part_id": "esp32_devkit_wroom32e_typec",
+    "model": "ESP32-DEV-KIT-WROOM-32E-N4"
+  },
+  "naming": {
+    "left_right": "左右都按机器人自己的左右说（站在机器人背后看，你的左手边就是 L）。",
+    "pin_names": "开发板的脚按板上丝印的 GPIO 编号认，不按位置数。这块板的引脚排列资料里没有文字，到货先对丝印。",
+    "pins_to_part": "pins 里的 to_part 一律写零件清单里的零件编号；同一种零件有好几个时，具体是哪一个看 instance。",
+    "esp32":"esp32 = esp32_devkit_wroom32e_typec",
+    "lcd": "lcd = lcd_169_st7789v2",
+    "mic_L / mic_R": "两个 i2s_mic_msm261，L 装在头的左侧，R 装在头的右侧",
+    "servo_pan / servo_tilt / servo_fin_L / servo_fin_R": "4 个 sg90：转头（在底座）、点头（在脖子）、左鳍、右鳍",
+    "pwr_cable": "pwr_cable = typec_power_cable（FIT0993，一头 USB-C 公头，一头绿色螺丝端子）",
+    "base_board": "底座分电板：从洞洞板上切一块，焊排针，分 5V 和地给舵机和开发板",
+    "head_board": "头部分线板：从同一块洞洞板上切的小块，分 3.3V、地给屏和麦克风，把两个麦克风的时钟线并在一起"
+  },
+  "pins": [
+    {
+      "gpio": 16,
+      "dir": "out",
+      "to_part": "sg90",
+      "to_pin": "SIG（橙线）",
+      "signal": "PAN_PWM 转头舵机控制",
+      "note": "经 base_board 的 J1 转接。WROOM-32E N4 不带外扩内存，16 号脚空闲；以后若换成 WROVER 版，16、17 不能用。",
+      "instance": "servo_pan 转头舵机"
+    },
+    {
+      "gpio": 17,
+      "dir": "out",
+      "to_part": "sg90",
+      "to_pin": "SIG（橙线）",
+      "signal": "TILT_PWM 点头舵机控制",
+      "note": "经 base_board 的 J2 转接。",
+      "instance": "servo_tilt 点头舵机"
+    },
+    {
+      "gpio": 32,
+      "dir": "out",
+      "to_part": "sg90",
+      "to_pin": "SIG（橙线）",
+      "signal": "FIN_L_PWM 左鳍舵机控制",
+      "note": "经 base_board 的 J3 转接。",
+      "instance": "servo_fin_L 左鳍舵机"
+    },
+    {
+      "gpio": 33,
+      "dir": "out",
+      "to_part": "sg90",
+      "to_pin": "SIG（橙线）",
+      "signal": "FIN_R_PWM 右鳍舵机控制",
+      "note": "经 base_board 的 J4 转接。",
+      "instance": "servo_fin_R 右鳍舵机"
+    },
+    {
+      "gpio": 23,
+      "dir": "out",
+      "to_part": "lcd_169_st7789v2",
+      "to_pin": "DIN",
+      "signal": "LCD_MOSI 屏幕数据",
+      "note": "硬件 SPI（VSPI）默认数据脚，经 head_board 转接。",
+      "instance": "lcd 屏幕"
+    },
+    {
+      "gpio": 18,
+      "dir": "out",
+      "to_part": "lcd_169_st7789v2",
+      "to_pin": "CLK",
+      "signal": "LCD_SCLK 屏幕时钟",
+      "note": "硬件 SPI（VSPI）默认时钟脚，经 head_board 转接。",
+      "instance": "lcd 屏幕"
+    },
+    {
+      "gpio": 21,
+      "dir": "out",
+      "to_part": "lcd_169_st7789v2",
+      "to_pin": "CS",
+      "signal": "LCD_CS 屏幕片选",
+      "note": "没用 GPIO5（启动时要看电平的脚），改用 21。",
+      "instance": "lcd 屏幕"
+    },
+    {
+      "gpio": 19,
+      "dir": "out",
+      "to_part": "lcd_169_st7789v2",
+      "to_pin": "DC",
+      "signal": "LCD_DC 命令/数据切换",
+      "note": "",
+      "instance": "lcd 屏幕"
+    },
+    {
+      "gpio": 22,
+      "dir": "out",
+      "to_part": "lcd_169_st7789v2",
+      "to_pin": "RST",
+      "signal": "LCD_RST 屏幕复位",
+      "note": "",
+      "instance": "lcd 屏幕"
+    },
+    {
+      "gpio": 4,
+      "dir": "out",
+      "to_part": "lcd_169_st7789v2",
+      "to_pin": "BL",
+      "signal": "LCD_BL 背光（PWM 调亮度）",
+      "note": "4 号脚是 ADC2 脚，但这里只当数字输出用，不受无线影响。",
+      "instance": "lcd 屏幕"
+    },
+    {
+      "gpio": 26,
+      "dir": "out",
+      "to_part": "i2s_mic_msm261",
+      "to_pin": "SCK",
+      "signal": "I2S_BCLK 麦克风位时钟",
+      "note": "一根线到 head_board 后分给两个麦克风，两个麦克风同一时钟同步录音。",
+      "instance": "mic_L 和 mic_R 两个麦克风都接"
+    },
+    {
+      "gpio": 25,
+      "dir": "out",
+      "to_part": "i2s_mic_msm261",
+      "to_pin": "WS",
+      "signal": "I2S_WS 左右声道切换时钟",
+      "note": "一根线到 head_board 后分给两个麦克风。",
+      "instance": "mic_L 和 mic_R 两个麦克风都接"
+    },
+    {
+      "gpio": 35,
+      "dir": "in",
+      "to_part": "i2s_mic_msm261",
+      "to_pin": "SD",
+      "signal": "I2S_DATA 麦克风数据",
+      "note": "35 号只能输入，正好用来收数据。两个麦克风的 SD 并在一起，靠 LR 脚分时轮流说话（左声道一半时间、右声道一半时间）。数据线由麦克风主动驱动，不需要上拉。自测见 wiring.md。",
+      "instance": "mic_L 和 mic_R 两个麦克风都接"
+    }
+  ],
+  "unused_gpio": [
+    {
+      "gpio": "0, 2, 5, 12, 15",
+      "why": "启动时要看电平的脚，空着"
+    },
+    {
+      "gpio": "1, 3",
+      "why": "接板上 USB 串口，下载程序和打印日志用，空着"
+    },
+    {
+      "gpio": "6 到 11",
+      "why": "接内部存储，不能用（板上多数没引出）"
+    },
+    {
+      "gpio": "13, 14, 27",
+      "why": "空闲，可留作以后加东西"
+    },
+    {
+      "gpio": "34, 36, 39",
+      "why": "只能输入，空闲；以后接按键要外加上拉电阻"
+    }
+  ],
+  "wires": [
+    {
+      "id": "P1",
+      "from": "pwr_cable.VBUS(+5V 端子)",
+      "to": "base_board.5V_IN",
+      "color": "红",
+      "length_mm": 80,
+      "voltage": "5V",
+      "gauge": "22AWG 或更粗",
+      "purpose": "总电源正极，最大约 2A"
+    },
+    {
+      "id": "P2",
+      "from": "pwr_cable.GND(地端子)",
+      "to": "base_board.GND_IN",
+      "color": "黑",
+      "length_mm": 80,
+      "voltage": "0V",
+      "gauge": "22AWG 或更粗",
+      "purpose": "总电源地"
+    },
+    {
+      "id": "P3",
+      "from": "base_board.5V_ESP",
+      "to": "esp32.5V（丝印 5V 或 VIN）",
+      "color": "红",
+      "length_mm": 120,
+      "voltage": "5V",
+      "gauge": "杜邦线（线径商品页没写）",
+      "purpose": "给开发板供电。改程序插电脑之前先拔掉这一根"
+    },
+    {
+      "id": "P4",
+      "from": "base_board.GND_ESP",
+      "to": "esp32.GND（第 1 个 GND 脚）",
+      "color": "黑",
+      "length_mm": 120,
+      "voltage": "0V",
+      "gauge": "杜邦线",
+      "purpose": "开发板的地，也是所有信号的共同参考"
+    },
+    {
+      "id": "P5",
+      "from": "esp32.3V3",
+      "to": "head_board.3V3_IN",
+      "color": "白",
+      "length_mm": 200,
+      "voltage": "3.3V",
+      "gauge": "杜邦线",
+      "purpose": "给屏和两个麦克风供 3.3V，穿过脖子"
+    },
+    {
+      "id": "P6",
+      "from": "base_board.GND_HEAD",
+      "to": "head_board.GND_IN",
+      "color": "黑",
+      "length_mm": 200,
+      "voltage": "0V",
+      "gauge": "杜邦线",
+      "purpose": "头里所有器件的地，穿过脖子"
+    },
+    {
+      "id": "S1",
+      "from": "servo_pan.插头(棕/红/橙)",
+      "to": "base_board.J1(GND/5V/SIG)",
+      "color": "舵机自带：棕=地 红=5V 橙=信号",
+      "length_mm": null,
+      "voltage": "5V",
+      "gauge": "舵机自带线（长度和线径没查到，到货量）",
+      "purpose": "转头舵机供电和信号"
+    },
+    {
+      "id": "S2",
+      "from": "servo_tilt.插头(棕/红/橙)",
+      "to": "base_board.J2(GND/5V/SIG)",
+      "color": "舵机自带：棕=地 红=5V 橙=信号",
+      "length_mm": null,
+      "voltage": "5V",
+      "gauge": "舵机自带线",
+      "purpose": "点头舵机。要从脖子下到底座，自带线不够长就接 3 根公对母杜邦线延长"
+    },
+    {
+      "id": "S3",
+      "from": "servo_fin_L.插头(棕/红/橙)",
+      "to": "base_board.J3(GND/5V/SIG)",
+      "color": "舵机自带：棕=地 红=5V 橙=信号",
+      "length_mm": null,
+      "voltage": "5V",
+      "gauge": "舵机自带线",
+      "purpose": "左鳍舵机"
+    },
+    {
+      "id": "S4",
+      "from": "servo_fin_R.插头(棕/红/橙)",
+      "to": "base_board.J4(GND/5V/SIG)",
+      "color": "舵机自带：棕=地 红=5V 橙=信号",
+      "length_mm": null,
+      "voltage": "5V",
+      "gauge": "舵机自带线",
+      "purpose": "右鳍舵机"
+    },
+    {
+      "id": "G1",
+      "from": "base_board.J1_SIG_OUT",
+      "to": "esp32.GPIO16",
+      "color": "黄",
+      "length_mm": 120,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "转头控制信号"
+    },
+    {
+      "id": "G2",
+      "from": "base_board.J2_SIG_OUT",
+      "to": "esp32.GPIO17",
+      "color": "绿",
+      "length_mm": 120,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "点头控制信号"
+    },
+    {
+      "id": "G3",
+      "from": "base_board.J3_SIG_OUT",
+      "to": "esp32.GPIO32",
+      "color": "蓝",
+      "length_mm": 120,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "左鳍控制信号"
+    },
+    {
+      "id": "G4",
+      "from": "base_board.J4_SIG_OUT",
+      "to": "esp32.GPIO33",
+      "color": "紫",
+      "length_mm": 120,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "右鳍控制信号"
+    },
+    {
+      "id": "L1",
+      "from": "esp32.GPIO23",
+      "to": "head_board.DIN",
+      "color": "蓝",
+      "length_mm": 200,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "屏幕数据，穿过脖子"
+    },
+    {
+      "id": "L2",
+      "from": "esp32.GPIO18",
+      "to": "head_board.CLK",
+      "color": "黄",
+      "length_mm": 200,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "屏幕时钟，穿过脖子"
+    },
+    {
+      "id": "L3",
+      "from": "esp32.GPIO21",
+      "to": "head_board.CS",
+      "color": "橙",
+      "length_mm": 200,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "屏幕片选，穿过脖子"
+    },
+    {
+      "id": "L4",
+      "from": "esp32.GPIO19",
+      "to": "head_board.DC",
+      "color": "绿",
+      "length_mm": 200,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "屏幕命令/数据切换，穿过脖子"
+    },
+    {
+      "id": "L5",
+      "from": "esp32.GPIO22",
+      "to": "head_board.RST",
+      "color": "棕",
+      "length_mm": 200,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "屏幕复位，穿过脖子"
+    },
+    {
+      "id": "L6",
+      "from": "esp32.GPIO4",
+      "to": "head_board.BL",
+      "color": "灰",
+      "length_mm": 200,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "屏幕背光亮度，穿过脖子"
+    },
+    {
+      "id": "L7",
+      "from": "head_board.3V3_LCD",
+      "to": "lcd.VCC",
+      "color": "以屏幕自带排线为准",
+      "length_mm": null,
+      "voltage": "3.3V",
+      "gauge": "屏幕自带排线（长度没查到）",
+      "purpose": "屏幕供电"
+    },
+    {
+      "id": "L8",
+      "from": "head_board.GND_LCD",
+      "to": "lcd.GND",
+      "color": "以屏幕自带排线为准",
+      "length_mm": null,
+      "voltage": "0V",
+      "gauge": "屏幕自带排线",
+      "purpose": "屏幕地"
+    },
+    {
+      "id": "L9",
+      "from": "head_board.DIN_OUT",
+      "to": "lcd.DIN",
+      "color": "以屏幕自带排线为准",
+      "length_mm": null,
+      "voltage": "3.3V 信号",
+      "gauge": "屏幕自带排线",
+      "purpose": "屏幕数据"
+    },
+    {
+      "id": "L10",
+      "from": "head_board.CLK_OUT",
+      "to": "lcd.CLK",
+      "color": "以屏幕自带排线为准",
+      "length_mm": null,
+      "voltage": "3.3V 信号",
+      "gauge": "屏幕自带排线",
+      "purpose": "屏幕时钟"
+    },
+    {
+      "id": "L11",
+      "from": "head_board.CS_OUT",
+      "to": "lcd.CS",
+      "color": "以屏幕自带排线为准",
+      "length_mm": null,
+      "voltage": "3.3V 信号",
+      "gauge": "屏幕自带排线",
+      "purpose": "屏幕片选"
+    },
+    {
+      "id": "L12",
+      "from": "head_board.DC_OUT",
+      "to": "lcd.DC",
+      "color": "以屏幕自带排线为准",
+      "length_mm": null,
+      "voltage": "3.3V 信号",
+      "gauge": "屏幕自带排线",
+      "purpose": "命令/数据切换"
+    },
+    {
+      "id": "L13",
+      "from": "head_board.RST_OUT",
+      "to": "lcd.RST",
+      "color": "以屏幕自带排线为准",
+      "length_mm": null,
+      "voltage": "3.3V 信号",
+      "gauge": "屏幕自带排线",
+      "purpose": "屏幕复位"
+    },
+    {
+      "id": "L14",
+      "from": "head_board.BL_OUT",
+      "to": "lcd.BL",
+      "color": "以屏幕自带排线为准",
+      "length_mm": null,
+      "voltage": "3.3V 信号",
+      "gauge": "屏幕自带排线",
+      "purpose": "背光"
+    },
+    {
+      "id": "M1",
+      "from": "esp32.GPIO26",
+      "to": "head_board.SCK_IN",
+      "color": "黄",
+      "length_mm": 200,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "麦克风位时钟，穿过脖子"
+    },
+    {
+      "id": "M2",
+      "from": "esp32.GPIO25",
+      "to": "head_board.WS_IN",
+      "color": "绿",
+      "length_mm": 200,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "麦克风左右声道时钟，穿过脖子"
+    },
+    {
+      "id": "M3",
+      "from": "head_board.SD_OUT",
+      "to": "esp32.GPIO35",
+      "color": "蓝",
+      "length_mm": 200,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "两个麦克风的声音数据回主控，穿过脖子"
+    },
+    {
+      "id": "M4",
+      "from": "head_board.SCK_L",
+      "to": "mic_L.SCK",
+      "color": "黄",
+      "length_mm": 60,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "左麦时钟"
+    },
+    {
+      "id": "M5",
+      "from": "head_board.WS_L",
+      "to": "mic_L.WS",
+      "color": "绿",
+      "length_mm": 60,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "左麦声道时钟"
+    },
+    {
+      "id": "M6",
+      "from": "mic_L.SD",
+      "to": "head_board.SD_L",
+      "color": "蓝",
+      "length_mm": 60,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "左麦数据"
+    },
+    {
+      "id": "M7",
+      "from": "head_board.3V3_ML",
+      "to": "mic_L.VDD",
+      "color": "白",
+      "length_mm": 60,
+      "voltage": "3.3V",
+      "gauge": "杜邦线",
+      "purpose": "左麦供电（不能接 5V）"
+    },
+    {
+      "id": "M8",
+      "from": "head_board.GND_ML",
+      "to": "mic_L.GND",
+      "color": "黑",
+      "length_mm": 60,
+      "voltage": "0V",
+      "gauge": "杜邦线",
+      "purpose": "左麦地"
+    },
+    {
+      "id": "M9",
+      "from": "mic_L.LR",
+      "to": "head_board.GND_LR",
+      "color": "黑",
+      "length_mm": 60,
+      "voltage": "0V",
+      "gauge": "杜邦线",
+      "purpose": "把左麦设成左声道（LR 接地）"
+    },
+    {
+      "id": "M10",
+      "from": "head_board.SCK_R",
+      "to": "mic_R.SCK",
+      "color": "黄",
+      "length_mm": 60,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "右麦时钟"
+    },
+    {
+      "id": "M11",
+      "from": "head_board.WS_R",
+      "to": "mic_R.WS",
+      "color": "绿",
+      "length_mm": 60,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "右麦声道时钟"
+    },
+    {
+      "id": "M12",
+      "from": "mic_R.SD",
+      "to": "head_board.SD_R",
+      "color": "蓝",
+      "length_mm": 60,
+      "voltage": "3.3V 信号",
+      "gauge": "杜邦线",
+      "purpose": "右麦数据"
+    },
+    {
+      "id": "M13",
+      "from": "head_board.3V3_MR",
+      "to": "mic_R.VDD",
+      "color": "白",
+      "length_mm": 60,
+      "voltage": "3.3V",
+      "gauge": "杜邦线",
+      "purpose": "右麦供电（不能接 5V）"
+    },
+    {
+      "id": "M14",
+      "from": "head_board.GND_MR",
+      "to": "mic_R.GND",
+      "color": "黑",
+      "length_mm": 60,
+      "voltage": "0V",
+      "gauge": "杜邦线",
+      "purpose": "右麦地"
+    },
+    {
+      "id": "M15",
+      "from": "mic_R.LR",
+      "to": "head_board.3V3_LR",
+      "color": "白",
+      "length_mm": 60,
+      "voltage": "3.3V",
+      "gauge": "杜邦线",
+      "purpose": "把右麦设成右声道（LR 接 3.3V）"
+    }
+  ],
+  "boards": {
+    "base_board": {
+      "where": "底座里，靠近开发板",
+      "rails": {
+        "5V": [
+          "5V_IN（焊 P1）",
+          "5V_ESP（排针，接 P3）",
+          "J1/J2/J3/J4 中间脚（排针）",
+          "C1 正极（焊）"
+        ],
+        "GND": [
+          "GND_IN（焊 P2）",
+          "GND_ESP（排针，接 P4）",
+          "GND_HEAD（排针，接 P6）",
+          "J1/J2/J3/J4 靠边脚（排针）",
+          "C1 负极（焊）"
+        ],
+        "SIG": [
+          "每个 J 的信号脚旁边再焊 1 根排针 Jx_SIG_OUT，两针在板背面连通，杜邦线 G1 到 G4 插这里"
+        ]
+      },
+      "header_pins": 19,
+      "note": "J1 到 J4 每个 3 针，从板边往里依次是 GND、5V、SIG，和舵机插头棕、红、橙对应。每个排针只插一根线。"
+    },
+    "head_board": {
+      "where": "头里，屏幕背后",
+      "rails": {
+        "3V3": [
+          "3V3_IN（P5）",
+          "3V3_LCD（L7）",
+          "3V3_ML（M7）",
+          "3V3_MR（M13）",
+          "3V3_LR（M15）"
+        ],
+        "GND": [
+          "GND_IN（P6）",
+          "GND_LCD（L8）",
+          "GND_ML（M8）",
+          "GND_MR（M14）",
+          "GND_LR（M9）"
+        ],
+        "SCK": [
+          "SCK_IN（M1）",
+          "SCK_L（M4）",
+          "SCK_R（M10）"
+        ],
+        "WS": [
+          "WS_IN（M2）",
+          "WS_L（M5）",
+          "WS_R（M11）"
+        ],
+        "SD": [
+          "SD_OUT（M3）",
+          "SD_L（M6）",
+          "SD_R（M12）"
+        ],
+        "LCD 直通 6 组": [
+          "DIN/DIN_OUT",
+          "CLK/CLK_OUT",
+          "CS/CS_OUT",
+          "DC/DC_OUT",
+          "RST/RST_OUT",
+          "BL/BL_OUT"
+        ]
+      },
+      "header_pins": 31,
+      "note": "每组排针在板背面用焊锡连通，组和组之间不能连。板子大小约 30×40mm，具体在第 5 步摆位置。"
+    }
+  },
+  "port_count": [
+    {
+      "resource": "开发板 5V 脚",
+      "have": "1（以丝印为准）",
+      "need": 1,
+      "ok": true
+    },
+    {
+      "resource": "开发板 3V3 脚",
+      "have": "至少 1",
+      "need": 1,
+      "ok": true,
+      "note": "屏和两个麦克风要 3 路 3.3V，靠 head_board 分出去"
+    },
+    {
+      "resource": "开发板 GND 脚",
+      "have": "常见 2 到 3 个，到货数",
+      "need": 1,
+      "ok": true,
+      "note": "共 11 处要接地，全部在 base_board 和 head_board 上汇"
+    },
+    {
+      "resource": "开发板 GPIO",
+      "have": "可用约 20 个",
+      "need": 13,
+      "ok": true
+    },
+    {
+      "resource": "开发板 USB-C 口",
+      "have": 1,
+      "need": 1,
+      "ok": true,
+      "note": "只用来改程序"
+    },
+    {
+      "resource": "开发板白色电池插座",
+      "have": 1,
+      "need": 0,
+      "ok": true,
+      "note": "不接任何东西，不带电池"
+    },
+    {
+      "resource": "电源线螺丝端子",
+      "have": "5 位（照片上看），哪位是 5V、哪位是地商品页没写",
+      "need": 2,
+      "ok": true,
+      "note": "接线前用万用表找出 5V 和地"
+    }
+  ],
+  "extras": [
+    {
+      "what": "1000µF 电解电容 1 个（耐压选 10V 以上，16V 更稳），焊在 base_board 的 5V 和 GND 之间",
+      "why": "舵机启动瞬间抽大电流，电压会往下掉，开发板会重启。电容像个小水池，顶一下。已在辅料里；注意正负极，长脚/没有白条那边接 5V，接反会鼓包。"
+    },
+    {
+      "what": "洞洞板切成两块：底座分电板 base_board、头部分线板 head_board",
+      "why": "开发板的地和 3.3V 脚不够每个器件一根，要在板上汇成一条再分出去。洞洞板已在辅料里。"
+    },
+    {
+      "what": "2.54mm 单排排针，约 50 针（例如 40 针一条买 2 条）",
+      "why": "base_board 要 19 针、head_board 要 31 针，舵机插头和杜邦线插在上面。辅料清单里没列，价格没查，unknown。"
+    },
+    {
+      "what": "22AWG 红、黑硅胶线各约 10cm（P1、P2 用）",
+      "why": "总电源线要过最大约 2A，杜邦线太细。辅料清单里没列，价格没查，unknown。"
+    },
+    {
+      "what": "公对母杜邦线若干（备用）",
+      "why": "舵机自带线、屏幕自带排线的长度没查到。不够长时用来接长。辅料里买的是双母头，没有公对母。价格没查，unknown。"
+    },
+    {
+      "what": "工具：电烙铁和焊锡、万用表",
+      "why": "焊两块小板、找电源端子的正负极要用。工具不算零件钱。"
+    },
+    {
+      "what": "不需要电平转换",
+      "why": "屏和麦克风都接 3.3V，所有信号都是 3.3V。舵机的信号脚是开发板 3.3V 输出进舵机，不会损坏开发板；SG90 是否一定认 3.3V 信号，资料没写（unknown），一般能用，若某个舵机抖动不听话再说。"
+    },
+    {
+      "what": "不需要上拉电阻",
+      "why": "唯一的输入是麦克风数据线（GPIO35），由麦克风主动驱动，没有按键。"
+    }
+  ],
+  "power": {
+    "supply": "USB-C 充电头 5V 2A 以上（不在零件钱里），经 FIT0993 电源线进来",
+    "switch": "没有开关。插上就开，拔掉就关。",
+    "items": [
+      {
+        "part_id": "esp32_devkit_wroom32e_typec",
+        "avg_ma": 80,
+        "peak_ma": 150,
+        "source": "估计。ESP32 规格书写芯片不开无线、240MHz 运行约 30 到 68mA；板上 USB 串口芯片、指示灯、稳压没有资料，往上加了一点。不开无线、不开蓝牙。"
+      },
+      {
+        "part_id": "lcd_169_st7789v2",
+        "avg_ma": 30,
+        "peak_ma": 40,
+        "source": "估计。商品页没写电流，大部分是背光；背光调暗可以更省。"
+      },
+      {
+        "part_id": "i2s_mic_msm261",
+        "qty": 2,
+        "avg_ma": 2.8,
+        "peak_ma": 2.8,
+        "source": "商品页写每个 1.4mA，两个合计 2.8mA；峰值没写，按同样数算。"
+      },
+      {
+        "part_id": "sg90",
+        "qty": 4,
+        "avg_ma": 120,
+        "peak_ma": 2800,
+        "source": "估计，零件库里是 unknown。按每个舵机 1/10 时间在动（动时约 200mA）、其余时间停住约 10mA，平均每个约 30mA；卡住转不动时每个按 700mA 算峰值。到货后最好用 USB 电流表实测。"
+      }
+    ],
+    "avg_total_ma": 233,
+    "peak_total_ma_all_servos": 2993,
+    "peak_total_ma_max_2_servos": 1613,
+    "supply_limit_ma": 2000,
+    "peak_note": "4 个舵机同时卡住约 3A，超过 2A 充电头。程序里规定：同一时间最多 2 个舵机在动；开机时 4 个舵机一个一个启用，间隔约 0.3 秒；不动的舵机停发信号（松开），省电也不嗡嗡响。这样最坏约 1.6A，在 2A 以内。",
+    "battery_mah": 0,
+    "runtime_h": null,
+    "required_h": null,
+    "runtime_note": "不带电池，用 USB 线供电，插着就一直能用，续航不适用。",
+    "standby": "忘了拔线：就一直亮着屏、听声音，约 0.2A×5V≈1.2W，一天约 0.03 度电，不会出问题。没有电池，所以没有电池放空、保护板锁死的事，也没有充电电路、保护板、降压模块。"
+  }
+}

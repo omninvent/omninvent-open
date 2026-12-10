@@ -1,0 +1,39 @@
+{
+  "concepts": [
+    {
+      "id": "a",
+      "name": "River Stone",
+      "size_mm": [
+        92.0,
+        72.0,
+        34.0
+      ],
+      "note": "Low pebble lying flat. Screen on top under a clear window. A frosted band at the foot lets the blue glow spill onto the desk. Easy to print; screen is read at an angle from 3 feet.",
+      "fits": true
+    },
+    {
+      "id": "b",
+      "name": "Standing Stone",
+      "size_mm": [
+        88.0,
+        36.0,
+        66.0
+      ],
+      "note": "Pebble standing on its edge. Screen faces you straight on, best for reading from 3 feet. The back half is frosted, so rain lights up the wall behind it. Needs weight low so it does not tip. It stands 66 mm tall: it fits the 95 x 75 x 40 mm size only with that box turned on its side. If 40 mm is meant as the max height, B is 26 mm too tall.",
+      "fits": true
+    },
+    {
+      "id": "c",
+      "name": "Tilted Stone",
+      "size_mm": [
+        92.0,
+        71.4,
+        35.2
+      ],
+      "note": "Low pebble with the top leaned 14 degrees toward you. Easier to read than A, still sits like a stone. Same desk glow as A. Slightly harder to print because the top is tilted.",
+      "fits": true
+    }
+  ],
+  "chosen": "c",
+  "assumed": "Part thicknesses are not known yet. Blocks use assumed thickness: screen 7.0 mm, LED ring 4.0 mm, controller 7.0 mm. Screen window is an assumed 30.0 mm square, centered. USB-C socket assumed on the controller's short end."
+}

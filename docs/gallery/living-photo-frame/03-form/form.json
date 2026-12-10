@@ -1,0 +1,27 @@
+{
+ "concepts": [
+  {
+   "id": "a",
+   "name": "Classic Easel",
+   "size_mm": [124.0, 47.5, 124.6],
+   "note": "A walnut-look frame that leans back 12 degrees on one easel leg behind it. Wide border with a 45-degree bevel around the picture. The motion sensor eye sits centered in the bottom border, under the picture. USB-C opening, vent slots and a brass setup button are on the back. The front frame and back cover meet in a seam around the sides. Smallest of the three.",
+   "fits": true
+  },
+  {
+   "id": "b",
+   "name": "Mantel Plinth",
+   "size_mm": [140.0, 46.0, 126.8],
+   "note": "A slimmer espresso-look frame that leans back 8 degrees and sits on a wide, solid base. The base is the foot. The sensor eye looks out of the base front, between decorative grooves. USB-C on the back of the base, setup button on the base top. Very steady, but the picture sits higher and the border is thin, so it looks less like a classic frame.",
+   "fits": true
+  },
+  {
+   "id": "c",
+   "name": "Gallery Mat",
+   "size_mm": [140.0, 46.5, 127.5],
+   "note": "A wide dark-oak-look frame, 10-degree lean, with a cream photo mat set inside it like a framed print. The sensor eye sits in the mat under the picture. Two slim legs on the back. USB-C, vents and setup button on the back. The most 'gallery' look, but it is the widest and has one more part (the mat) to make.",
+   "fits": true
+  }
+ ],
+ "chosen": "a",
+ "parts_note": "The screen board (76.54 x 74.66 mm) and sensor board (36 x 28 mm) are real listed sizes. Their thicknesses, the sensor lens size, and where the board's USB-C port and buttons sit are unknown. The models use allowance blocks: screen 4 mm + board 8 mm, sensor lens 20 mm wide x 10 mm deep + sensor board 8 mm. Step 5 will check these, and sizes may change by a few mm."
+}

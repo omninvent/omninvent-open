@@ -1,0 +1,79 @@
+{
+ "green": [
+  {
+   "what": "Smooth pebble shape about the size of a palm, with no sharp edges and no visible screws on top.",
+   "how": "3D model is 92 x 71.4 x 35.2 mm with rounded top and bottom rims (05-structure/structure.json; 05-structure/assembly.py fillets). The 4 shell screws go in from the bottom; none show on top (05-structure/assembly_path.md). No parts overlap (checks/clash.json: 11 pairs, 0 clashes). All 3 printed parts slice (checks/slice.json). Only checked on screen, not on a printed part."
+  },
+  {
+   "what": "Powered by a USB-C cable only. No battery.",
+   "how": "The controller's own USB-C port is the only power input; no battery in the design (04-wiring/interface.json: battery_mah 0). The top shell has a 12.5 x 7.5 mm USB-C hole lined up with the socket (05-structure/assembly_path.md). Whether a fat plug reaches the socket is not tested (see unverified.md)."
+  },
+  {
+   "what": "Fits in 95 x 75 x 40 mm.",
+   "how": "3D model outer size is 92 x 71.4 x 35.2 mm (05-structure/structure.json). Printed sizes from the slicer: base 92 x 71.3 x 13.5 mm, top 92 x 69.7 x 26.4 mm (checks/slice.json). Real prints can come out 0.1 to 0.2 mm bigger; there is still 3 mm or more of margin on each side."
+  },
+  {
+   "what": "All 6 parts fit together without touching where they should not",
+   "how": "Computed pair by pair on the 3D model, 11 pairs"
+  },
+  {
+   "what": "All 3 printed parts slice cleanly, about 5.1 h of printing",
+   "how": "Each part actually sliced for a 256 mm bed"
+  },
+  {
+   "what": "Every printed part stands firmly while printing",
+   "how": "Bed contact area and height measured"
+  },
+  {
+   "what": "The power supply can run every part",
+   "how": "Circuit simulated at peak draw"
+  },
+  {
+   "what": "The firmware's decision logic passes all 8 tests",
+   "how": "Logic tests run on a computer"
+  }
+ ],
+ "yellow": [],
+ "black": [
+  {
+   "what": "Small color screen shows the time and today's weather (icon, temperature, high/low), readable from about 3 feet away.",
+   "do": "",
+   "covers": []
+  },
+  {
+   "what": "Soft blue glow turns on when rain is likely in the next 60 minutes, and turns off when the chance passes.",
+   "do": "",
+   "covers": []
+  },
+  {
+   "what": "Gets time and weather over home Wi-Fi by itself; set up once from a phone.",
+   "do": "",
+   "covers": []
+  },
+  {
+   "what": "Parts cost at most 144 CNY.",
+   "do": "",
+   "covers": []
+  },
+  {
+   "what": "Selling price at most 432 CNY (about $60).",
+   "do": "",
+   "covers": []
+  },
+  {
+   "what": "Weighs at most 200 g.",
+   "do": "",
+   "covers": []
+  },
+  {
+   "what": "Draws under 2.5 W from a 5 V / 1 A charger.",
+   "do": "",
+   "covers": []
+  }
+ ],
+ "counts": {
+  "green": 8,
+  "yellow": 0,
+  "black": 7
+ }
+}

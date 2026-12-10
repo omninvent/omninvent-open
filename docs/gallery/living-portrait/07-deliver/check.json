@@ -1,0 +1,117 @@
+{
+  "rows": [
+    {
+      "requirement": "Must-have 1: Ornate old-master frame, deep moulded profile, about 300 mm tall and 240 mm wide, portrait, with a mat around a 7-inch screen.",
+      "status": "ok",
+      "evidence": "05-structure/_build_info.json: the frame model is 240 x 49.8 x 300 mm, portrait, with a gold slip and a 4-strip mat around the 7-inch board. checks/clash.json: 33 part pairs tested, 0 clashes. Checked on the 3D model only."
+    },
+    {
+      "requirement": "Must-have 1 (look): dark wood finish and gilded edges.",
+      "status": "unverified",
+      "kind": "printer",
+      "evidence": "The look comes from paint on printed PLA (05-structure/assembly_path.md, Stage 1). No real print has been painted yet.",
+      "do": "Paint the test-fit piece first (primer, walnut, then gold on the edge) and check it in daylight before you paint the frame."
+    },
+    {
+      "requirement": "Must-have 2: Loops a near-still idle clip and plays a moving clip when a person walks up (within about 1.5 m).",
+      "status": "unverified",
+      "kind": "real",
+      "evidence": "Only the decision logic is tested: checks/native_test.json (10 of 10 passed) includes 'needs three close readings', 'ignores people far away' and 'returns to idle'. The self-test in 06-firmware only reads the distance sensor's ID, not real distances. The video player is not written yet, and how smooth video looks on this board was never measured (02-plan/plan.json conditions). Nothing has run on a real board."
+    },
+    {
+      "requirement": "Must-have 3: The picture dims automatically when the room gets dark.",
+      "status": "unverified",
+      "kind": "real",
+      "evidence": "The dimming logic passes on a computer (checks/native_test.json: bright room full, dark room off with hysteresis, brighter with more light). 06-firmware/selftest.json has a live light-to-dimming check, but it has never run on a real board. The chip simulator does not support this chip (checks/qemu.json: skipped). The maker only documents backlight on/off, so 'dimming' means a darker picture plus backlight off in full dark (decisions.json, wiring step)."
+    },
+    {
+      "requirement": "Must-have 4: New clips are sent from a phone over home Wi-Fi through a web page. No app.",
+      "status": "unverified",
+      "kind": "real",
+      "evidence": "Not built yet. The upload page, Wi-Fi and microSD code belong to the full program (06-firmware/selftest.json 'not_checked_yet'). Converting phone videos inside the phone's browser has not been tried (02-plan/plan.json conditions)."
+    },
+    {
+      "requirement": "Must-have 5a: Hangs on a single screw, powered by USB-C, cable hidden in a channel down the back.",
+      "status": "ok",
+      "evidence": "05-structure/structure.json and assembly_path.md: printed keyhole in the top rail, cable channel and notch in the bottom rail, USB-C 5 V adapter. 04-wiring/interface.json power: about 470 mA known average against a 3 A adapter. Checked on the model and on paper only. Whether the keyhole holds the real weight, and whether the board's USB-C plug fits behind the board, still need the real parts."
+    },
+    {
+      "requirement": "Must-have 5b: The frame prints in pieces.",
+      "status": "ok",
+      "evidence": "checks/slice.json: all 15 printed pieces sliced for a 256 mm bed, about 15.9 hours in total, none tips over. checks/path.json: all 22 parts have a clear path in, 0 blocked. Four pieces need supports (two frame bottom pieces, two sensor holders), as listed in 05-structure/structure.json."
+    },
+    {
+      "requirement": "Print check: the long bottom frame piece has one wall 0.7 mm thick.",
+      "status": "unverified",
+      "kind": "printer",
+      "evidence": "checks/dfm.json: print_frame_bottom_long has a supported wall of 0.7 mm, under the 0.8 mm that a common 0.4 mm nozzle prints reliably. It also has one sharp knife edge. The other 14 pieces have no wall problems. The test-fit piece has one tight gap, which is there on purpose to test your printer's fit.",
+      "do": "Turn on thin-wall detection in your slicer and check this piece in the layer preview. If a wall is missing or broken, print this piece with a 0.25 or 0.3 mm nozzle."
+    },
+    {
+      "requirement": "Must-have 5c: The frame pieces join with no visible seam on the front.",
+      "status": "unverified",
+      "kind": "printer",
+      "evidence": "The design hides the seams with epoxy, filler and paint (05-structure/assembly_path.md, Stage 1). The mat (4 strips) and gold slip (2 halves) will likely show fine lines up close (05-structure/structure.json 'unverified').",
+      "do": "Fill each seam, sand, prime, and check it under a side light before the color coat. Repeat until you can't feel the line."
+    },
+    {
+      "requirement": "Parts budget: 432 CNY or less (bom_cap_cny).",
+      "status": "fail",
+      "evidence": "07-deliver/bom.csv: the priced parts already add up to 432 CNY, exactly the limit. Items with no price found yet come on top, and some of them (450 to 650 g of PLA filament, paint) certainly cost more than zero. So the real total is over 432 CNY. By how much is unknown. You have not said whether going over is OK. Ways to get back under are in 02-plan/plan.json 'over_cap_options' (for example, a 20 CNY light sensor saves 48 CNY).",
+      "do": "You need to decide: accept going over the 432 CNY limit, or go back and swap a part (the cheaper light sensor saves 48 CNY but changes the wiring and the program)."
+    },
+    {
+      "requirement": "Retail price: 1296 CNY (about $180) or less (price_cap_cny).",
+      "status": "unverified",
+      "kind": "real",
+      "evidence": "No retail price has been worked out. The parts alone are already over one third of this price (see the parts budget row). Labor, packaging and shipping are not counted."
+    },
+    {
+      "requirement": "Size: within 240 x 50 x 300 mm.",
+      "status": "ok",
+      "evidence": "05-structure/_build_info.json: the assembled model measures 240.0 x 49.8 x 300.0 mm, felt pads included. Checked on the model."
+    },
+    {
+      "requirement": "Weight: 1200 g or less.",
+      "status": "unverified",
+      "kind": "real",
+      "evidence": "05-structure/structure.json 'weight_estimate': the printed plastic is very roughly 450 to 650 g. The screen board's weight is not published. Nothing was weighed."
+    },
+    {
+      "requirement": "Power: USB-C 5 V wall adapter, always plugged in, no battery.",
+      "status": "ok",
+      "evidence": "04-wiring/interface.json 'power': one 5 V 3 A adapter, no battery, battery socket left empty. The board needs about 450 mA (maker's figure). This is a paper calculation. Peak current is unknown and nothing was measured."
+    },
+    {
+      "requirement": "Stance: hangs flat against the wall, upright, from a single screw.",
+      "status": "ok",
+      "evidence": "05-structure/structure.json: one printed keyhole at the top back, 4 felt pads on the back corners. Checked on the model. Whether the frame hangs straight depends on the real weight balance, which nobody has measured."
+    }
+  ],
+  "real_world": [
+    {
+      "title": "Test the bare board with a real clip",
+      "how": "Before you print the frame, load the full program on the bare board and play one of your own clips. Then upload a clip from an iPhone and an Android phone through the web page. Pass: the clip plays smoothly and the upload works with no app.",
+      "covers": [
+        "Must-have 2: Loops a near-still idle clip",
+        "Must-have 4: New clips are sent from a phone"
+      ]
+    },
+    {
+      "title": "Hang it and live with it for a day",
+      "how": "Weigh the finished frame on a kitchen scale, then hang it in its real spot. Walk up from 3 m in dark clothes, and turn off the lights at night. Pass: under 1200 g, it moves at about 1.5 m and not before, and the picture darkens then goes black in the dark.",
+      "covers": [
+        "Must-have 2: Loops a near-still idle clip",
+        "Must-have 3: The picture dims automatically",
+        "Weight: 1200 g or less."
+      ]
+    },
+    {
+      "title": "Price the full build",
+      "how": "Find real prices for the hub, cable, filament, paint, epoxy, filler, felt pads and foam tape, and add them to the parts list. Then add labor, box and shipping. Pass: you know the true cost and can set a retail price.",
+      "covers": [
+        "Retail price: 1296 CNY"
+      ]
+    }
+  ]
+}

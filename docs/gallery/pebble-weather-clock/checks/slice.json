@@ -1,0 +1,51 @@
+{
+ "parts": [
+  {
+   "file": "print_base.stl",
+   "overhang_cm2": 21.5,
+   "size_mm": [
+    92.0,
+    71.3,
+    13.5
+   ],
+   "bed_cm2": 24.32,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 131,
+   "warning": "It seems object print_base.stl has floating cantilever. Please re-orient the object or enable support generation."
+  },
+  {
+   "file": "print_bracket.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    64.8,
+    34.5,
+    8.3
+   ],
+   "bed_cm2": 11.2,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 24,
+   "warning": ""
+  },
+  {
+   "file": "print_top.stl",
+   "overhang_cm2": 14.4,
+   "size_mm": [
+    92.0,
+    69.7,
+    26.4
+   ],
+   "bed_cm2": 16.73,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 149,
+   "warning": ""
+  }
+ ],
+ "total_hours": 5.1,
+ "all_sliced": true
+}

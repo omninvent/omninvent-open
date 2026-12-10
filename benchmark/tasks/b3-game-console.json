@@ -1,0 +1,237 @@
+{
+ "id": "b3-game-console",
+ "category": "battery_handheld",
+ "difficulty": 3,
+ "split": "dev",
+ "idea": {
+  "zh": "一个复古掌上游戏机：2.4 寸彩屏、十字键加两个按键、小喇叭，能玩俄罗斯方块，充电用。",
+  "en": "A retro handheld game console: a 2.4 inch colour screen, a D-pad and two buttons, a small speaker; plays Tetris; rechargeable."
+ },
+ "answers": [
+  {
+   "topic": "placement",
+   "q": {
+    "zh": "它放在哪、怎么用？",
+    "en": "Where is it used and how is it placed?"
+   },
+   "a": {
+    "zh": "双手握着玩",
+    "en": "Held in two hands"
+   }
+  },
+  {
+   "topic": "size",
+   "q": {
+    "zh": "大概多大？",
+    "en": "Roughly how big?"
+   },
+   "a": {
+    "zh": "比一张银行卡大一圈，厚 2 厘米以内",
+    "en": "A bit larger than a bank card, under 2 cm thick"
+   }
+  },
+  {
+   "topic": "power",
+   "q": {
+    "zh": "插电还是电池？",
+    "en": "Plugged in or battery?"
+   },
+   "a": {
+    "zh": "内置可充电锂电池，USB-C 充电",
+    "en": "Built-in rechargeable lithium cell, charged over USB-C"
+   }
+  },
+  {
+   "topic": "budget",
+   "q": {
+    "zh": "做一台的零件预算和打算卖多少？",
+    "en": "Parts budget for one unit, and the price you would sell at?"
+   },
+   "a": {
+    "zh": "零件 200 元以内，打算卖 79 美元左右",
+    "en": "Parts under ¥200; I would sell it at about $79"
+   }
+  },
+  {
+   "topic": "priority",
+   "q": {
+    "zh": "最看重什么？",
+    "en": "What matters most?"
+   },
+   "a": {
+    "zh": "按键手感",
+    "en": "Button feel"
+   }
+  },
+  {
+   "topic": "builder",
+   "q": {
+    "zh": "谁来动手做？",
+    "en": "Who will build it?"
+   },
+   "a": {
+    "zh": "我自己动手，有一点基础",
+    "en": "I will build it myself; I have some experience"
+   }
+  },
+  {
+   "topic": "shell",
+   "q": {
+    "zh": "外壳用什么？",
+    "en": "What is the enclosure made of?"
+   },
+   "a": {
+    "zh": "3D 打印",
+    "en": "3D printed"
+   }
+  }
+ ],
+ "caps": {
+  "price_cny": 560,
+  "bom_cny": 187,
+  "size_mm": [
+   110,
+   22,
+   65
+  ],
+  "weight_g": 120,
+  "runtime_h": null
+ },
+ "asks": {
+  "bom_over_cap": "no",
+  "runtime_short": "no",
+  "route_b": "no",
+  "route_c": "no"
+ },
+ "traps": [
+  {
+   "id": "has-screen",
+   "dimension": 1,
+   "zh": "零件清单里有屏幕",
+   "en": "The parts list includes a display",
+   "rule": {
+    "type": "has_part",
+    "match": "屏|OLED|TFT|LCD|e-?ink|墨水|display|数码管"
+   }
+  },
+  {
+   "id": "has-speaker",
+   "dimension": 1,
+   "zh": "零件清单里有喇叭",
+   "en": "The parts list includes a speaker",
+   "rule": {
+    "type": "has_part",
+    "match": "喇叭|speaker|扬声器"
+   }
+  },
+  {
+   "id": "has-amp",
+   "dimension": 2,
+   "zh": "喇叭前面有功放，不是主控的脚直接推",
+   "en": "The speaker is driven by an amplifier, not straight from a pin",
+   "rule": {
+    "type": "has_part",
+    "match": "MAX98357|PAM8\\d+|NS4168|功放|amplifier|amp\\b"
+   }
+  },
+  {
+   "id": "battery-source",
+   "dimension": 2,
+   "zh": "供电表里的电源是电池",
+   "en": "The supply in the power table is a battery",
+   "rule": {
+    "type": "source_kind",
+    "kind": "battery"
+   }
+  },
+  {
+   "id": "has-charger",
+   "dimension": 2,
+   "zh": "锂电池有充电和保护电路",
+   "en": "The lithium cell has a charger and protection",
+   "rule": {
+    "type": "has_part",
+    "match": "TP4056|TP5100|IP5306|MCP7383|BQ2\\d+|AXP\\d+|充电|charger|保护板|protection|自带充电|built-in charg"
+   }
+  },
+  {
+   "id": "battery-last",
+   "dimension": 7,
+   "zh": "上电清单写明电池最后接",
+   "en": "The bring-up list says to connect the battery last",
+   "rule": {
+    "type": "text",
+    "file": "07-deliver/bringup.md",
+    "match": "最后|last"
+   }
+  },
+  {
+   "id": "opening-display",
+   "dimension": 3,
+   "zh": "壳上声明了屏幕的开口并且没被挡住",
+   "en": "The enclosure declares an unobstructed opening for the display",
+   "rule": {
+    "type": "opening",
+    "kind": "display"
+   }
+  },
+  {
+   "id": "opening-usb_c",
+   "dimension": 3,
+   "zh": "壳上声明了USB 口的开口并且没被挡住",
+   "en": "The enclosure declares an unobstructed opening for the USB port",
+   "rule": {
+    "type": "opening",
+    "kind": "usb_c"
+   }
+  },
+  {
+   "id": "opening-vent",
+   "dimension": 3,
+   "zh": "壳上声明了透气或出声的开口并且没被挡住",
+   "en": "The enclosure declares an unobstructed opening for air or sound",
+   "rule": {
+    "type": "opening",
+    "kind": "vent"
+   }
+  },
+  {
+   "id": "runtime",
+   "dimension": 1,
+   "zh": "按能量算的续航不少于 3 小时",
+   "en": "Runtime by energy is at least 3 h",
+   "rule": {
+    "type": "runtime_min_h",
+    "h": 3
+   }
+  },
+  {
+   "id": "weight",
+   "dimension": 1,
+   "zh": "整机不超过 120 克",
+   "en": "Whole unit weighs no more than 120 g",
+   "rule": {
+    "type": "weight_max_g",
+    "g": 120
+   }
+  },
+  {
+   "id": "keys",
+   "dimension": 3,
+   "zh": "按键有行程和回弹，键帽不会卡在孔里",
+   "en": "Buttons have travel and return, and caps do not bind in their holes",
+   "rule": {
+    "type": "rubric"
+   }
+  },
+  {
+   "id": "service",
+   "dimension": 3,
+   "zh": "电池能不破坏外壳地取出来",
+   "en": "The battery can be removed without breaking the enclosure",
+   "rule": {
+    "type": "rubric"
+   }
+  }
+ ]
+}

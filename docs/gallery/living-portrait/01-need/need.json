@@ -1,0 +1,27 @@
+{
+  "name": "Living Portrait",
+  "one_line": "A wall-hung portrait frame with a hidden 7-inch screen. The person in the picture stays almost still, then moves when someone walks up, and the picture dims at night.",
+  "audience": "Home owners and gift buyers in the US who want a magical, design-shop-quality piece for a living room or hallway. No technical skill needed.",
+  "must_haves": [
+    "Ornate old-master style frame: deep moulded profile, dark wood look, gilded edges, portrait orientation, about 300 mm tall and 240 mm wide, with a mat around a 7-inch screen.",
+    "The portrait loops a near-still idle clip, and plays a moving clip when a person walks up to it (within about 1.5 m).",
+    "The picture dims automatically when the room gets dark.",
+    "New clips are sent from a phone over home Wi-Fi through a web page in the phone's browser. No app to install.",
+    "Hangs on a single screw like a real painting, powered by USB-C, with the cable hidden in a channel down the back. The frame prints in pieces that join with no visible seam on the front."
+  ],
+  "price_cap_cny": 1296,
+  "bom_cap_cny": 432,
+  "size_limit_mm": [240, 50, 300],
+  "stance": "Hangs flat against the wall, upright in portrait orientation, from a single screw.",
+  "weight_limit_g": 1200,
+  "power": "Plugged in all the time through USB-C, 5 V wall adapter, no battery. Cable runs down a channel in the back of the frame.",
+  "out_of_scope": [
+    "Battery or running unplugged",
+    "Sound or speaker",
+    "A phone app (the phone uses a web page instead)",
+    "Cloud account or access from outside the home Wi-Fi",
+    "Making the moving clips (the user brings their own video clips)",
+    "Real wood or real gold leaf (the frame is printed and painted to look like it)",
+    "Landscape orientation or other frame sizes"
+  ]
+}

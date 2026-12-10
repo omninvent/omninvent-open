@@ -1,0 +1,16 @@
+{
+  "id": "voice-core-xiaozhi",
+  "title": "Conversational voice core",
+  "description": "A small device you can talk to. Omninvent takes a proven open design and re-engineers it into your own device. The electronics and the firmware stay as they are. The enclosure and the character are yours.",
+  "built_on": {
+    "name": "xiaozhi-esp32",
+    "url": "https://github.com/78/xiaozhi-esp32",
+    "licence": "MIT",
+    "pinned": "release v2.6.0 (4de00ae, 2026-11-13)"
+  },
+  "you_can_change": "The whole enclosure, where each part sits, the speaker's shape, three optional buttons, and the character's name, voice and personality.",
+  "kept_fixed": "Five parts: an ESP32-S3-DevKitC-1 N16R8 board, an INMP441 microphone, a MAX98357A amplifier, an 8 Ω 3 W speaker and a 0.96-inch SSD1306 screen. Ten pins. The prebuilt firmware image, flashed unmodified.",
+  "change_with_care": "Swapping the screen, a 4 Ω speaker, adding a battery, another microphone.",
+  "out_of_scope": "Changing the fixed pins, sensors the firmware does not know, metal enclosures, naming your product after the firmware.",
+  "status": "spec ready"
+}

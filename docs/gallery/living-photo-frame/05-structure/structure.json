@@ -1,0 +1,20 @@
+{
+ "size_mm": [124.0, 47.4, 125.0],
+ "printed_parts": ["print_front_frame", "print_back_cover", "print_easel_leg"],
+ "fasteners": [
+  {"spec": "M2 x 8 mm self-tapping pan-head screw (for plastic), back cover to front frame", "qty": 4},
+  {"spec": "M2 x 8 mm self-tapping pan-head screw (for plastic), easel leg to back cover, driven from inside", "qty": 2},
+  {"spec": "Hot glue dab: USB-C socket, setup button and helper board in their spots", "qty": 3}
+ ],
+ "size_note": "124 wide x 47.4 deep x 125 tall mm, standing on a desk. The limit is 150 x 50 x 130, so it fits. When plugged in, the USB-C plug sticks out about 20-25 mm behind the frame. That is not counted in the size.",
+ "print_material": "PLA in dark brown or wood-fill filament. 0.2 mm layers, 15-20% infill, no supports.",
+ "plastic_estimate_g": "About 120 g of PLA. Worked out from the parts' solid volume (111 cm3). The walls are thin, so most of it prints solid.",
+ "weight_note": "Total weight is unknown because the screen board's weight is not published. Plastic is about 120 g and the clear window about 14 g, so it is very likely under the 350 g limit, but not confirmed.",
+ "allowances": [
+  "Screen board thickness: 12 mm reserved (real thickness unknown)",
+  "Motion sensor: lens 20 mm wide x 10 mm deep, board 8 mm deep reserved (unknown)",
+  "Helper (PCF8574) board: 26 x 26 x 10 mm reserved (real size unknown)",
+  "Panel-mount USB-C socket body: 12 x 7 x 10 mm reserved (real size unknown)"
+ ],
+ "clash_check": "Checked on the workbench: 10 parts, no clashes."
+}

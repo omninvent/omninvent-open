@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>桌面天气时钟 · 讲解小游戏</title>
+<link rel="icon" href="data:,">
+<!--
+  Explainer for the project "桌面天气时钟" (desk weather clock). Every fact below comes from the project's own files:
+    02-plan/plan.json          parts (ESP32-C3-Zero, 2" ST7789 IPS screen, DFRobot AHT20 SEN0527)
+    04-wiring/interface.json   pins, wires W1..W14, buses (SPI to the screen, I2C at 0x38 to the sensor), power topology
+    05-structure/structure.json + web.glb   the 3D model, explode directions, fasteners, openings
+    05-structure/screen.png    what the screen shows (used as the screen picture)
+    06-firmware/               src/main.cpp is a power-on self-test today; lib/core has the time / Open-Meteo / backlight logic.
+                               The program that shows time and weather is not written yet, and no refresh interval exists
+                               anywhere in the files, so none is shown.
+  3D: machine-lab-kit.js (three.js r170 + lab kit from Machine Skill by Airsup, MIT; see NOTICE.md).
+  The wires drawn in 3D follow a schematic route: their ends are the real parts, the paths in between are illustrative.
+-->
+<style>
+:root{--x-bg:#ece9e0;--x-ink:#1c1a15;--x-mute:#5c574b;--x-line:#cfcabc;--x-acc:#2f8f57;--x-bad:#b4442c;--x-paper:#f6f4ee;
+  --x-sans:"IBM Plex Sans","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --x-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--x-panel:430px;--x-top:64px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--x-bg);color:var(--x-ink);font-family:var(--x-sans);font-size:16px;line-height:1.45}
+.lab-prompt,.lab-pills,.lab-side,.lab-scale,.lab-modes,.lab-how,.lab-beat,.lab-cursor{display:none!important}
+button{white-space:nowrap;font:inherit;color:inherit;min-height:48px;border-radius:10px;border:1px solid var(--x-line);background:var(--x-paper);padding:0 16px;cursor:pointer;
+  transition:background .18s ease-out,border-color .18s ease-out,color .18s ease-out,transform .18s ease-out}
+button:hover{border-color:#a9a395}
+button.primary{background:var(--x-ink);color:var(--x-paper);border-color:var(--x-ink)}
+button.primary:hover{background:#34302a}
+button:focus-visible{outline:2px solid var(--x-acc);outline-offset:2px}
+#ui{position:fixed;inset:0;pointer-events:none;z-index:2}
+#ui > *{pointer-events:auto}
+.mono{font-family:var(--x-mono)}
+/* top bar */
+#top{position:absolute;left:0;right:0;top:0;height:var(--x-top);display:flex;align-items:center;gap:12px;padding:0 16px;background:rgba(236,233,224,.94);border-bottom:1px solid var(--x-line)}
+#top h1{font-size:20px;margin:0;font-weight:600;white-space:nowrap}
+#top .sub{font-family:var(--x-mono);font-size:16px;color:var(--x-mute);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+#tabs{display:flex;gap:6px;margin-left:auto}
+#tabs button{border-radius:99px}
+#tabs button[aria-selected=true]{background:var(--x-ink);color:var(--x-paper);border-color:var(--x-ink)}
+#lang,#help{font-family:var(--x-mono);min-width:48px;padding:0 12px}
+/* stage controls */
+#views{position:absolute;bottom:16px;display:flex;gap:6px;transform:translateX(-50%)}
+#views button[aria-pressed=true]{background:var(--x-ink);color:var(--x-paper);border-color:var(--x-ink)}
+#brand{position:absolute;z-index:3;left:14px;bottom:8px;font-family:var(--x-mono);font-size:16px;color:var(--x-mute);pointer-events:none;opacity:.85}
+#tag{position:absolute;transform:translate(-50%,-130%);background:var(--x-ink);color:var(--x-paper);padding:4px 10px;border-radius:8px;font-size:16px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s ease-out}
+#hint3d{position:absolute;top:calc(var(--x-top) + 10px);font-size:16px;color:var(--x-mute);transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+/* panel */
+#panel{position:absolute;right:0;top:var(--x-top);bottom:0;width:var(--x-panel);background:var(--x-paper);border-left:1px solid var(--x-line);padding:22px 24px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+#panel h2{font-size:22px;margin:0;font-weight:600;line-height:1.3}
+#panel p{margin:0}
+.kicker{font-family:var(--x-mono);font-size:16px;color:var(--x-acc);text-transform:uppercase;letter-spacing:.05em}
+.muted{color:var(--x-mute)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row button{flex:1 1 auto}
+.spacer{flex:1}
+.note{border-top:1px solid var(--x-line);padding-top:12px;color:var(--x-mute)}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:99px;background:var(--x-line);display:block}
+.dots i.on{background:var(--x-acc)}
+.facts{margin:0;padding-left:1.1em}
+.facts li{margin:2px 0}
+/* game map */
+#map{position:absolute;left:0;top:var(--x-top);bottom:0;right:var(--x-panel);background:var(--x-bg);display:none;padding:28px 28px 44px}
+#map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#grid{position:relative;height:100%;display:grid;grid-template-columns:1fr 1.2fr 1.3fr 1.2fr;grid-template-rows:repeat(4,1fr);gap:14px 22px;align-items:center}
+#grid button{white-space:normal;position:relative;z-index:1;min-height:56px;padding:8px 10px;line-height:1.25;text-align:center;background:var(--x-paper);border-width:1.5px}
+#grid button.part{height:100%;max-height:150px;font-weight:600}
+#grid button.wire{border-radius:99px}
+#grid button small{display:block;font-weight:400;font-size:16px;color:var(--x-mute);font-family:var(--x-mono)}
+#grid button.good{border-color:var(--x-acc);background:#dcefe2}
+#grid button.badpick{border-color:var(--x-bad);background:#f4ddd6}
+#grid button:disabled{cursor:default}
+.g-usb{grid-column:1;grid-row:2/4}.g-mcu{grid-column:2;grid-row:2/4}.g-w1{grid-column:3;grid-row:1}.g-spi{grid-column:3;grid-row:2}
+.g-bl{grid-column:3;grid-row:3}.g-i2c{grid-column:3;grid-row:4}.g-lcd{grid-column:4;grid-row:1/3}.g-th{grid-column:4;grid-row:3/5}
+.symptom{background:var(--x-bg);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.symptom b{font-size:18px}
+.verdict{font-weight:600;font-size:18px}
+.verdict.ok{color:var(--x-acc)} .verdict.no{color:var(--x-bad)}
+.score{display:flex;justify-content:space-between;align-items:center;font-family:var(--x-mono)}
+.hearts{display:flex;gap:6px}
+.hearts i{width:16px;height:16px;border-radius:99px;background:var(--x-bad);display:block;transition:background .2s ease-out}
+.hearts i.lost{background:var(--x-line)}
+.big{font-size:40px;font-weight:600;font-family:var(--x-mono)}
+/* tutorial */
+#tut{position:fixed;inset:0;z-index:5;background:rgba(28,26,21,.28);display:none;align-items:center;justify-content:center;padding:16px}
+#tut .card{background:var(--x-paper);border-radius:14px;max-width:460px;width:100%;padding:24px;display:flex;flex-direction:column;gap:14px;box-shadow:0 10px 40px rgba(28,26,21,.2)}
+#tut h3{margin:0;font-size:22px}
+#tut .row button{flex:1}
+.fade{animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* narrow: panel goes to the bottom */
+body.dock #panel{left:0;right:0;width:auto;top:auto;height:var(--x-dockh);border-left:0;border-top:1px solid var(--x-line);padding:14px 16px;gap:10px}
+body.dock #map{right:0;bottom:var(--x-dockh);padding:10px 8px 10px}
+body.dock #panel{padding-bottom:34px}
+body.dock #brand{left:auto!important;right:10px;bottom:6px!important}
+body.dock #grid{gap:8px 8px;grid-template-columns:.9fr 1.05fr 1.45fr 1.1fr}
+body.dock #grid button{padding:6px 4px}
+body.dock #panel h2{font-size:19px}
+body.narrow{--x-top:112px}
+body.narrow #top{flex-wrap:wrap;align-content:center;gap:4px 6px;padding:4px 8px}
+body.narrow #top .sub{display:none}
+body.narrow #top h1{font-size:18px;flex:1 1 auto}
+body.narrow #tabs{order:3;flex-basis:100%;margin:0}
+body.narrow #tabs button{flex:1;padding:0 8px}
+body.narrow #lang,body.narrow #help{padding:0 10px}
+body.narrow #views{transform:none;left:8px!important}
+body.narrow #views button{padding:0 12px}
+body.narrow #hint3d{white-space:normal;width:92%;text-align:center}
+body.dock .sigrow button{padding:0 10px}
+</style>
+</head>
+<body>
+<script src="machine-lab-kit.js"></script>
+<script src="model-data.js"></script>
+<script src="screen-data.js"></script>
+
+<div id="ui">
+  <div id="top">
+    <h1 data-t="name"></h1><span class="sub" data-t="sub"></span>
+    <div id="tabs" role="tablist">
+      <button id="tab-see" role="tab" aria-selected="true" data-t="tabSee"></button>
+      <button id="tab-game" role="tab" aria-selected="false" data-t="tabGame"></button>
+    </div>
+    <button id="lang" aria-label="language">EN</button>
+    <button id="help" aria-label="tutorial">?</button>
+  </div>
+  <div id="hint3d" data-t="hint3d"></div>
+  <div id="views">
+    <button data-view="whole" aria-pressed="true" data-t="vWhole"></button>
+    <button data-view="xray" aria-pressed="false" data-t="vXray"></button>
+    <button data-view="explode" aria-pressed="false" data-t="vExplode"></button>
+  </div>
+  <div id="tag"></div>
+  <div id="map"><svg id="mapsvg"></svg><div id="grid"></div></div>
+  <div id="brand">Made with Omninvent</div>
+  <aside id="panel"></aside>
+</div>
+<div id="tut"><div class="card fade"></div></div>
+
+<script>
+(function () {
+'use strict'
+const { THREE, Lab, MAT, clamp, lerp } = window.LabKit
+const $ = (s) => document.querySelector(s)
+
+// ============================================================ words (both languages, all from the project files)
+const T = {
+zh: {
+  name: '桌面天气时钟', sub: '看懂它 · 修好它', tabSee: '1 看懂它', tabGame: '2 修钟游戏', hint3d: '拖动可以转，点一个零件看它干什么',
+  vWhole: '组装好', vXray: '透视', vExplode: '拆开',
+  introK: '这是什么', introH: '一个放在书桌上的小钟',
+  introP: '一块 2 寸彩屏显示时间、今天的天气，还有屋里的温度和湿度。插 USB 线用，没有电池。',
+  introHow: '点模型上任何一个零件，这里会告诉你它是什么、干什么。',
+  followBtn: '▶ 跟着信号走', toGame: '去玩修钟游戏',
+  fwNote: '诚实说明：板子里现在装的是“开机自检程序”，会扫一遍传感器、让屏红绿蓝各亮一秒、扫附近的 Wi-Fi。真正显示时间和天气的正式程序还没写。',
+  partK: '零件', back: '← 返回',
+  sigK: '跟着信号走', prev: '上一步', next: '下一步', done: '看完了', stop: '退出',
+  sigWire: '3D 里的线是示意走法：两头接的零件是真的，中间怎么绕是画出来的。',
+  tutNext: '下一步', tutSkip: '跳过', tutGo: '开始',
+  tut: [
+    ['这是一台桌面天气时钟', '左边是它真实的 3D 模型。用手指或鼠标拖动，就能转着看。'],
+    ['三种看法', '下面三个按钮：“组装好”看外面，“透视”让外壳变透明，“拆开”把零件按装配方向分开。点任何一个零件，右边会讲它是干什么的。'],
+    ['跟着信号走', '点“跟着信号走”，一步步看电从哪里进来、数据怎么在零件之间跑。每一步一句话。'],
+    ['修钟游戏', '学完去玩“修钟游戏”：钟坏了，你根据症状点出是哪个零件或哪根线出了问题。错 3 次就输。'],
+  ],
+  gK: '修钟游戏', gH: '你是修钟师傅',
+  gP: '每一局，这台钟会坏一个地方。读症状，在左边的接线图上点出毛病在哪：一个零件，或一组线。',
+  gRule: '一共 6 局。错 3 次就输，6 局里错得少于 3 次就赢。',
+  gStart: '开始修', round: '第 {n} / {m} 局', score: '答对 {s}', pick: '点左边图上的一个零件或一组线。',
+  right: '对了！', wrong: '不对。', answerWas: '答案是：', nextRound: '下一局', seeEnd: '看结果',
+  winK: '修好了', winH: '你赢了！', winP: '6 局答对 {s} 局。你已经知道电和数据在这台钟里怎么走了。',
+  loseK: '还没修好', loseH: '错了 3 次，这局输了', loseP: '答对 {s} 局。回到“看懂它”再跟一遍信号，再来。',
+  again: '再玩一次', review: '回去看懂它',
+  mapNote: '这是接线图，和 3D 模型里的零件一一对应。',
+},
+en: {
+  name: 'Desk Weather Clock', sub: 'See it · Fix it', tabSee: '1 See how it works', tabGame: '2 Fix-it game', hint3d: 'Drag to turn it. Tap a part to see its job.',
+  vWhole: 'Assembled', vXray: 'See-through', vExplode: 'Exploded',
+  introK: 'What it is', introH: 'A small clock for your desk',
+  introP: 'A 2-inch colour screen shows the time, today\'s weather, and the temperature and humidity in the room. It runs from a USB cable, with no battery.',
+  introHow: 'Tap any part of the model and this panel tells you what it is and what job it does.',
+  followBtn: '▶ Follow the signal', toGame: 'Play the fix-it game',
+  fwNote: 'To be honest: the board today runs a power-on self-test. It checks the sensor, flashes the screen red, green and blue for a second each, and scans for nearby Wi-Fi. The real program that shows time and weather is not written yet.',
+  partK: 'Part', back: '← Back',
+  sigK: 'Follow the signal', prev: 'Back', next: 'Next', done: 'Finish', stop: 'Exit',
+  sigWire: 'The wires in 3D show a sketched route: the parts at each end are real, the path between them is drawn.',
+  tutNext: 'Next', tutSkip: 'Skip', tutGo: 'Start',
+  tut: [
+    ['This is a desk weather clock', 'On the left is its real 3D model. Drag with a finger or the mouse to turn it.'],
+    ['Three ways to look', 'The three buttons below: "Assembled" shows the outside, "See-through" makes the shell clear, "Exploded" pulls the parts apart the way they go in. Tap any part to read what it does.'],
+    ['Follow the signal', 'Press "Follow the signal" to see, step by step, where the power comes in and how data moves between the parts. One sentence per step.'],
+    ['The fix-it game', 'Then play the fix-it game: the clock is broken, and you tap the part or wires to blame from the symptoms. Three mistakes and you lose.'],
+  ],
+  gK: 'Fix-it game', gH: 'You are the clock repairer',
+  gP: 'Each round, one thing in this clock is broken. Read the symptoms, then tap the fault on the wiring map on the left: a part, or a group of wires.',
+  gRule: 'Six rounds. Three mistakes and you lose. Finish all six with fewer than three mistakes and you win.',
+  gStart: 'Start repairing', round: 'Round {n} of {m}', score: 'Right: {s}', pick: 'Tap one part or one group of wires on the map.',
+  right: 'Right!', wrong: 'Not quite.', answerWas: 'The answer was: ', nextRound: 'Next round', seeEnd: 'See result',
+  winK: 'Fixed', winH: 'You win!', winP: 'You got {s} of 6 right. You now know how power and data move inside this clock.',
+  loseK: 'Still broken', loseH: 'Three mistakes. This game is lost.', loseP: 'You got {s} right. Go back to "See how it works", follow the signal again, then retry.',
+  again: 'Play again', review: 'Back to how it works',
+  mapNote: 'This is the wiring map. Each box matches a part in the 3D model.',
+},
+}
+
+// part texts: 2-3 plain sentences each, from plan.json, interface.json, structure.json
+const PARTS = {
+  mcu: { zh: ['主控板 ESP32-C3（微雪 ESP32-C3-Zero）', '整台钟的“大脑”，只有 23.5×18 毫米。它自带 Wi-Fi，负责联网、读传感器、给屏画画面。它还把 USB 进来的 5 伏变成 3.3 伏，分给屏和传感器。'],
+         en: ['Main board ESP32-C3 (Waveshare ESP32-C3-Zero)', 'The clock\'s brain, only 23.5 × 18 mm. It has Wi-Fi built in, and it goes online, reads the sensor and draws the picture for the screen. It also turns the 5 volts from USB into 3.3 volts for the screen and the sensor.'] },
+  mcu_usb: { zh: ['USB-C 口（在主控板上）', '整台钟唯一的电源入口，在背面。插上线就开机，拔掉就关，没有开关也没有电池。往板子里装程序也走这个口。'],
+             en: ['USB-C port (on the main board)', 'The only way power gets in, at the back. Plug in and it turns on, unplug and it turns off: no switch and no battery. New programs are loaded through this port too.'] },
+  display: { zh: ['2 寸 IPS 彩屏（ST7789，240×320 点）', '正面唯一露出来的东西，显示时间、天气和室内温湿度。主控板通过 SPI（一种快速传画面的连线方式）把画面一点点送过来。它的背光由单独一根线 W12 控制，可以调暗。'],
+             en: ['2-inch IPS colour screen (ST7789, 240 × 320 dots)', 'The only thing you see from the front: time, weather, and the room\'s temperature and humidity. The main board sends it the picture over SPI, a fast way to send picture data over a few wires. Its backlight has its own wire, W12, so it can be dimmed.'] },
+  display_conn: { zh: ['屏背面的排线插座', '屏的 8 根线从这里接出：电源、地线、画面数据（W7）、节拍（W8）、CS、DC、RST 和背光（W12）。它和屏是一体的。'],
+                  en: ['Cable socket on the back of the screen', 'The screen\'s 8 wires leave here: power, ground, picture data (W7), clock beat (W8), CS, DC, RST and backlight (W12). It is part of the screen.'] },
+  th_sensor: { zh: ['温湿度传感器（DFRobot AHT20）', '测屋里的温度和湿度，用 I2C 两根线（W13、W14）告诉主控板，它的“门牌号”是 0x38。它放在背面右边、靠着通风缝，离主控板远一点，因为主控板工作时会发热，挨着会把室温测高。'],
+                en: ['Temperature and humidity sensor (DFRobot AHT20)', 'Measures the room\'s temperature and humidity and reports them to the main board over I2C, using two wires (W13, W14); its address is 0x38. It sits at the back right by a vent slot, away from the main board, because the board warms up and would make the room read too hot.'] },
+  print_shell: { zh: ['上壳（3D 打印，暖白色）', '盖住所有零件，正面只露出屏。斜坡形，屏幕略朝上对着人。背面开了 USB-C 口和给传感器透气的缝。'],
+                 en: ['Top shell (3D printed, warm white)', 'Covers everything, so only the screen shows at the front. Its sloped face tilts the screen up toward you. The back has a hole for the USB-C port and a slot so the sensor can breathe.'] },
+  print_base: { zh: ['底板（3D 打印，暖灰色）', '主控板和传感器都卡在底板的槽里。上壳盖上后，从底下拧 4 颗 M2.5×8 螺丝固定。'],
+                en: ['Base plate (3D printed, warm grey)', 'The main board and the sensor sit in slots on the base. After the shell goes on, four M2.5 × 8 screws from underneath hold it together.'] },
+  print_bezel: { zh: ['黑色屏框', '盖住屏的 4 颗固定螺丝，让正面只露出干净的屏。背面两条双面泡棉胶粘上。'],
+                 en: ['Black screen frame', 'Covers the screen\'s four screws so the front shows only a clean screen. Two strips of double-sided foam tape hold it on.'] },
+  print_mcu_clip: { zh: ['主控压片', '压在主控板上面，一颗 M2.5×6 螺丝拧进底板，拧上以后主控板就不会晃。'],
+                    en: ['Board clamp', 'Presses down on the main board. One M2.5 × 6 screw goes into the base, and then the board cannot wobble.'] },
+  foot: { zh: ['硅胶脚垫（4 个）', '贴在底板下面，自带背胶，让钟放在桌上不滑、不刮桌面。'],
+          en: ['Silicone feet (4)', 'Stuck under the base with their own glue, so the clock does not slide or scratch the desk.'] },
+}
+const partKey = (n) => n.startsWith('foot_') ? 'foot' : n
+
+// follow-the-signal steps: one main sentence each, plus the pins from interface.json
+const STEPS = [
+  { id: 'usb', parts: ['mcu_usb'], path: 'usb', color: 0xc8402a,
+    zh: ['电从 USB-C 口进来', 'USB 线插在主控板的 USB-C 口上，送进 5 伏的电；“伏”是电压的单位，像水管里的水压。', '整机只有这一个电源，没有开关。'],
+    en: ['Power comes in at the USB-C port', 'A USB cable plugs into the board\'s USB-C port and brings in 5 volts; a volt measures electrical "push", like water pressure in a pipe.', 'This is the only power source, and there is no switch.'] },
+  { id: 'ldo', parts: ['mcu'], path: null, color: 0xc8402a,
+    zh: ['主控板把 5 伏变成 3.3 伏', '主控板上有一颗小稳压芯片，把 5 伏降成 3.3 伏，屏和传感器都只用 3.3 伏。', '板上的 5V 焊盘不接任何东西。'],
+    en: ['The board turns 5 V into 3.3 V', 'A small regulator chip on the main board lowers 5 volts to 3.3 volts, which is what the screen and the sensor use.', 'The board\'s 5V pad is not connected to anything.'] },
+  { id: 'power', parts: ['display', 'th_sensor'], path: ['p_w1', 'p_w2', 'p_w3'], color: 0xc8402a,
+    zh: ['3.3 伏分给屏和传感器', '3.3 伏从主控板走一根红线 W1 到一个分线点，再分两路：W2 给屏，W3 给传感器。', '地线（电流回去的路）W4、W5、W6 也是这样分。'],
+    en: ['3.3 V goes to the screen and the sensor', '3.3 volts leave the board on one red wire, W1, to a joint, then split: W2 to the screen and W3 to the sensor.', 'Ground, the path the current comes back on, splits the same way: W4, W5, W6.'] },
+  { id: 'wifi', parts: ['mcu'], path: 'wifi', color: 0x2f8f57,
+    zh: ['主控板用 Wi-Fi 拿时间和天气', '主控板自带 Wi-Fi，连上家里的路由器，从网上对准时间、拿到今天的天气。', '天气计划用不用注册的免费天气服务 Open-Meteo；这段正式程序还没写。'],
+    en: ['The board gets time and weather over Wi-Fi', 'The main board has Wi-Fi built in; it joins the home router and gets the exact time and today\'s weather from the internet.', 'Weather is planned to come from Open-Meteo, a free service with no sign-up. This part of the program is not written yet.'] },
+  { id: 'i2c', parts: ['th_sensor', 'mcu'], path: ['p_i2c'], color: 0x2f8f57,
+    zh: ['传感器用 I2C 把读数送给主控板', '传感器量出室温和湿度，通过 I2C 送给主控板；I2C 是只用两根线的“对话”：W13 传数据，W14 打节拍。', 'W13 = SDA，接主控 GP20（20 号引脚）；W14 = SCL，接 GP21。传感器的地址是 0x38。'],
+    en: ['The sensor sends its reading over I2C', 'The sensor measures room temperature and humidity and sends them to the board over I2C, a two-wire "conversation": W13 carries the data, W14 keeps the beat.', 'W13 = SDA on board pin GP20 (pin 20); W14 = SCL on GP21. The sensor\'s address is 0x38.'] },
+  { id: 'spi', parts: ['mcu', 'display'], path: ['p_spi', 'p_bl'], color: 0x2f6fb4,
+    zh: ['主控板画好画面，用 SPI 送到屏上', '主控板把时间、天气、室内温湿度画成一张图，通过 SPI 一行行送给屏；SPI 是比 I2C 更快的传数据方式。', 'W7 送画面数据（GP7），W8 打节拍（GP6），W9 CS（GP5）、W10 DC（GP4）、W11 RST（GP3）管“跟谁说、是命令还是画面、重启屏”。背光单独走 W12（GP1）。'],
+    en: ['The board draws the picture and sends it over SPI', 'The board draws time, weather and room readings into one picture and sends it to the screen line by line over SPI, a faster way to move data than I2C.', 'W7 carries picture data (GP7), W8 the beat (GP6); W9 CS (GP5), W10 DC (GP4) and W11 RST (GP3) say who is listening, command or picture, and restart. The backlight has its own wire, W12 (GP1).'] },
+]
+
+// the game: each fault -> one answer; mapping checked against 04-wiring/interface.json and 06-firmware/src/main.cpp
+const TARGETS = {
+  usb: { cls: 'g-usb part', zh: ['USB-C', '5 伏进来'], en: ['USB-C', '5 V in'] },
+  mcu: { cls: 'g-mcu part', zh: ['主控板', 'ESP32-C3 · Wi-Fi'], en: ['Main board', 'ESP32-C3 · Wi-Fi'] },
+  w1: { cls: 'g-w1 wire', zh: ['3.3 伏主线', 'W1 + 分线点'], en: ['3.3 V trunk', 'W1 + joint'] },
+  spi: { cls: 'g-spi wire', zh: ['画面线 SPI', 'W7–W11'], en: ['SPI picture', 'W7–W11'] },
+  bl: { cls: 'g-bl wire', zh: ['背光线', 'W12 · GP1'], en: ['Backlight', 'W12 · GP1'] },
+  i2c: { cls: 'g-i2c wire', zh: ['传感器线 I2C', 'W13 · W14'], en: ['I2C sensor', 'W13 · W14'] },
+  lcd: { cls: 'g-lcd part', zh: ['屏', 'ST7789'], en: ['Screen', 'ST7789'] },
+  th: { cls: 'g-th part', zh: ['温湿度传感器', 'AHT20 · 0x38'], en: ['Temp & humidity sensor', 'AHT20 · 0x38'] },
+}
+const MAPLINES = [ // [from, to, colour, dashed]
+  ['usb', 'mcu', '#c8402a'], ['mcu', 'w1', '#c8402a'], ['w1', 'lcd', '#c8402a'], ['w1', 'th', '#c8402a'],
+  ['mcu', 'spi', '#2f6fb4'], ['spi', 'lcd', '#2f6fb4'], ['mcu', 'bl', '#7a4fb0'], ['bl', 'lcd', '#7a4fb0'],
+  ['mcu', 'i2c', '#2f8f57'], ['i2c', 'th', '#2f8f57'],
+]
+const FAULTS = [
+  { answer: 'usb',
+    zh: ['完全没反应', '插上线，屏不亮，电脑也找不到这块板子。用表量 USB 线头：一点电压都没有（0 伏）。', '整台钟的电只从 USB-C 口进来；那里没有 5 伏，后面所有零件都没电。'],
+    en: ['Nothing happens at all', 'Plugged in: the screen stays dark and the computer cannot find the board. A meter on the USB plug reads 0 volts.', 'All power enters through the USB-C port; with no 5 volts there, nothing after it gets power.'] },
+  { answer: 'w1',
+    zh: ['屏和传感器一起罢工', '电脑能收到板子打印的自检信息，但屏全黑，自检也找不到 0x38。主控 3V3 焊盘量到 3.3 伏，分线点却是 0 伏。', '屏和传感器都靠 W1 这根 3.3 伏主线供电；板子有电、分线点没电，断的就是 W1。'],
+    en: ['Screen and sensor both quit', 'The computer gets the board\'s self-test messages, but the screen is dark and the self-test cannot find 0x38. The board\'s 3V3 pad reads 3.3 V, the joint reads 0 V.', 'The screen and the sensor both get 3.3 V through the one trunk wire W1; board has power, joint does not, so W1 is broken.'] },
+  { answer: 'spi',
+    zh: ['花屏', '自检让屏红、绿、蓝各亮一秒：背光亮着，但颜色乱、满屏雪花。换一块新屏也一样。传感器一切正常。', '背光亮说明屏有电；颜色乱说明画面数据送错了，自检提示先查 SPI 的 W7、W8、W10。'],
+    en: ['Garbled screen', 'The self-test shows red, green and blue: the backlight glows, but the colours are wrong and noisy. A new screen does the same. The sensor is fine.', 'A glowing backlight means the screen has power; wrong colours mean the picture data arrives wrong, and the self-test says check SPI wires W7, W8, W10 first.'] },
+  { answer: 'bl',
+    zh: ['屏一点光都没有', '屏插座上量电源：3.3 伏，正常。其余自检项都过了，但屏从头到尾一丝光都没有。换一块新屏也一样。', '屏有电，画面线也不影响发光；屏亮不亮只看背光，背光单独由 W12（GP1）控制。'],
+    en: ['Screen gives no light at all', 'Power at the screen socket: 3.3 V, fine. Every other self-test passes, but the screen never shows any light. A new screen does the same.', 'The screen has power, and the picture wires do not make light; whether it glows depends only on the backlight, which has its own wire W12 (GP1).'] },
+  { answer: 'i2c',
+    zh: ['室内温湿度不见了', '屏正常显示。自检“I2C 总线扫描”失败：没找到 0x38。传感器上量电源 3.3 伏正常。换一块新传感器也一样。', '传感器有电、也不是坏的，那就是传数据的两根 I2C 线 W13、W14 出了问题，主控叫不到 0x38。'],
+    en: ['Room temperature is missing', 'The screen works. Self-test "I2C bus scan" fails: 0x38 not found. The sensor has 3.3 V. A new sensor does the same.', 'The sensor has power and is not broken, so the two I2C data wires W13 and W14 are at fault: the board cannot reach address 0x38.'] },
+  { answer: 'mcu',
+    zh: ['收不到 Wi-Fi', '屏和室内温湿度都正常。自检“Wi-Fi 收信”扫到 0 个网络，可旁边的手机能连上家里的 Wi-Fi。', 'Wi-Fi 是主控板 ESP32-C3 自带的，路由器没问题，那就是主控板的天线或无线部分出了问题。'],
+    en: ['No Wi-Fi', 'Screen and room readings are fine. Self-test "Wi-Fi scan" finds 0 networks, yet a phone right next to it sees the home Wi-Fi.', 'Wi-Fi is built into the ESP32-C3 main board; the router is fine, so the board\'s antenna or radio is the problem.'] },
+]
+const MAX_WRONG = 3
+
+// ============================================================ state
+const S = { lang: 'zh', tab: 'see', view: 'whole', sel: null, sig: -1, tut: 0,
+  game: { phase: 'intro', order: [], i: 0, right: 0, wrong: 0, picked: null } }
+const tx = (k) => T[S.lang][k]
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k])
+
+// ============================================================ 3D: the real model in the lab
+const M = window.CLOCK_MODEL
+const CX = (M.min[0] + M.max[0]) / 2, CZ = (M.min[2] + M.max[2]) / 2
+const lab = new Lab({ prompt: '', title: '', size: 0.074, frame: 'center', autoOrbit: false, keys: false, maxPixelRatio: 1.5,
+  intro: false, bg: 0xece9e0, view: { az: 28, el: 20, dist: 2.2, target: [0, 0.024, 0] } })
+lab.controlsOrbit.minDistance = 0.9; lab.controlsOrbit.maxDistance = 60
+
+// explode offsets follow structure.json "from" (Z up) turned to Y up: (x, y, z) -> (x, z, -y)
+const yUp = (v) => [v[0], v[2], -v[1]]
+const DISP = yUp([0, -0.9272, 0.3746])
+const EXPLODE = { print_shell: [0, 0.06, 0], print_bezel: DISP.map((c) => c * 0.07), display: DISP.map((c) => c * 0.042),
+  display_conn: DISP.map((c) => c * 0.042), mcu: [0, 0.026, 0], mcu_usb: [0, 0.026, 0], print_mcu_clip: [0, 0.04, 0],
+  th_sensor: [0, 0.03, 0], print_base: [0, 0, 0], foot_fr: [0, -0.012, 0], foot_fl: [0, -0.012, 0], foot_br: [0, -0.012, 0], foot_bl: [0, -0.012, 0] }
+const LOOK = (name, c) => {
+  if (name === 'mcu_usb') return MAT.aluminium()
+  if (name.startsWith('foot_')) return MAT.rubber()
+  if (name === 'display' || name === 'print_bezel') return MAT.satin({ color: c })
+  if (name === 'mcu' || name === 'th_sensor') return MAT.plastic({ color: c, roughness: 0.4 })
+  return MAT.plastic({ color: c, roughness: 0.62 })
+}
+function decode(b64, Type) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return new Type(u.buffer) }
+const meshes = {}, centers = {}
+for (const p of M.parts) {
+  const q = decode(p.p, Int16Array), qn = decode(p.nrm, Int8Array)
+  const pos = new Float32Array(p.n * 3), nrm = new Float32Array(p.n * 3)
+  for (let i = 0; i < p.n * 3; i++) {
+    const k = i % 3
+    pos[i] = p.min[k] + (q[i] + 32767) / 65534 * (p.max[k] - p.min[k]) - (k === 0 ? CX : k === 2 ? CZ : 0)
+    nrm[i] = qn[i] / 127
+  }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3))
+  g.computeBoundingBox(); g.computeBoundingSphere()
+  const mat = LOOK(p.name, p.color)
+  const m = new THREE.Mesh(g, mat); m.name = p.name
+  lab.add(m, { name: p.name, explode: EXPLODE[p.name] || [0, 0, 0], xray: (p.name === 'print_shell' || p.name === 'print_bezel') ? 'shell' : undefined, delay: 0 })
+  meshes[p.name] = m
+  centers[p.name] = g.boundingBox.getCenter(new THREE.Vector3())
+}
+// the screen picture (05-structure/screen.png) on the display's front face, from the display opening in structure.json
+;(function () {
+  const n = new THREE.Vector3(...yUp([0, -0.9272, 0.3746])).normalize()
+  const at = new THREE.Vector3(...yUp([0, 12.48, 27.86]).map((v) => v / 1000)); at.x -= CX; at.z -= CZ
+  const pa = meshes.display.geometry.attributes.position; let front = -1e9
+  for (let i = 0; i < pa.count; i++) front = Math.max(front, pa.getX(i) * n.x + pa.getY(i) * n.y + pa.getZ(i) * n.z)
+  const c = at.clone().addScaledVector(n, front - at.dot(n) + 0.00008)
+  const tex = new THREE.TextureLoader().load(window.CLOCK_SCREEN); tex.colorSpace = THREE.SRGBColorSpace
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(0.0408, 0.0306), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }))
+  plane.position.copy(c); plane.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n); plane.name = 'screen-picture'
+  meshes.display.add(plane)
+})()
+
+// schematic wires (mm, centred like the model) for the signal view; ends sit on the real parts
+const mm = (a) => new THREE.Vector3(a[0] / 1000, a[1] / 1000, a[2] / 1000)
+const W = {
+  usb:   [[-14, 9.6, -60], [-14, 9.6, -42], [-14, 9.6, -28]],
+  p_w1:  [[-8, 9.4, -14], [-4, 15, -8], [0, 17, -4]],
+  p_w2:  [[0, 17, -4], [0, 17, 6], [0, 15, 14]],
+  p_w3:  [[0, 17, -4], [10, 18, -14], [19, 18, -24], [21.5, 17, -26]],
+  p_i2c: [[21.5, 13, -25], [12, 13, -23], [0, 11, -22], [-6, 9.6, -21]],
+  p_spi: [[-6, 9.6, -10], [-4, 13, 2], [-2, 14.5, 10], [-1, 14.3, 15]],
+  p_bl:  [[-10, 9.6, -6], [-8, 16, 4], [2, 16, 12], [3, 14.3, 15]],
+  wifi:  [[-14, 80, -17], [-14, 40, -17], [-14, 9.8, -17]],
+}
+const wireGroup = new THREE.Group(); lab.machine.add(wireGroup)
+const wireObjs = {}
+const COLORS = { usb: 0xc8402a, p_w1: 0xc8402a, p_w2: 0xc8402a, p_w3: 0xc8402a, p_i2c: 0x2f8f57, p_spi: 0x2f6fb4, p_bl: 0x7a4fb0, wifi: 0x2f8f57 }
+for (const k in W) {
+  const curve = new THREE.CatmullRomCurve3(W[k].map(mm))
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, k === 'wifi' ? 0.0003 : 0.0006, 8, false),
+    new THREE.MeshBasicMaterial({ color: COLORS[k], transparent: true, opacity: 0.0, depthTest: false }))
+  tube.renderOrder = 8; tube.layers.set(1)
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(0.0019, 16, 12), new THREE.MeshBasicMaterial({ color: COLORS[k], depthTest: false, transparent: true, opacity: 0 }))
+  dot.renderOrder = 9; dot.layers.set(1)
+  wireGroup.add(tube, dot)
+  wireObjs[k] = { curve, tube, dot, on: 0, want: 0, phase: Math.random() }
+}
+const rings = []
+for (let i = 0; i < 3; i++) {
+  const r = new THREE.Mesh(new THREE.TorusGeometry(0.01, 0.0005, 8, 48), new THREE.MeshBasicMaterial({ color: 0x2f8f57, transparent: true, opacity: 0, depthTest: false }))
+  r.rotation.x = Math.PI / 2; r.renderOrder = 9; r.layers.set(1); wireGroup.add(r); rings.push(r)
+}
+
+// highlight: green glow on selected or active parts
+const glow = new THREE.Color(0x2f8f57)
+function setGlow(names) {
+  const want = new Set(); for (const n of names) { want.add(n); if (n === 'mcu') want.add('mcu_usb') }
+  for (const n in meshes) {
+    const m = meshes[n].material
+    if (!m.emissive) continue
+    m.userData.glow = want.has(n) ? 1 : 0
+  }
+}
+lab.onTick((sdt, _l, dt) => {
+  const t = performance.now() / 1000
+  for (const n in meshes) {
+    const m = meshes[n].material; if (!m.emissive) continue
+    const g = m.userData.glow || 0
+    m.userData.g = lerp(m.userData.g || 0, g, clamp(dt * 8))
+    m.emissive.copy(glow); m.emissiveIntensity = m.userData.g * (0.55 + 0.25 * Math.sin(t * 4))
+  }
+  for (const k in wireObjs) {
+    const w = wireObjs[k]; w.on = lerp(w.on, w.want, clamp(dt * 7))
+    w.tube.material.opacity = w.on * 0.85; w.tube.visible = w.on > 0.01
+    const u = ((t * 0.7 + w.phase) % 1)
+    w.dot.position.copy(w.curve.getPointAt(k === 'wifi' ? u : u))
+    w.dot.material.opacity = w.on * (k === 'wifi' ? 0 : 1); w.dot.visible = w.on > 0.01 && k !== 'wifi'
+  }
+  const wi = wireObjs.wifi.on
+  rings.forEach((r, i) => {
+    const u = (t * 0.5 + i / 3) % 1
+    r.position.copy(mm([-14, 70 - u * 58, -17])); r.scale.setScalar(2.2 - u * 1.6)
+    r.material.opacity = wi * Math.sin(u * Math.PI) * 0.9; r.visible = wi > 0.01
+  })
+  placeTag()
+})
+
+// ---- camera fit: keep the clock inside the free part of the screen (same method as machine-game-kit)
+function freeRect() {
+  const W = innerWidth, H = innerHeight, top = $('#top').getBoundingClientRect().bottom, p = $('#panel').getBoundingClientRect()
+  return document.body.classList.contains('dock') ? { x: 0, y: top, w: W, h: p.top - top - 64 } : { x: 0, y: top, w: p.left, h: H - top - 64 }
+}
+const VIEWS = { whole: { az: 28, el: 22, span: [0.105, 0.085] }, explode: { az: 34, el: 20, span: [0.16, 0.2] }, signal: { az: 140, el: 34, span: [0.1, 0.09] } }
+let camAnim = null
+function viewFor(name) {
+  const v = VIEWS[name] || VIEWS.whole, r = freeRect(), s = Math.min(r.w / v.span[0], r.h / v.span[1])
+  return { az: v.az, el: v.el, dist: innerHeight / (2 * Math.tan(Math.PI / 12) * Math.max(s, 0.01)) / lab.size, target: name === 'explode' ? [0, 0.052, 0.012] : [0, 0.024, 0] }
+}
+function applyView(v) {
+  const r = freeRect(), W = innerWidth, H = innerHeight
+  lab._applyView({ ...v, fov: 30, frameX: 0 })
+  lab.camera.setViewOffset(W, H, -(r.x + r.w / 2 - W / 2), -(r.y + r.h / 2 - H / 2 + 32), W, H); lab.camera.updateProjectionMatrix()
+  S.cam = v
+}
+function goView(name, dur = 0.9) {
+  const to = viewFor(name)
+  if (!S.cam || !dur) { applyView(to); return }
+  camAnim = { from: S.cam, to, t: 0, dur }
+}
+lab.onTick((sdt, _l, dt) => {
+  if (!camAnim) return
+  camAnim.t += dt; const k = clamp(camAnim.t / camAnim.dur), e = 1 - Math.pow(1 - k, 3), a = camAnim.from, b = camAnim.to
+  let daz = b.az - a.az; if (daz > 180) daz -= 360; if (daz < -180) daz += 360
+  applyView({ az: a.az + daz * e, el: lerp(a.el, b.el, e), dist: lerp(a.dist, b.dist, e), target: a.target.map((x, i) => lerp(x, b.target[i], e)) })
+  if (k >= 1) camAnim = null
+})
+lab.controlsOrbit.addEventListener('start', () => { camAnim = null })
+
+// ---- picking (a tap, not a drag)
+const ray = new THREE.Raycaster(); let down = null
+const cv = lab.renderer.domElement
+cv.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY] })
+cv.addEventListener('pointerup', (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 6 || S.tab !== 'see') return
+  const x = (e.clientX / innerWidth) * 2 - 1, y = -(e.clientY / innerHeight) * 2 + 1
+  ray.setFromCamera(new THREE.Vector2(x, y), lab.camera)
+  const skip = S.view === 'xray' ? new Set(['print_shell', 'print_bezel']) : new Set()
+  const hits = ray.intersectObjects(Object.values(meshes).filter((m) => !skip.has(m.name)), false)
+  if (hits.length) selectPart(hits[0].object.name)
+})
+function selectPart(name) { S.sel = name; S.sig = -1; setWires([]); setGlow([name]); render() }
+
+// tag that follows the selected part
+function placeTag() {
+  const el = $('#tag'), n = S.tab === 'see' ? (S.sig >= 0 ? null : S.sel) : null
+  if (!n || !meshes[n]) { el.style.opacity = 0; return }
+  const p = centers[n].clone(); meshes[n].updateWorldMatrix(true, false); p.applyMatrix4(meshes[n].matrixWorld).project(lab.camera)
+  el.style.left = ((p.x * 0.5 + 0.5) * innerWidth) + 'px'; el.style.top = ((-p.y * 0.5 + 0.5) * innerHeight) + 'px'
+  el.textContent = PARTS[partKey(n)][S.lang][0].split('（')[0].split(' (')[0]; el.style.opacity = 1
+}
+
+function setWires(keys) { for (const k in wireObjs) wireObjs[k].want = keys.includes(k) ? 1 : 0 }
+function setMode(view) {
+  S.view = view
+  lab.target.explode = view === 'explode' ? 1 : 0
+  lab.target.xray = view === 'xray' ? 1 : 0
+  for (const b of document.querySelectorAll('#views button')) b.setAttribute('aria-pressed', String(b.dataset.view === view))
+  goView(view === 'explode' ? 'explode' : 'whole')
+}
+
+// ============================================================ panel rendering
+function render() {
+  document.documentElement.lang = S.lang === 'zh' ? 'zh' : 'en'
+  for (const el of document.querySelectorAll('[data-t]')) el.textContent = tx(el.dataset.t)
+  if (S.tab === 'see' && S.sig >= 0) $('#hint3d').textContent = tx('sigWire')
+  $('#lang').textContent = S.lang === 'zh' ? 'EN' : '中文'
+  document.title = tx('name') + (S.lang === 'zh' ? ' · 讲解小游戏' : ' · explainer')
+  $('#tab-see').setAttribute('aria-selected', String(S.tab === 'see')); $('#tab-game').setAttribute('aria-selected', String(S.tab === 'game'))
+  const P = $('#panel')
+  const show = S.tab === 'see'
+  $('#views').style.display = show ? 'flex' : 'none'; $('#hint3d').style.display = show ? 'block' : 'none'
+  $('#map').style.display = show ? 'none' : 'block'
+  if (S.tab === 'see') P.innerHTML = S.sig >= 0 ? signalHTML() : S.sel ? partHTML() : introHTML()
+  else { P.innerHTML = gameHTML(); renderMap() }
+  P.firstElementChild && P.firstElementChild.classList.add('fade')
+  bindPanel()
+  layoutStage()
+  renderTut()
+}
+function introHTML() {
+  return `<div><div class="kicker">${tx('introK')}</div><h2>${tx('introH')}</h2></div><p>${tx('introP')}</p><p class="muted">${tx('introHow')}</p>
+  <div class="row"><button class="primary" id="b-follow">${tx('followBtn')}</button><button id="b-togame">${tx('toGame')}</button></div><div class="spacer"></div><p class="note">${tx('fwNote')}</p>`
+}
+function partHTML() {
+  const [h, p] = PARTS[partKey(S.sel)][S.lang]
+  return `<div><div class="kicker">${tx('partK')}</div><h2>${h}</h2></div><p>${p}</p>
+  <div class="row"><button class="primary" id="b-follow">${tx('followBtn')}</button><button id="b-back">${tx('back')}</button></div>
+  <div class="spacer"></div><p class="note">${tx('fwNote')}</p>`
+}
+function signalHTML() {
+  const st = STEPS[S.sig], [h, p, d] = st[S.lang], last = S.sig === STEPS.length - 1
+  return `<div><div class="kicker">${tx('sigK')} · ${S.sig + 1} / ${STEPS.length}</div><h2>${h}</h2></div>
+  <div class="dots">${STEPS.map((_, i) => `<i class="${i <= S.sig ? 'on' : ''}"></i>`).join('')}</div>
+  <p>${p}</p><p class="muted">${d}</p>
+  <div class="row sigrow"><button id="b-prev" ${S.sig === 0 ? 'disabled' : ''}>${tx('prev')}</button><button class="primary" id="b-next">${last ? tx('done') : tx('next')}</button><button id="b-stop">${tx('stop')}</button></div>`
+}
+function gameHTML() {
+  const g = S.game
+  const hearts = `<div class="hearts">${Array.from({ length: MAX_WRONG }, (_, i) => `<i class="${i < g.wrong ? 'lost' : ''}"></i>`).join('')}</div>`
+  if (g.phase === 'intro') return `<div><div class="kicker">${tx('gK')}</div><h2>${tx('gH')}</h2></div><p>${tx('gP')}</p><p class="muted">${tx('gRule')}</p>
+    <div class="row"><button class="primary" id="b-gstart">${tx('gStart')}</button></div><div class="spacer"></div><p class="note">${tx('mapNote')}</p>`
+  if (g.phase === 'win' || g.phase === 'lose') {
+    const w = g.phase === 'win'
+    return `<div id="endcard" data-end="${g.phase}"><div class="kicker" style="${w ? '' : 'color:var(--x-bad)'}">${tx(w ? 'winK' : 'loseK')}</div><h2>${tx(w ? 'winH' : 'loseH')}</h2></div>
+      <div class="big">${g.right} / ${FAULTS.length}</div><p>${fill(tx(w ? 'winP' : 'loseP'), { s: g.right })}</p>
+      <div class="row"><button class="primary" id="b-again">${tx('again')}</button><button id="b-review">${tx('review')}</button></div>`
+  }
+  const f = FAULTS[g.order[g.i]], [h, p, why] = f[S.lang]
+  let res = ''
+  if (g.picked) {
+    const ok = g.picked === f.answer
+    res = `<p class="verdict ${ok ? 'ok' : 'no'}" id="verdict" data-ok="${ok}">${tx(ok ? 'right' : 'wrong')}${ok ? '' : ' ' + tx('answerWas') + TARGETS[f.answer][S.lang][0] + (S.lang === 'zh' ? '。' : '.')}</p><p>${why}</p>
+      <div class="row"><button class="primary" id="b-gnext">${(g.wrong >= MAX_WRONG || g.i === FAULTS.length - 1) ? tx('seeEnd') : tx('nextRound')}</button></div>`
+  } else res = `<p class="muted">${tx('pick')}</p>`
+  return `<div class="score"><span>${fill(tx('round'), { n: g.i + 1, m: FAULTS.length })}</span><span>${fill(tx('score'), { s: g.right })}</span>${hearts}</div>
+    <div class="symptom" id="symptom" data-answer="${f.answer}"><b>${h}</b>${g.picked && document.body.classList.contains('dock') ? '' : `<span>${p}</span>`}</div>${res}`
+}
+function renderMap() {
+  const g = $('#grid'), f = S.game.phase === 'play' ? FAULTS[S.game.order[S.game.i]] : null
+  g.innerHTML = Object.entries(TARGETS).map(([k, t]) => {
+    let c = ''
+    if (S.game.picked && f) { if (k === f.answer) c = ' good'; else if (k === S.game.picked) c = ' badpick' }
+    const dis = S.game.phase !== 'play' || S.game.picked ? 'disabled' : ''
+    return `<button class="${t.cls}${c}" data-target="${k}" ${dis}>${t[S.lang][0]}<small>${t[S.lang][1]}</small></button>`
+  }).join('')
+  for (const b of g.querySelectorAll('button')) b.addEventListener('click', () => pick(b.dataset.target))
+  requestAnimationFrame(drawMapLines)
+}
+function drawMapLines() {
+  const svg = $('#mapsvg'), box = $('#map').getBoundingClientRect(), c = (k) => { const r = document.querySelector(`[data-target="${k}"]`).getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top + r.height / 2 - box.top] }
+  if (!document.querySelector('[data-target]')) return
+  svg.innerHTML = MAPLINES.map(([a, b, col]) => { const [x1, y1] = c(a), [x2, y2] = c(b); return `<path d="M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>` }).join('')
+}
+
+// ============================================================ actions
+function startSignal(i) {
+  S.sig = i; S.sel = null
+  const st = STEPS[i]
+  setGlow(st.parts)
+  setWires(st.path === 'usb' ? ['usb'] : st.path === 'wifi' ? ['wifi'] : Array.isArray(st.path) ? st.path : [])
+  if (S.view !== 'xray') { S.view = 'xray'; lab.target.xray = 1; lab.target.explode = 0; for (const b of document.querySelectorAll('#views button')) b.setAttribute('aria-pressed', String(b.dataset.view === 'xray')) }
+  const goingTo = camAnim ? camAnim.to.az : S.cam && S.cam.az
+  if (goingTo === undefined || Math.abs(goingTo - VIEWS.signal.az) > 1) goView('signal')
+  render()
+}
+function stopSignal() { S.sig = -1; setWires([]); setGlow([]); render() }
+function newGame() {
+  const g = S.game, o = FAULTS.map((_, i) => i)
+  for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]] }
+  Object.assign(g, { phase: 'play', order: o, i: 0, right: 0, wrong: 0, picked: null }); render()
+}
+function pick(k) {
+  const g = S.game; if (g.phase !== 'play' || g.picked) return
+  g.picked = k; if (k === FAULTS[g.order[g.i]].answer) g.right++; else g.wrong++
+  render()
+}
+function nextRound() {
+  const g = S.game
+  if (g.wrong >= MAX_WRONG) g.phase = 'lose'
+  else if (g.i === FAULTS.length - 1) g.phase = 'win'
+  else { g.i++; g.picked = null }
+  render()
+}
+function setTab(t) {
+  S.tab = t; if (t === 'see') { setGlow(S.sel ? [S.sel] : []) } else { S.sig = -1; setWires([]); setGlow([]) }
+  render()
+  if (t === 'see') goView(S.view === 'explode' ? 'explode' : 'whole', 0)
+}
+function bindPanel() {
+  const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = f }
+  on('b-follow', () => startSignal(0)); on('b-togame', () => setTab('game')); on('b-back', () => { S.sel = null; setGlow([]); render() })
+  on('b-prev', () => startSignal(Math.max(0, S.sig - 1)))
+  on('b-next', () => { if (S.sig === STEPS.length - 1) stopSignal(); else startSignal(S.sig + 1) })
+  on('b-stop', stopSignal)
+  on('b-gstart', newGame); on('b-gnext', nextRound); on('b-again', newGame)
+  on('b-review', () => { S.game.phase = 'intro'; setTab('see') })
+}
+$('#tab-see').onclick = () => setTab('see')
+$('#tab-game').onclick = () => setTab('game')
+$('#lang').onclick = () => { S.lang = S.lang === 'zh' ? 'en' : 'zh'; render() }
+$('#help').onclick = () => { S.tut = 1; renderTut() }
+for (const b of document.querySelectorAll('#views button')) b.onclick = () => { if (S.sig >= 0) { S.sig = -1; setWires([]); setGlow([]) } setMode(b.dataset.view); render() }
+
+// ---- tutorial (4 steps, every first load)
+function renderTut() {
+  const box = $('#tut')
+  if (!S.tut) { box.style.display = 'none'; return }
+  const steps = tx('tut'), i = S.tut - 1, [h, p] = steps[i], last = i === steps.length - 1
+  box.style.display = 'flex'
+  box.querySelector('.card').innerHTML = `<div class="kicker">${i + 1} / ${steps.length}</div><h3 id="tut-h">${h}</h3><p>${p}</p>
+    <div class="dots">${steps.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>
+    <div class="row"><button id="tut-skip">${tx('tutSkip')}</button><button class="primary" id="tut-next">${last ? tx('tutGo') : tx('tutNext')}</button></div>`
+  $('#tut-skip').onclick = () => { S.tut = 0; renderTut() }
+  $('#tut-next').onclick = () => { S.tut = last ? 0 : S.tut + 1; renderTut() }
+}
+
+// ---- layout: panel on the right when wide, at the bottom when narrow
+function layoutStage() {
+  const W = innerWidth, H = innerHeight, dock = W / H < 1.05 || W < 700
+  document.body.classList.toggle('dock', dock); document.body.classList.toggle('narrow', W < 560)
+  document.documentElement.style.setProperty('--x-dockh', Math.round(H * (S.tab === 'game' ? 0.44 : 0.47)) + 'px')
+  const r = freeRect()
+  $('#views').style.left = (r.x + r.w / 2) + 'px'
+  $('#views').style.bottom = (dock ? (H - $('#panel').getBoundingClientRect().top + 10) : 16) + 'px'
+  $('#hint3d').style.left = (r.x + r.w / 2) + 'px'
+  if (S.tab === 'game') drawMapLines()
+}
+addEventListener('resize', () => {
+  layoutStage()
+  setTimeout(() => { layoutStage(); goView(S.sig >= 0 ? 'signal' : S.view === 'explode' ? 'explode' : 'whole', 0) }, 30)
+})
+
+// ---- go
+render()
+lab.start()
+setMode('whole'); goView('whole', 0)
+S.tut = 1; renderTut()
+window.__explainer = { S, FAULTS, STEPS, lab, meshes, startSignal, selectPart, setMode, goView }
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+{
+ "mcu": {
+  "part_id": "esp32_wroom32_devkit",
+  "model": "斑梨 ESP32-WROOM-32-Development-Board (ESP-32S)"
+ },
+ "pins": [
+  {"gpio": 26, "dir": "out", "to_part": "max98357a", "to_pin": "BCLK", "signal": "I2S 位时钟", "note": "声音数据的节拍。ADC2 脚，只当数字脚用，不受 Wi-Fi 影响。常用蓝牙音箱程序库的默认脚。"},
+  {"gpio": 25, "dir": "out", "to_part": "max98357a", "to_pin": "LRC", "signal": "I2S 左右声道时钟", "note": "告诉功放这一拍是左声道还是右声道。ADC2 脚，只当数字脚用。"},
+  {"gpio": 22, "dir": "out", "to_part": "max98357a", "to_pin": "DIN", "signal": "I2S 声音数据", "note": "真正的声音数据。"},
+  {"gpio": 17, "dir": "out", "to_part": "jc3248w535", "to_pin": "P2.GPIO6", "signal": "串口 UART2 发：歌名、歌手、播放进度、播放/暂停", "note": "WROOM 模组上 16、17 是空闲的普通脚（WROVER 才被内存占用）。波特率建议 115200。"},
+  {"gpio": 16, "dir": "in", "to_part": "jc3248w535", "to_pin": "P2.GPIO5", "signal": "串口 UART2 收：屏幕上点的“开灯/关灯”命令", "note": "两块板都是 3.3 伏逻辑，可以直接连。"},
+  {"gpio": 18, "dir": "out", "to_part": "ws2812_ring12", "to_pin": "DIN", "signal": "彩灯数据", "note": "中间串一个 330Ω 电阻。灯由这块板直接驱动，因为声音数据在它手上，跟着音乐变最直接。程序里把亮度限在 25% 以内。"}
+ ],
+ "mcu2_pins": [
+  {"part_id": "jc3248w535", "gpio": 5, "dir": "out", "connector": "P2", "signal": "UART1 发 → 经典 ESP32 GPIO16", "note": "用 P2 的普通脚做串口，不用 P1 的 TX/RX（GPIO43/44），因为那两根开机会吐调试信息，可能还和板上 USB 串口芯片共线（unknown，没看到原理图）。"},
+  {"part_id": "jc3248w535", "gpio": 6, "dir": "in", "connector": "P2", "signal": "UART1 收 ← 经典 ESP32 GPIO17", "note": "GPIO5、6 不是开机要看电平的脚。"}
+ ],
+ "wires": [
+  {"from": "cell_18650#1.+", "to": "charge_boost_5v2a.BAT+", "color": "红", "length_mm": 80, "voltage": "3.0~4.2V", "note": "经电池座。两节电池并联，装之前两节电压要差不多（相差 0.1V 内），否则一接上大电流互相充。"},
+  {"from": "cell_18650#1.-", "to": "charge_boost_5v2a.BAT-", "color": "黑", "length_mm": 80, "voltage": "0V"},
+  {"from": "cell_18650#2.+", "to": "cell_18650#1.+", "color": "红", "length_mm": 40, "voltage": "3.0~4.2V", "note": "并联，用粗一点的线（22AWG 或更粗）"},
+  {"from": "cell_18650#2.-", "to": "cell_18650#1.-", "color": "黑", "length_mm": 40, "voltage": "0V"},
+  {"from": "charge_boost_5v2a.OUT+", "to": "switch.COM", "color": "红", "length_mm": 80, "voltage": "5V", "note": "开关放在 5 伏输出这一边，关机时照样能充电。"},
+  {"from": "switch.ON", "to": "splice_5v.IN", "color": "红", "length_mm": 60, "voltage": "5V", "note": "5 伏分线点：焊在一起套热缩管"},
+  {"from": "charge_boost_5v2a.OUT-", "to": "splice_gnd.IN", "color": "黑", "length_mm": 60, "voltage": "0V", "note": "地线分线点"},
+  {"from": "splice_5v.OUT", "to": "esp32_wroom32_devkit.5V", "color": "红", "length_mm": 100, "voltage": "5V", "note": "板上丝印可能写 5V 或 VIN，以丝印为准"},
+  {"from": "splice_gnd.OUT", "to": "esp32_wroom32_devkit.GND", "color": "黑", "length_mm": 100, "voltage": "0V"},
+  {"from": "splice_5v.OUT", "to": "jc3248w535.P1.VIN", "color": "红", "length_mm": 130, "voltage": "5V", "note": "P1 是 1.25 毫米 4 脚小插座，要买配套带线插头。脚 1 是 VIN"},
+  {"from": "splice_gnd.OUT", "to": "jc3248w535.P1.GND", "color": "黑", "length_mm": 130, "voltage": "0V", "note": "P1 脚 4"},
+  {"from": "splice_5v.OUT", "to": "max98357a.VIN", "color": "红", "length_mm": 60, "voltage": "5V"},
+  {"from": "splice_gnd.OUT", "to": "max98357a.GND", "color": "黑", "length_mm": 60, "voltage": "0V"},
+  {"from": "splice_5v.OUT", "to": "diode_1n4001.A", "color": "红", "length_mm": 140, "voltage": "5V", "note": "给彩灯的电先过一个二极管，降到约 4.2 伏"},
+  {"from": "diode_1n4001.K", "to": "ws2812_ring12.VCC", "color": "红", "length_mm": 20, "voltage": "约 4.2V", "note": "灯环电源脚旁边并一个 470~1000µF 电容"},
+  {"from": "splice_gnd.OUT", "to": "ws2812_ring12.GND", "color": "黑", "length_mm": 160, "voltage": "0V"},
+  {"from": "esp32_wroom32_devkit.GPIO26", "to": "max98357a.BCLK", "color": "蓝", "length_mm": 100, "voltage": "3.3V 信号"},
+  {"from": "esp32_wroom32_devkit.GPIO25", "to": "max98357a.LRC", "color": "绿", "length_mm": 100, "voltage": "3.3V 信号"},
+  {"from": "esp32_wroom32_devkit.GPIO22", "to": "max98357a.DIN", "color": "白", "length_mm": 100, "voltage": "3.3V 信号"},
+  {"from": "max98357a.SPK+", "to": "speaker_8ohm_3w.+", "color": "红", "length_mm": 80, "voltage": "功放输出，约 5V 方波", "note": "喇叭两根线都不能接地，也不能碰别的线"},
+  {"from": "max98357a.SPK-", "to": "speaker_8ohm_3w.-", "color": "黑", "length_mm": 80, "voltage": "功放输出，约 5V 方波"},
+  {"from": "esp32_wroom32_devkit.GPIO17", "to": "jc3248w535.P2.GPIO6", "color": "黄", "length_mm": 120, "voltage": "3.3V 信号", "note": "交叉接：这边发，那边收"},
+  {"from": "esp32_wroom32_devkit.GPIO16", "to": "jc3248w535.P2.GPIO5", "color": "橙", "length_mm": 120, "voltage": "3.3V 信号", "note": "交叉接：这边收，那边发"},
+  {"from": "esp32_wroom32_devkit.GPIO18", "to": "resistor_330.1", "color": "紫", "length_mm": 20, "voltage": "3.3V 信号"},
+  {"from": "resistor_330.2", "to": "ws2812_ring12.DIN", "color": "紫", "length_mm": 80, "voltage": "3.3V 信号", "note": "接灯环的 DIN（输入），不是 DOUT"}
+ ],
+ "extras": [
+  {"what": "1N4001 二极管 1 个，串在彩灯的 5 伏电源上", "why": "彩灯用 5 伏供电时，要求数据线至少约 3.5 伏才认；ESP32 只给 3.3 伏，可能乱闪。电源过二极管降到约 4.2 伏后，3.3 伏就够了。比加电平转换芯片省事。价格 unknown，常见几毛钱。"},
+  {"what": "330Ω 电阻 1 个，串在彩灯数据线上", "why": "减少数据线上的毛刺，保护灯环第一颗灯。价格 unknown，几分钱。"},
+  {"what": "470~1000µF、耐压 10V 以上的电解电容 1 个，并在灯环电源两脚", "why": "彩灯一下变亮会瞬间吸电，电容兜住，防止拖垮别的板子。价格 unknown。"},
+  {"what": "两个 1.25 毫米 4 脚和 8 脚的带线插头（屏幕板 P1、P2 用）", "why": "屏幕板对外只有这两个小插座，杜邦线插不进。价格 unknown，常和板子一起卖。"},
+  {"what": "额定电流 2A 以上的拨动开关（替换辅料里的普通开关）", "why": "全机最大电流约 1.4A，常见的小拨动开关只能过 0.3~0.5A，会发热。具体型号和价格 unknown。"}
+ ],
+ "power": {
+  "items": [
+   {"part_id": "esp32_wroom32_devkit", "avg_ma": 110, "peak_ma": 300, "source": "估计，不是实测。依据：ESP32 手册里射频收发时约 100~240mA，加板上稳压芯片的损耗。经典蓝牙一直收歌，按 110 算。"},
+   {"part_id": "jc3248w535", "avg_ma": 180, "peak_ma": 450, "source": "估计，不是实测。屏幕背光常亮加芯片运行；只在切歌时连 Wi-Fi 查歌词，那几秒到峰值。"},
+   {"part_id": "max98357a", "avg_ma": 80, "peak_ma": 450, "source": "估计。按平均约 0.3 瓦的桌面音量；峰值按页面标的 8Ω 1.8W 满功率算。"},
+   {"part_id": "speaker_8ohm_3w", "avg_ma": 0, "peak_ma": 0, "source": "喇叭的电已经算在功放里。"},
+   {"part_id": "ws2812_ring12", "avg_ma": 60, "peak_ma": 180, "source": "估计。每颗灯每种颜色满亮约 20mA，程序限亮度 25%；不限的话全白满亮约 730mA。"},
+   {"part_id": "charge_boost_5v2a", "avg_ma": 230, "peak_ma": 740, "source": "不是耗电件，是“升压换算”：上面四样都是 5 伏下的电流（平均共 430mA），电池只有 3.7 伏，再按升压效率 88%（估计，页面没写）换算，电池实际要出 660mA。这一行补的就是差额，加起来就是电池那一边的电流。"}
+  ],
+  "avg_total_ma_at_5v": 430,
+  "peak_total_ma_at_5v": 1380,
+  "avg_total_ma_at_battery": 660,
+  "battery_mah": 5000,
+  "runtime_h": 6.4,
+  "required_h": 6,
+  "note": "续航 = 5000 × 0.85 ÷ 660 ≈ 6.4 小时，比要求的 6 小时只多 7%。所有电流都是估计，没有一项是实测，样机要用 USB 电流表实测一次。5 伏峰值约 1.4A，在充电板 2.1A 的能力以内。边充边用行不行（页面没写）unknown。"
+ }
+}

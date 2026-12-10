@@ -1,0 +1,11 @@
+{
+  "parts": [
+    {"id": "mcu", "name": "ESP32-C3-Zero controller board", "qty": 1, "size_mm": [18, 23.5, 5], "size_source": "maker's drawing; height is an estimate", "buy": "ESP32-C3-Zero", "note": "USB-C on the short edge"},
+    {"id": "oled", "name": "0.96-inch OLED module, SSD1306, I2C, 4 pins", "qty": 1, "size_mm": [33, 33.5, 4], "size_source": "estimate from listings; clones differ", "buy": "0.96 OLED SSD1306 I2C", "note": "Check the mounting hole spacing before printing"},
+    {"id": "sht30", "name": "SHT30 temperature and humidity breakout", "qty": 1, "size_mm": [19, 16, 3], "size_source": "estimate from listings", "buy": "SHT30 breakout I2C", "note": ""},
+    {"id": "screw_m2x6", "name": "M2 x 6 pan-head self-tapping screw", "qty": 4, "size_mm": [], "size_source": "", "buy": "M2x6 self tapping pan head", "note": "Holds the screen on its posts"},
+    {"id": "screw_m2x8", "name": "M2 x 8 pan-head self-tapping screw", "qty": 2, "size_mm": [], "size_source": "", "buy": "M2x8 self tapping pan head", "note": "Holds the lid"},
+    {"id": "wire", "name": "28 AWG silicone wire, four colours", "qty": 1, "size_mm": [], "size_source": "", "buy": "28AWG silicone wire kit", "note": "About 0.6 m in total"},
+    {"id": "usb_cable", "name": "USB-C cable and 5 V charger", "qty": 1, "size_mm": [], "size_source": "", "buy": "", "note": "Any phone charger"}
+  ]
+}

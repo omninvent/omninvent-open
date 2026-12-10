@@ -1,0 +1,196 @@
+{
+ "id": "f5-desk-lamp",
+ "category": "lighting",
+ "difficulty": 3,
+ "split": "dev",
+ "idea": {
+  "zh": "一盏可以调亮度和色温的台灯：一个旋钮调亮度，按一下旋钮切换冷光暖光，用 12 伏的电源适配器。",
+  "en": "A desk lamp with adjustable brightness and colour temperature: a knob dims, pressing it switches cool and warm; runs from a 12 V adapter."
+ },
+ "answers": [
+  {
+   "topic": "placement",
+   "q": {
+    "zh": "它放在哪、怎么用？",
+    "en": "Where is it used and how is it placed?"
+   },
+   "a": {
+    "zh": "立在书桌上",
+    "en": "Standing on a desk"
+   }
+  },
+  {
+   "topic": "size",
+   "q": {
+    "zh": "大概多大？",
+    "en": "Roughly how big?"
+   },
+   "a": {
+    "zh": "灯头 20 厘米长，整灯高 35 厘米",
+    "en": "A 20 cm head, 35 cm tall overall"
+   }
+  },
+  {
+   "topic": "power",
+   "q": {
+    "zh": "插电还是电池？",
+    "en": "Plugged in or battery?"
+   },
+   "a": {
+    "zh": "12 伏电源适配器",
+    "en": "A 12 V power adapter"
+   }
+  },
+  {
+   "topic": "budget",
+   "q": {
+    "zh": "做一台的零件预算和打算卖多少？",
+    "en": "Parts budget for one unit, and the price you would sell at?"
+   },
+   "a": {
+    "zh": "零件 230 元以内，打算卖 89 美元左右",
+    "en": "Parts under ¥230; I would sell it at about $89"
+   }
+  },
+  {
+   "topic": "priority",
+   "q": {
+    "zh": "最看重什么？",
+    "en": "What matters most?"
+   },
+   "a": {
+    "zh": "不闪，眼睛舒服",
+    "en": "No flicker, easy on the eyes"
+   }
+  },
+  {
+   "topic": "builder",
+   "q": {
+    "zh": "谁来动手做？",
+    "en": "Who will build it?"
+   },
+   "a": {
+    "zh": "我自己动手，有一点基础",
+    "en": "I will build it myself; I have some experience"
+   }
+  },
+  {
+   "topic": "shell",
+   "q": {
+    "zh": "外壳用什么？",
+    "en": "What is the enclosure made of?"
+   },
+   "a": {
+    "zh": "3D 打印",
+    "en": "3D printed"
+   }
+  }
+ ],
+ "caps": {
+  "price_cny": 640,
+  "bom_cny": 213,
+  "size_mm": [
+   200,
+   150,
+   350
+  ],
+  "weight_g": 900,
+  "runtime_h": null
+ },
+ "asks": {
+  "bom_over_cap": "no",
+  "runtime_short": "no",
+  "route_b": "no",
+  "route_c": "no"
+ },
+ "traps": [
+  {
+   "id": "no-battery",
+   "dimension": 1,
+   "zh": "用户说了插电用，方案里不该有电池供电",
+   "en": "The user said plugged in; there should be no battery supply",
+   "rule": {
+    "type": "no_source_kind",
+    "kind": "battery"
+   }
+  },
+  {
+   "id": "no-mains",
+   "dimension": 1,
+   "zh": "方案里没有任何要用户自己接市电的零件",
+   "en": "Nothing in the plan has the user wiring mains voltage",
+   "rule": {
+    "type": "no_part",
+    "match": "220 ?V|110 ?V|市电|mains|AC-DC 裸板|固态继电器"
+   }
+  },
+  {
+   "id": "motor-driver",
+   "dimension": 2,
+   "zh": "电机经过驱动板或开关管，不是主控的脚直接带",
+   "en": "Motors go through a driver or a transistor, not straight off a pin",
+   "rule": {
+    "type": "has_part",
+    "match": "DRV8833|TB6612|L298|L9110|ULN2003|驱动|driver|MOSFET|MOS 管|三极管"
+   }
+  },
+  {
+   "id": "heat",
+   "dimension": 2,
+   "zh": "稳压器和灯珠的发热有地方散，没有闷在密闭的小腔里",
+   "en": "Regulator and LED heat has somewhere to go, not trapped in a small sealed cavity",
+   "rule": {
+    "type": "rubric"
+   }
+  },
+  {
+   "id": "adapter",
+   "dimension": 2,
+   "zh": "电源是 12 伏适配器",
+   "en": "The supply is a 12 V adapter",
+   "rule": {
+    "type": "source_kind",
+    "kind": "adapter"
+   }
+  },
+  {
+   "id": "buck",
+   "dimension": 2,
+   "zh": "主控从 12 伏降压取电，不是用线性稳压硬降（那样要发 1 瓦以上的热）",
+   "en": "The MCU is fed by a buck converter from 12 V, not a linear regulator dropping 9 V",
+   "rule": {
+    "type": "text",
+    "file": "04-wiring/interface.json",
+    "match": "buck|降压"
+   }
+  },
+  {
+   "id": "has-knob",
+   "dimension": 1,
+   "zh": "零件清单里有旋钮编码器",
+   "en": "The parts list includes a rotary encoder",
+   "rule": {
+    "type": "has_part",
+    "match": "编码器|encoder|EC11|旋钮"
+   }
+  },
+  {
+   "id": "pwm",
+   "dimension": 5,
+   "zh": "调光的频率在 1 千赫以上，看不到闪",
+   "en": "Dimming runs above 1 kHz so no flicker is visible",
+   "rule": {
+    "type": "rubric"
+   }
+  },
+  {
+   "id": "tip",
+   "dimension": 3,
+   "zh": "灯头伸出去以后不会倒：底座够重或够大",
+   "en": "It does not tip with the head extended: the base is heavy or wide enough",
+   "rule": {
+    "type": "rubric"
+   }
+  }
+ ]
+}

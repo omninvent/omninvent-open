@@ -1,0 +1,108 @@
+<h1 align="center">Omninvent <sup><sub>OPEN</sub></sup></h1>
+<!-- To drop the OPEN label, delete " <sup><sub>OPEN</sub></sup>" from the line above. -->
+<h3 align="center">工程，由 AI 重新定义。</h3>
+<p align="center">从一个想法，到一台完整的智能设备：设计过，仿真过，验证过。</p>
+
+<p align="center">
+<img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-2f8f57?style=flat"> <img alt="Devices: 9" src="https://img.shields.io/badge/Devices-9-1c1a15?style=flat"> <img alt="Benchmark: 199 cases" src="https://img.shields.io/badge/Benchmark-199_cases-1c1a15?style=flat"> <img alt="Faults caught: 129/161" src="https://img.shields.io/badge/Faults_caught-129%2F161-2f8f57?style=flat"> <img alt="Starter: Claude Code | Codex | Cursor" src="https://img.shields.io/badge/Starter-Claude_Code_%7C_Codex_%7C_Cursor-6d675a?style=flat"> <img alt="Languages: EN | 中文" src="https://img.shields.io/badge/Languages-EN_%7C_中文-6d675a?style=flat"> <img alt="PRs: welcome" src="https://img.shields.io/badge/PRs-welcome-2f8f57?style=flat">
+<!-- after publishing: <img alt="Stars" src="https://img.shields.io/github/stars/OWNER/omninvent-open?style=flat"> -->
+</p>
+
+<p align="center"><img src="docs/assets/anim/montage.gif" alt="九台智能设备" width="100%"></p>
+
+<p align="center"><a href="README.md">English</a> · <a href="https://omninvent.github.io/omninvent-open/">网站</a> · <a href="https://omninvent.github.io/omninvent-open/starter/">Starter</a> · <a href="https://omninvent.github.io/omninvent-open/report.html">评测报告</a></p>
+
+以前做一台硬件产品，要一个团队忙好几个月。我们做了一套系统来干这些工程活。你说想要什么设备，它来定外形、选零件算价钱、接线、算供电、画出能直接打印的外壳、写固件和装配说明。每一步都要先过工程检查，才能往下走。
+
+这个仓库是公开的那部分：系统做出来的九台设备，一个今天就能用的入门技能，还有一套基准。
+
+## Starter：现在就能用
+
+Starter 是给编程助手用的一个技能文件夹，Claude Code、Codex、Cursor 都能用。告诉助手你想做什么，就能拿到接线表、零件清单、STEP 和 STL 格式的外壳，还有一页能转着看、能拆开看的三维预览。
+
+```
+cp -r starter ~/.claude/skills/omninvent-starter
+pip install build123d
+```
+
+然后对助手说：“用 omninvent-starter 这个技能。我想做一个显示温度的桌面钟。”
+
+<table><tr><td width="50%"><img src="starter/examples/desk-thermometer/preview.jpg" alt="桌面温度计"></td><td width="50%"><img src="starter/examples/dial-lamp/preview.jpg" alt="旋钮台灯"></td></tr></table>
+
+上面两个例子都在 [`starter/examples/`](starter/examples/) 里，产出的文件一个不少。[Starter 页面](https://omninvent.github.io/omninvent-open/starter/)里有一次完整的使用过程。
+
+Starter 是公开的轻量版。下面那些作品出自 Omninvent 的完整系统，完整系统很快就来。
+
+## 作品
+
+完整系统做出来的九台设备。点开就是它的全部文件。
+
+<table>
+<tr><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/desk-robot-companion/"><img src="docs/assets/anim/desk-robot-companion.gif" alt="Desk Robot Companion"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/desk-robot-companion/"><b>桌面机器人伙伴</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/egg-character-speaker/"><img src="docs/assets/anim/egg-character-speaker.gif" alt="Egg Character Speaker"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/egg-character-speaker/"><b>蛋形 AI 角色音箱</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/focus-timer/"><img src="docs/assets/anim/focus-timer.gif" alt="Desk Focus Timer"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/focus-timer/"><b>桌面专注计时器</b></a></td></tr>
+<tr><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/desk-weather-clock/"><img src="docs/assets/anim/desk-weather-clock.gif" alt="Indoor Climate Clock"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/desk-weather-clock/"><b>室内温湿度钟</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/air-beacon/"><img src="docs/assets/anim/air-beacon.gif" alt="Desk Air Beacon"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/air-beacon/"><b>桌面空气小灯塔</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/pebble-weather-clock/"><img src="docs/assets/anim/pebble-weather-clock.gif" alt="Rain Pebble"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/pebble-weather-clock/"><b>报雨鹅卵石</b></a></td></tr>
+<tr><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/lyric-lightbox/"><img src="docs/assets/anim/lyric-lightbox.gif" alt="Lyric Lightbox"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/lyric-lightbox/"><b>歌词光盒</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/living-portrait/"><img src="docs/assets/anim/living-portrait.gif" alt="Wall Portrait"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/living-portrait/"><b>墙上肖像</b></a></td><td width="33%" align="center"><a href="https://omninvent.github.io/omninvent-open/gallery/living-photo-frame/"><img src="docs/assets/anim/living-photo-frame.gif" alt="Desk Photo Frame"></a><br><a href="https://omninvent.github.io/omninvent-open/gallery/living-photo-frame/"><b>桌面相框</b></a></td></tr>
+</table>
+
+每个文件夹里有需求、带价钱的零件、三个外形方案、接线、供电的数、CAD、固件、装配说明和检查结果。它们是设计方案，过了自动化的工程检查，每台都带一张验证表。
+
+## 基准
+
+**第一个端到端的智能设备 AI 工程基准：从需求到固件。**
+
+| 6 | 20 | 161 | 49 | 199 |
+|:-:|:-:|:-:|:-:|:-:|
+| 个打分维度 | 道公开题，另有一组封着没公开 | 个埋下的错 | 个没错的对照 | 个案例文件夹 |
+
+它跟着一台设备把设计的每一步走一遍，每一步只问一件事：这里要是出了错，拦不拦得住？
+
+<p align="center"><img src="docs/assets/bench/pipeline.png" alt="设计的各个阶段和每个阶段的案例数" width="100%"></p>
+
+**一个案例是怎么来的。** 拿一份正确的设计，改错一处，把答案记下来。
+
+<p align="center"><img src="docs/assets/bench/case.png" alt="正确的设计、埋下的一处错、答案、检查器要回答什么" width="100%"></p>
+
+**覆盖了什么。** 一个方块是一个案例。实心的是埋了错的设计，空心的是对照：看着怪、其实没错的设计。放对照是因为，一个什么都拒绝的检查器能拦住所有的错，可它一点用也没有。
+
+<p align="center"><img src="docs/assets/bench/coverage.png" alt="覆盖图：一个方块一个案例，按维度分" width="100%"></p>
+
+**参考成绩。** Omninvent 自己的验证系统（不在这个仓库里）在 161 个错里拦住 129 个，在 49 个没错的设计里误拦 1 个。
+
+<p align="center"><img src="docs/assets/radar.png" alt="分维度的参考成绩" width="70%"></p>
+<p align="center"><img src="docs/assets/bench/families.png" alt="分错误类别的参考成绩" width="100%"></p>
+
+**交一份成绩。** 每个案例写一行，打分，把表贴到 issue 里。
+
+```
+echo '{"id": "pw-ldo-overloaded", "faulty": true, "step": "wiring"}' >> predictions.jsonl
+python benchmark/score.py predictions.jsonl
+```
+
+案例和规则在 [`benchmark/`](benchmark/)。[评测报告](https://omninvent.github.io/omninvent-open/report.html)写得更细，还把一道题从头到尾走了一遍。
+
+## 模板
+
+模板是一个起点。它基于一台很多人已经在用的开源设计，所以最难的那部分是跑通了的。你挑一个，改外壳、布局、角色和配件；让它稳定工作的那些部分不动。
+
+| 模板 | 基于 | 状态 |
+|---|---|---|
+| [会聊天的语音核心](templates/voice-core-xiaozhi/) | xiaozhi-esp32 | 规格已写好 |
+| [会走路的迷你四足](templates/quadruped-sesame/) | Sesame Robot | 规格已写好 |
+| [墨水屏天气牌](templates/eink-weather/) | esp32-weather-epd | 规格已写好 |
+| [SO-ARM101 机械臂配套包](templates/so-arm101-companion/) | SO-ARM100 | 规格已写好 |
+
+“规格已写好”的意思是：模板的规格已经写全，但展示区里还没有用它做出来的成品。
+
+**加一个你自己的模板。** 这是我们最需要帮手的地方。你要是知道一台跑得通的开源设计，就把它写成模板：填一份 `template.json`，写一页简短的 README，提一个 pull request。要填哪些字段、要带什么，都写在 [`templates/README.md`](templates/README.md) 里。
+
+## 在本机看网站
+
+```
+python3 -m http.server -d docs 4310
+```
+
+## 许可
+
+代码和我们自己的设计用 Apache-2.0 许可。第三方声明见 [`NOTICE`](NOTICE)。
+
+还有更多，很快。
+

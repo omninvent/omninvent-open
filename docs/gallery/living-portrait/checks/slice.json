@@ -1,0 +1,231 @@
+{
+ "parts": [
+  {
+   "file": "print_back_tray_bottom.stl",
+   "overhang_cm2": 0.8,
+   "size_mm": [
+    173.4,
+    141.4,
+    32.8
+   ],
+   "bed_cm2": 202.84,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 110,
+   "warning": ""
+  },
+  {
+   "file": "print_back_tray_top.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    173.4,
+    125.0,
+    32.8
+   ],
+   "bed_cm2": 199.21,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 107,
+   "warning": ""
+  },
+  {
+   "file": "print_frame_bottom_long.stl",
+   "overhang_cm2": 5.9,
+   "size_mm": [
+    156.0,
+    150.0,
+    48.3
+   ],
+   "bed_cm2": 46.61,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 159,
+   "warning": "It seems object print_frame_bottom_long.stl has floating cantilever. Please re-orient the object or enable support generation."
+  },
+  {
+   "file": "print_frame_bottom_short.stl",
+   "overhang_cm2": 8.6,
+   "size_mm": [
+    84.0,
+    150.0,
+    48.3
+   ],
+   "bed_cm2": 35.04,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 123,
+   "warning": "It seems object print_frame_bottom_short.stl has floating cantilever. Please re-orient the object or enable support generation."
+  },
+  {
+   "file": "print_frame_top_long.stl",
+   "overhang_cm2": 1.0,
+   "size_mm": [
+    156.0,
+    150.0,
+    48.3
+   ],
+   "bed_cm2": 48.02,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 157,
+   "warning": ""
+  },
+  {
+   "file": "print_frame_top_short.stl",
+   "overhang_cm2": 1.0,
+   "size_mm": [
+    84.0,
+    150.0,
+    48.3
+   ],
+   "bed_cm2": 33.74,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 115,
+   "warning": ""
+  },
+  {
+   "file": "print_holder_distance.stl",
+   "overhang_cm2": 0.8,
+   "size_mm": [
+    31.0,
+    20.0,
+    31.7
+   ],
+   "bed_cm2": 2.86,
+   "z_min": -0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 18,
+   "warning": "It seems object print_holder_distance.stl has floating cantilever. Please re-orient the object or enable support generation."
+  },
+  {
+   "file": "print_holder_light.stl",
+   "overhang_cm2": 1.0,
+   "size_mm": [
+    22.0,
+    39.0,
+    32.4
+   ],
+   "bed_cm2": 3.66,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 20,
+   "warning": "It seems object print_holder_light.stl has floating cantilever. Please re-orient the object or enable support generation."
+  },
+  {
+   "file": "print_mat_bottom.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    173.4,
+    40.3,
+    1.6
+   ],
+   "bed_cm2": 69.97,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 19,
+   "warning": ""
+  },
+  {
+   "file": "print_mat_side_1.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    44.2,
+    152.7,
+    1.6
+   ],
+   "bed_cm2": 67.57,
+   "z_min": -0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 18,
+   "warning": ""
+  },
+  {
+   "file": "print_mat_side_2.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    44.2,
+    152.7,
+    1.6
+   ],
+   "bed_cm2": 67.57,
+   "z_min": -0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 18,
+   "warning": ""
+  },
+  {
+   "file": "print_mat_top.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    173.4,
+    40.3,
+    1.6
+   ],
+   "bed_cm2": 69.97,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 19,
+   "warning": ""
+  },
+  {
+   "file": "print_slip_bottom.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    173.5,
+    116.8,
+    9.5
+   ],
+   "bed_cm2": 48.64,
+   "z_min": -0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 27,
+   "warning": ""
+  },
+  {
+   "file": "print_slip_top.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    173.5,
+    116.8,
+    9.5
+   ],
+   "bed_cm2": 48.64,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 27,
+   "warning": ""
+  },
+  {
+   "file": "print_test_fit.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    78.0,
+    46.0,
+    10.0
+   ],
+   "bed_cm2": 24.22,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 15,
+   "warning": ""
+  }
+ ],
+ "total_hours": 15.9,
+ "all_sliced": true
+}

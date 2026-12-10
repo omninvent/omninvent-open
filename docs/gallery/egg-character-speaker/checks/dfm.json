@@ -1,0 +1,76 @@
+{
+ "parts": [
+  {
+   "file": "print_band.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_base.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 1,
+   "overhang_cm2": 1.1
+  },
+  {
+   "file": "print_button.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_button_holder.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_face_frame.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.1
+  },
+  {
+   "file": "print_face_panel.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_test_fit.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.3
+  },
+  {
+   "file": "print_top_shell.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 2,
+   "tight_gaps": 1,
+   "overhang_cm2": 50.0
+  }
+ ]
+}

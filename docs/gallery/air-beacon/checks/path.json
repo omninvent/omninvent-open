@@ -1,0 +1,25 @@
+{
+ "n_parts": 15,
+ "order": [
+  "print_shell",
+  "light_dfr0026",
+  "stcc4_dfr",
+  "oled_13_sh1106",
+  "print_front",
+  "esp32_c3_zero",
+  "pwr_split",
+  "print_deck",
+  "ws2812_ring12",
+  "print_band",
+  "print_base",
+  "foot_pad_1",
+  "foot_pad_2",
+  "foot_pad_3",
+  "foot_pad_4"
+ ],
+ "checks": 33,
+ "blocked": [],
+ "loose": [],
+ "errors": [],
+ "seconds": 1.7
+}

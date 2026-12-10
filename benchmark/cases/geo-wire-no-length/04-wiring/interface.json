@@ -1,0 +1,1 @@
+{"wires": [{"id": "W1", "from": "board.J1", "to": "sensor.VCC"}], "pins": []}

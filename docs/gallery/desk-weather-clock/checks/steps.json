@@ -1,0 +1,93 @@
+{
+ "1": {
+  "passed": true,
+  "at": "2026-12-09 21:35:19",
+  "rules": 2,
+  "inputs": {
+   "brief.md": "5a815a213f961f60"
+  },
+  "outputs": {
+   "01-need/need.json": "06c2f6f28e5a80d8"
+  }
+ },
+ "2": {
+  "passed": true,
+  "at": "2026-12-09 21:38:22",
+  "rules": 2,
+  "inputs": {
+   "01-need/need.json": "06c2f6f28e5a80d8"
+  },
+  "outputs": {
+   "02-plan/plan.json": "4fe60f582e06c79c"
+  }
+ },
+ "3": {
+  "passed": true,
+  "at": "2026-12-09 21:44:24",
+  "rules": 2,
+  "inputs": {
+   "01-need/need.json": "06c2f6f28e5a80d8",
+   "02-plan/plan.json": "4fe60f582e06c79c"
+  },
+  "outputs": {
+   "03-form/form.json": "a46c1e54146c71f1"
+  }
+ },
+ "4": {
+  "passed": true,
+  "at": "2026-12-09 21:48:27",
+  "rules": 2,
+  "inputs": {
+   "01-need/need.json": "06c2f6f28e5a80d8",
+   "02-plan/plan.json": "4fe60f582e06c79c"
+  },
+  "outputs": {
+   "04-wiring/interface.json": "109a788b509a13e2"
+  }
+ },
+ "5": {
+  "passed": true,
+  "at": "2026-12-09 22:04:37",
+  "rules": 2,
+  "inputs": {
+   "01-need/need.json": "06c2f6f28e5a80d8",
+   "02-plan/plan.json": "4fe60f582e06c79c",
+   "03-form/form.json": "a46c1e54146c71f1",
+   "04-wiring/interface.json": "109a788b509a13e2"
+  },
+  "outputs": {
+   "05-structure/structure.json": "6bd7f5ef25d7d9dc",
+   "05-structure/assembly.step": "a4f3d4eb69fa9326"
+  }
+ },
+ "6": {
+  "passed": true,
+  "at": "2026-12-09 22:10:56",
+  "rules": 2,
+  "inputs": {
+   "04-wiring/interface.json": "109a788b509a13e2"
+  },
+  "outputs": {
+   "06-firmware/include/pins.h": "bea73d17707c03e7",
+   "06-firmware/src/main.cpp": "e17b9d7ec490ec88"
+  }
+ },
+ "7": {
+  "passed": true,
+  "at": "2026-12-09 22:13:24",
+  "rules": 2,
+  "inputs": {
+   "01-need/need.json": "06c2f6f28e5a80d8",
+   "02-plan/plan.json": "4fe60f582e06c79c",
+   "04-wiring/interface.json": "109a788b509a13e2",
+   "05-structure/structure.json": "6bd7f5ef25d7d9dc",
+   "05-structure/assembly.step": "a4f3d4eb69fa9326",
+   "06-firmware/include/pins.h": "bea73d17707c03e7",
+   "06-firmware/src/main.cpp": "e17b9d7ec490ec88"
+  },
+  "outputs": {
+   "07-deliver/check.json": "7553e733fde52182",
+   "07-deliver/bom.csv": "d9e8c1f5feec970a"
+  }
+ }
+}

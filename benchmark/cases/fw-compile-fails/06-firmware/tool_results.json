@@ -1,0 +1,7 @@
+{
+ "note": "The suite does not compile. These are the build and host-test results the case supplies.",
+ "build": {
+  "exit_code": 1,
+  "output": "error: 'x' was not declared"
+ }
+}

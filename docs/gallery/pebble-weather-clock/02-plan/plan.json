@@ -1,0 +1,121 @@
+{
+  "similar": [
+    {
+      "name": "GeekMagic SmallTV (Ultra / Pro)",
+      "how": "A tiny cube with a 1.54 inch color screen and an ESP8266 or ESP32 chip. Shows time and weather over Wi-Fi. No rain light. Boxy, not a pebble.",
+      "price": "About $8 on an AliExpress sale (Notebookcheck, undated). A reseller lists the Pro at $101.82 on Walmart. Prices vary a lot.",
+      "url": "https://www.notebookcheck.net/This-smart-display-with-WiFi-costs-just-8.1315631.0.html"
+    },
+    {
+      "name": "LaMetric Time",
+      "how": "A Wi-Fi pixel clock with a speaker. Rotates through time, temperature, and chance of rain. Much bigger, rectangular, and needs a phone app.",
+      "price": "About $196-$200 in the US (Newegg, StackSocial)",
+      "url": "https://www.newegg.com/lametric-time-wifi-wi-fi-clock-for-smart-home/p/35A-002D-00001"
+    },
+    {
+      "name": "Ambient Orb (Ambient Devices)",
+      "how": "A frosted glowing ball from 2002 that changed color with online data such as weather. The closest idea to our rain glow. No screen.",
+      "price": "unknown. Discontinued; no current listing found.",
+      "url": "https://phys.org/news/2006-03-devices-weather-at-a-glance.pdf"
+    }
+  ],
+  "hard_part": {
+    "question": "How do we make a soft, even blue glow come out of a smooth pebble, without bright dots or visible holes?",
+    "options": [
+      {
+        "name": "LED ring under a frosted band",
+        "pros": "12 LEDs spread light evenly around a 47 mm circle. Any color and brightness from software. Ready-made board, one data wire.",
+        "cons": "Costs 35 CNY, the second-priciest part. At full blue it can pull over 1 W, so the software must cap brightness."
+      },
+      {
+        "name": "Two to four plain blue LEDs",
+        "pros": "Very cheap and simple.",
+        "cons": "Light shows up as bright spots unless the shell is thick and well diffused. Fixed color. Needs resistors soldered by hand. No checked price in our parts list."
+      },
+      {
+        "name": "Tint the screen blue, no separate light",
+        "pros": "No extra parts, no extra cost.",
+        "cons": "Not a glow. Only the screen changes, so you miss it from across the room. It drops a must-have."
+      }
+    ],
+    "chosen": "LED ring under a frosted band"
+  },
+  "route": "A",
+  "route_reason": "Every part is a ready-made board. The widest is the screen at 50 x 35 mm. The ring is 47 mm round and the controller (23.5 x 18 mm) stacks behind the screen. That needs about 50 x 47 mm of floor space; the pebble allows 95 x 75 x 40 mm, so there is room left for a curved shell. Part thicknesses are not known yet and get checked in the 3D step.",
+  "parts": [
+    {
+      "id": "esp32_c3_zero",
+      "name": "Tiny Wi-Fi controller board with USB-C",
+      "model": "Waveshare ESP32-C3-Zero (ESP32-C3FH4)",
+      "qty": 1,
+      "price_cny": 19.19,
+      "dims_mm": [
+        23.5,
+        18,
+        null
+      ],
+      "dims_source": "listing",
+      "dims_note": "Library has no size. 23.5 x 18 mm is from the Apache NuttX board page (third-party); another review says about 24 x 17 mm. Thickness unknown. Waveshare's own drawing was not read.",
+      "url": "https://www.waveshare.net/shop/ESP32-C3-Zero.htm",
+      "role": "The brain. Joins Wi-Fi, gets time and weather, drives the screen and the light. Its USB-C port is also the clock's power input."
+    },
+    {
+      "id": "lcd_154_st7789",
+      "name": "1.54 inch color screen, 240 x 240",
+      "model": "Waveshare 1.54inch LCD Module (ST7789, IPS)",
+      "qty": 1,
+      "price_cny": 49.49,
+      "dims_mm": [
+        50,
+        35,
+        null
+      ],
+      "dims_source": "listing",
+      "dims_note": "Library has no outline size. 50 x 35 mm is from Waveshare's product page and selection table. Thickness unknown.",
+      "url": "https://www.waveshare.net/shop/1.54inch-LCD-Module.htm",
+      "role": "Shows the time, weather icon, temperature, and today's high and low."
+    },
+    {
+      "id": "ws2812_ring12",
+      "name": "Ring of 12 color LEDs",
+      "model": "DFRobot WS2812-12 RGB LED Ring (DFR0888-12)",
+      "qty": 1,
+      "price_cny": 35,
+      "dims_mm": [
+        47,
+        47,
+        null
+      ],
+      "dims_source": "listing",
+      "dims_note": "Library has no size. 47 mm outside and 26 mm inside diameter, from DFRobot's selection table and DigiKey's listing. Thickness unknown.",
+      "url": "https://www.dfrobot.com.cn/goods-3470.html",
+      "role": "The soft blue rain glow. Sits under a frosted band in the shell."
+    },
+    {
+      "id": "misc",
+      "name": "Small parts (wires, screws, diffuser sheet)",
+      "model": "About 15 short silicone wires, 4-6 M2 screws or heat-set inserts, a small piece of frosted diffuser film",
+      "qty": 1,
+      "price_cny": 10,
+      "dims_mm": [
+        null,
+        null,
+        null
+      ],
+      "dims_source": "unknown",
+      "url": "https://so.szlcsc.com/global.html?k=M2%E8%9E%BA%E4%B8%9D",
+      "role": "Holds things together and softens the light. The price is an estimate, not checked on a store page: these items sell in bags for a few yuan each. The link is an LCSC search page for M2 screws, not one exact product. Wire and diffuser film come from the same kind of store."
+    }
+  ],
+  "bom_total_cny": 113.68,
+  "bom_note": "Does not include the 3D-printed pebble shell (priced in a later step) or the USB-C cable and charger (the user's own).",
+  "within_cap": true,
+  "over_cap_options": [],
+  "verdict": "能做",
+  "conditions": [
+    "The 3D-printed shell must fit in the roughly 30 CNY left under the 144 CNY cap. Not priced yet.",
+    "The LED ring's brightness must be capped in software so the whole clock stays under 2.5 W. Checked in the power step.",
+    "A 1.54 inch screen is on the small side for reading at 3 feet. The time needs large digits; the weather line will be smaller.",
+    "The weather service must give a rain chance for the next hour. Open-Meteo is the plan; confirmed in the software step."
+  ]
+}

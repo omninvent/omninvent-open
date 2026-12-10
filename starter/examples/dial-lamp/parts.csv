@@ -1,0 +1,9 @@
+id,name,qty,size_mm,size_source,buy,note
+mcu,ESP32-C3-Zero controller board,1,18 x 23.5 x 5,maker's drawing; height is an estimate,ESP32-C3-Zero,USB-C on the short edge
+ring,"WS2812B LED ring, 16 LEDs",1,68 x 68 x 3.2,estimate from listings; inner hole about 53 mm,WS2812B ring 16,Sizes vary between sellers
+encoder,"EC11 rotary encoder with push switch, 20 mm shaft",1,12 x 12 x 26.5,estimate from listings,EC11 rotary encoder 20mm,Comes with a nut and washer for the M7 bushing
+r1,"330 Ohm resistor, 1/4 W",1,,,,In series with LED data
+screw_m2x6,M2 x 6 pan-head self-tapping screw,2,,,M2x6 self tapping pan head,Holds the deck on the ledge
+wire,"Silicone wire, 24 AWG and 28 AWG",1,,,silicone wire kit,About 0.5 m in total
+filament_clear,Natural or white PETG filament,1,,,,For the diffuser only
+usb_cable,USB-C cable and 5 V 2 A charger,1,,,,

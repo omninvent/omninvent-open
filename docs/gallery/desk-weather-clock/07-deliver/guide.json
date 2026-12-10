@@ -1,0 +1,1312 @@
+{
+ "title": "桌面天气时钟",
+ "lang": "zh",
+ "physically_built": false,
+ "generated_at": "2026-12-09 22:30:35",
+ "steps": [
+  {
+   "n": 1,
+   "sec": "buy",
+   "kind": "buy_parts",
+   "title": "买零件",
+   "rows": [
+    {
+     "id": "mcu",
+     "name": "ESP32-C3 迷你开发板（主控，连 Wi-Fi）",
+     "model": "微雪 ESP32-C3-Zero (ESP32-C3FH4)",
+     "qty": 1,
+     "price_cny": 19.19,
+     "url": "https://www.waveshare.net/shop/ESP32-C3-Zero.htm",
+     "gap": null
+    },
+    {
+     "id": "display",
+     "name": "2.0 寸 IPS 彩屏",
+     "model": "2inch LCD Module ST7789 240x320 IPS",
+     "qty": 1,
+     "price_cny": 53,
+     "url": "https://www.spotpear.cn/index/product/detail/id/516.html",
+     "gap": null
+    },
+    {
+     "id": "th_sensor",
+     "name": "温湿度传感器",
+     "model": "DFRobot Fermion: AHT20 温湿度传感器 (SEN0527)",
+     "qty": 1,
+     "price_cny": 35,
+     "url": "https://www.dfrobot.com.cn/goods-3559.html",
+     "gap": null
+    },
+    {
+     "id": "misc",
+     "name": "辅料（估）",
+     "model": "连接线约 1 米、M2/M2.5 小螺丝约 8 颗、热缩管、外壳打印料约 60 克 PLA",
+     "qty": 1,
+     "price_cny": 8,
+     "url": "https://so.szlcsc.com/global.html?k=%E6%9D%9C%E9%82%A6%E7%BA%BF",
+     "gap": null
+    }
+   ],
+   "total_cny": 115.19
+  },
+  {
+   "n": 2,
+   "sec": "buy",
+   "kind": "buy_small",
+   "title": "买固定件、线和小件",
+   "fasteners": [
+    {
+     "spec": "M2.5×8 沉头自攻螺丝",
+     "qty": 4
+    },
+    {
+     "spec": "M2×5 盘头自攻螺丝",
+     "qty": 4
+    },
+    {
+     "spec": "M2.5×6 盘头自攻螺丝",
+     "qty": 1
+    },
+    {
+     "spec": "双面泡棉胶 约 60×3 毫米",
+     "qty": 2
+    },
+    {
+     "spec": "背胶硅胶脚垫 直径 8 厚 1.5",
+     "qty": 4
+    }
+   ],
+   "wire": [
+    {
+     "gauge": "26AWG",
+     "mm": 340,
+     "n": 6,
+     "colors": [
+      "红",
+      "黑"
+     ]
+    },
+    {
+     "gauge": "28AWG",
+     "mm": 600,
+     "n": 8,
+     "colors": [
+      "蓝",
+      "黄",
+      "橙",
+      "绿",
+      "白",
+      "紫"
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "what": "3.3 伏分线点 splice_3v3：一根进线、两根出线焊在一起，套热缩管",
+     "why": "主控只有一个 3V3 焊盘，一个焊盘只焊一根线；屏和传感器都要 3.3 伏，在线中间分出去。用辅料里的线和热缩管，不另花钱。"
+    },
+    {
+     "what": "地线分线点 splice_gnd：做法同上",
+     "why": "主控的地线焊盘只用一个，屏和传感器的地线在这里汇合。"
+    },
+    {
+     "what": "写着 W1 到 W14 的小标签（纸胶带写号绕在线头上）",
+     "why": "线只按编号认，不按颜色认；屏自带的排线颜色可能和表里不一样。"
+    },
+    {
+     "what": "（到货看情况）SDA、SCL 各一个 4.7 千欧上拉电阻到 3.3 伏",
+     "why": "I2C 线要上拉。DFRobot 资料页正文没写板上有没有上拉电阻，到货用万用表量 SDA 到 VCC 之间的电阻：量出几千到十几千欧就是有，不用加；量不出就加这两个电阻。"
+    }
+   ],
+   "gap": "设计里没有写固定件和耗材的价格和购买链接，按规格自己找"
+  },
+  {
+   "n": 3,
+   "sec": "buy",
+   "kind": "tools",
+   "title": "备齐工具",
+   "rows": [
+    {
+     "tool": "十字螺丝刀 PH1",
+     "why": [
+      "M2.5×8 沉头自攻螺丝（设计里没写槽型，按最常见的十字槽）",
+      "M2.5×6 盘头自攻螺丝（设计里没写槽型，按最常见的十字槽）"
+     ]
+    },
+    {
+     "tool": "十字螺丝刀 PH0",
+     "why": [
+      "M2×5 盘头自攻螺丝（设计里没写槽型，按最常见的十字槽）"
+     ]
+    },
+    {
+     "tool": "剪刀",
+     "why": [
+      "双面泡棉胶 约 60×3 毫米"
+     ]
+    },
+    {
+     "tool": "剥线钳",
+     "why": [
+      "散线要自己剪、剥、焊：26AWG、28AWG"
+     ]
+    },
+    {
+     "tool": "电烙铁",
+     "why": [
+      "散线要自己剪、剥、焊：26AWG、28AWG"
+     ]
+    },
+    {
+     "tool": "焊锡丝",
+     "why": [
+      "散线要自己剪、剥、焊：26AWG、28AWG"
+     ]
+    },
+    {
+     "tool": "3D 打印机（或者找打印店）",
+     "why": [
+      "5 个打印件"
+     ]
+    },
+    {
+     "tool": "尖嘴钳",
+     "why": [
+      "拆支撑：上壳"
+     ]
+    },
+    {
+     "tool": "游标卡尺",
+     "why": [
+      "到货先量尺寸"
+     ]
+    },
+    {
+     "tool": "万用表",
+     "why": [
+      "上电清单里要用它量（来自 bringup.md）"
+     ]
+    },
+    {
+     "tool": "电脑，装好 PlatformIO；一根能传数据的 USB 线",
+     "why": [
+      "烧程序、看自检结果"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "sec": "print",
+   "kind": "print_test",
+   "title": "先打试装件",
+   "rows": [
+    {
+     "file": "print_test_fit.stl",
+     "name": "试配件（第一盘先打它）",
+     "material": "PLA 任意色",
+     "orientation": "大平面朝下",
+     "support": false,
+     "minutes": 9,
+     "test_fit": true,
+     "gaps": []
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "sec": "print",
+   "kind": "print",
+   "title": "打印其余 4 个件",
+   "rows": [
+    {
+     "file": "print_shell.stl",
+     "name": "上壳",
+     "material": "PLA 暖白",
+     "orientation": "底面敞口朝下（和摆在桌上时一样）；斜坡顶面的里侧要从打印床长支撑",
+     "support": true,
+     "minutes": 63,
+     "test_fit": false,
+     "gaps": []
+    },
+    {
+     "file": "print_base.stl",
+     "name": "底板",
+     "material": "PLA 暖灰",
+     "orientation": "贴桌的面朝下",
+     "support": false,
+     "minutes": 20,
+     "test_fit": false,
+     "gaps": []
+    },
+    {
+     "file": "print_bezel.stl",
+     "name": "黑色屏框",
+     "material": "PLA 黑",
+     "orientation": "正面朝下",
+     "support": false,
+     "minutes": 4,
+     "test_fit": false,
+     "gaps": []
+    },
+    {
+     "file": "print_mcu_clip.stl",
+     "name": "主控压片",
+     "material": "PLA 暖灰",
+     "orientation": "大平面朝下",
+     "support": false,
+     "minutes": 2,
+     "test_fit": false,
+     "gaps": []
+    }
+   ],
+   "total_minutes": 89
+  },
+  {
+   "n": 6,
+   "sec": "measure",
+   "kind": "measure",
+   "title": "零件到货，先量再动手",
+   "rows": [
+    {
+     "what": "ESP32-C3 迷你开发板（主控，连 Wi-Fi）",
+     "assumed": "23.5 × 18 × ? 毫米",
+     "source": "datasheet"
+    },
+    {
+     "what": "2.0 寸 IPS 彩屏",
+     "assumed": "58 × 35 × ? 毫米",
+     "source": "datasheet"
+    },
+    {
+     "what": "温湿度传感器",
+     "assumed": "22 × 13.5 × ? 毫米",
+     "source": "listing"
+    }
+   ],
+   "notes": [
+    {
+     "what": "称一下整机重量",
+     "do": "上限 200 克。已知的部分是 29~52 克；还有 7 个零件没有登记重量，没有算进去：display、mcu、th_sensor、foot_fr、foot_fl、foot_br、foot_bl"
+    }
+   ],
+   "has_test_fit": true
+  },
+  {
+   "n": 7,
+   "sec": "bench",
+   "kind": "bench_wire",
+   "title": "不装壳，先在桌上把线松着接好",
+   "wires": [
+    {
+     "id": "W1",
+     "color": "红",
+     "from": "mcu.3V3",
+     "to": "splice_3v3.in",
+     "length_mm": 30,
+     "gauge": "26AWG",
+     "purpose": "主控 3.3 伏出口到 3.3 伏分线点"
+    },
+    {
+     "id": "W2",
+     "color": "红",
+     "from": "splice_3v3.out1",
+     "to": "display.VCC",
+     "length_mm": 80,
+     "gauge": "26AWG",
+     "purpose": "屏供电"
+    },
+    {
+     "id": "W3",
+     "color": "红",
+     "from": "splice_3v3.out2",
+     "to": "th_sensor.VCC",
+     "length_mm": 60,
+     "gauge": "26AWG",
+     "purpose": "传感器供电"
+    },
+    {
+     "id": "W4",
+     "color": "黑",
+     "from": "mcu.GND",
+     "to": "splice_gnd.in",
+     "length_mm": 30,
+     "gauge": "26AWG",
+     "purpose": "主控地线到地线分线点"
+    },
+    {
+     "id": "W5",
+     "color": "黑",
+     "from": "splice_gnd.out1",
+     "to": "display.GND",
+     "length_mm": 80,
+     "gauge": "26AWG",
+     "purpose": "屏地线"
+    },
+    {
+     "id": "W6",
+     "color": "黑",
+     "from": "splice_gnd.out2",
+     "to": "th_sensor.GND",
+     "length_mm": 60,
+     "gauge": "26AWG",
+     "purpose": "传感器地线"
+    },
+    {
+     "id": "W7",
+     "color": "蓝",
+     "from": "mcu.GP7",
+     "to": "display.DIN",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_MOSI 屏数据"
+    },
+    {
+     "id": "W8",
+     "color": "黄",
+     "from": "mcu.GP6",
+     "to": "display.CLK",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_SCK 屏时钟"
+    },
+    {
+     "id": "W9",
+     "color": "橙",
+     "from": "mcu.GP5",
+     "to": "display.CS",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_CS 屏片选"
+    },
+    {
+     "id": "W10",
+     "color": "绿",
+     "from": "mcu.GP4",
+     "to": "display.DC",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_DC 数据/命令"
+    },
+    {
+     "id": "W11",
+     "color": "白",
+     "from": "mcu.GP3",
+     "to": "display.RST",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_RST 屏复位"
+    },
+    {
+     "id": "W12",
+     "color": "紫",
+     "from": "mcu.GP1",
+     "to": "display.BL",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_BL 背光"
+    },
+    {
+     "id": "W13",
+     "color": "绿",
+     "from": "mcu.GP20",
+     "to": "th_sensor.SDA",
+     "length_mm": 60,
+     "gauge": "28AWG",
+     "purpose": "I2C_SDA 传感器数据"
+    },
+    {
+     "id": "W14",
+     "color": "黄",
+     "from": "mcu.GP21",
+     "to": "th_sensor.SCL",
+     "length_mm": 60,
+     "gauge": "28AWG",
+     "purpose": "I2C_SCL 传感器时钟"
+    }
+   ],
+   "supply": null
+  },
+  {
+   "n": 8,
+   "sec": "bench",
+   "kind": "flash",
+   "title": "烧程序",
+   "gap": null
+  },
+  {
+   "n": 9,
+   "sec": "bench",
+   "kind": "selftest",
+   "title": "跑自检，一项一项对",
+   "rows": [
+    {
+     "level": 1,
+     "name": "主控",
+     "how": "读芯片型号、存储大小、空闲内存，共 3 项",
+     "expect": "型号含 C3，存储至少 4MB，空闲内存至少 100KB"
+    },
+    {
+     "level": 1,
+     "name": "上次重启原因",
+     "how": "读芯片记下的上次重启原因",
+     "expect": "是正常上电或按键复位。如果是“电压掉下去重启”，说明整机全开时 USB 或板上稳压芯片撑不住"
+    },
+    {
+     "level": 1,
+     "name": "I2C 总线扫描",
+     "how": "把 0x08 到 0x77 的 112 个地址逐个问一遍，没找到就隔 0.3 秒再扫，最多 10 轮（刚上电的传感器头几秒可能不应答）",
+     "expect": "找到 0x38（温湿度传感器）。报告里写明扫了几轮、几个地址"
+    },
+    {
+     "level": 1,
+     "name": "温湿度连读",
+     "how": "连读 300 次（约 25 秒），每次检查校验码、是否还在忙、数值是否在室内合理范围（-10 到 60 度，湿度 0 到 100%）、相邻两次是否乱跳（温度差超 2 度或湿度差超 10 个百分点）",
+     "expect": "300 次全部正确、没有乱跳。查了 0 次算没过"
+    },
+    {
+     "level": 1,
+     "name": "Wi-Fi 收信",
+     "how": "扫一遍附近的无线网络",
+     "expect": "至少扫到 1 个网络（家里有 Wi-Fi 的前提下）。扫到 0 个算没过"
+    },
+    {
+     "level": 2,
+     "name": "屏 红绿蓝",
+     "how": "整屏依次显示红、绿、蓝各 1 秒，然后在串口里问你看到没有；一直等你回答，可输入 r 再看一遍",
+     "expect": "颜色对、没有花屏、没有缺块，你输入 y。颜色不对先查 W7、W8、W10"
+    },
+    {
+     "level": 2,
+     "name": "背光调光",
+     "how": "背光从暗到亮再到暗，慢慢变两遍，然后问你；一直等你回答，可输入 r 再看一遍",
+     "expect": "看得到平滑的明暗变化，你输入 y。只会全亮全灭说明这个脚不吃调光，夜里就没法调暗"
+    },
+    {
+     "level": 3,
+     "name": "整机全开",
+     "how": "屏全白、背光全亮，同时让 Wi-Fi 扫 3 遍、传感器不停地读",
+     "expect": "3 遍扫描都完成，传感器每次都读对，板子没有重启。如果这时重启，下次开机第 2 项会报“电压掉下去重启”"
+    },
+    {
+     "level": 3,
+     "name": "哈气测湿度",
+     "how": "让你对着传感器哈一口气，程序一直读，直到湿度涨够 5 个百分点；一直等，输入 s 可以放弃",
+     "expect": "几秒内湿度涨 5 个百分点以上"
+    }
+   ],
+   "gap": null
+  },
+  {
+   "n": 10,
+   "sec": "assemble",
+   "kind": "loose",
+   "title": "先看：这些线和固定件，设计里没写在哪一步装",
+   "wires": [],
+   "fasteners": [
+    {
+     "spec": "双面泡棉胶 约 60×3 毫米",
+     "qty": 2,
+     "into": "屏框背面贴进屏框槽",
+     "at": null,
+     "from": null,
+     "gaps": [
+      "设计里没有写这样东西在哪一步用"
+     ]
+    },
+    {
+     "spec": "背胶硅胶脚垫 直径 8 厚 1.5",
+     "qty": 4,
+     "into": "底板底面",
+     "at": null,
+     "from": null,
+     "gaps": [
+      "设计里没有写这样东西在哪一步用"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "底板",
+   "name": "print_base",
+   "printed": true,
+   "direction": [
+    "下面",
+    null
+   ],
+   "held_by": "放在桌上",
+   "note": "平放在桌上，止口朝上",
+   "fasteners": [],
+   "wires": [],
+   "pictures": [],
+   "part_image": null,
+   "gaps": []
+  },
+  {
+   "n": 12,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "主控板",
+   "name": "mcu",
+   "printed": false,
+   "direction": [
+    "上面",
+    null
+   ],
+   "held_by": "底板上的垫块、前挡、两侧挡，上面是压片，后面是上壳背墙",
+   "note": "放之前 14 根线全部焊好，屏和传感器都接上",
+   "fasteners": [],
+   "wires": [
+    {
+     "id": "W1",
+     "color": "红",
+     "from": "mcu.3V3",
+     "to": "splice_3v3.in",
+     "length_mm": 30,
+     "gauge": "26AWG",
+     "purpose": "主控 3.3 伏出口到 3.3 伏分线点"
+    },
+    {
+     "id": "W4",
+     "color": "黑",
+     "from": "mcu.GND",
+     "to": "splice_gnd.in",
+     "length_mm": 30,
+     "gauge": "26AWG",
+     "purpose": "主控地线到地线分线点"
+    }
+   ],
+   "pictures": [],
+   "part_image": "../02-plan/parts/mcu.jpg",
+   "gaps": []
+  },
+  {
+   "n": 13,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "主控板上的 USB-C 口",
+   "name": "mcu_usb",
+   "printed": false,
+   "direction": [
+    "上面",
+    null
+   ],
+   "held_by": "主控板的一部分",
+   "note": "焊在主控板上",
+   "fasteners": [],
+   "wires": [],
+   "pictures": [],
+   "part_image": "../02-plan/parts/mcu.jpg",
+   "gaps": []
+  },
+  {
+   "n": 14,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "主控压片",
+   "name": "print_mcu_clip",
+   "printed": true,
+   "direction": [
+    "上面",
+    null
+   ],
+   "held_by": "一颗 M2.5×6 自攻螺丝",
+   "note": "拧上以后主控板不再晃",
+   "fasteners": [
+    {
+     "spec": "M2.5×6 盘头自攻螺丝",
+     "qty": 1,
+     "into": "塑料（底板的螺丝柱）",
+     "at": [
+      [
+       -14.0,
+       33.0,
+       10.1
+      ]
+     ],
+     "from": [
+      0,
+      0,
+      1
+     ],
+     "gaps": [],
+     "side": "上面"
+    }
+   ],
+   "wires": [],
+   "pictures": [],
+   "part_image": null,
+   "gaps": []
+  },
+  {
+   "n": 15,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "温湿度传感器",
+   "name": "th_sensor",
+   "printed": false,
+   "direction": [
+    "上面",
+    null
+   ],
+   "held_by": "底板上的卡槽和挡块，上面是上壳背墙上的挡片",
+   "note": "芯片一面朝背面通风槽",
+   "fasteners": [],
+   "wires": [
+    {
+     "id": "W3",
+     "color": "红",
+     "from": "splice_3v3.out2",
+     "to": "th_sensor.VCC",
+     "length_mm": 60,
+     "gauge": "26AWG",
+     "purpose": "传感器供电"
+    },
+    {
+     "id": "W6",
+     "color": "黑",
+     "from": "splice_gnd.out2",
+     "to": "th_sensor.GND",
+     "length_mm": 60,
+     "gauge": "26AWG",
+     "purpose": "传感器地线"
+    },
+    {
+     "id": "W13",
+     "color": "绿",
+     "from": "mcu.GP20",
+     "to": "th_sensor.SDA",
+     "length_mm": 60,
+     "gauge": "28AWG",
+     "purpose": "I2C_SDA 传感器数据"
+    },
+    {
+     "id": "W14",
+     "color": "黄",
+     "from": "mcu.GP21",
+     "to": "th_sensor.SCL",
+     "length_mm": 60,
+     "gauge": "28AWG",
+     "purpose": "I2C_SCL 传感器时钟"
+    }
+   ],
+   "pictures": [],
+   "part_image": "../02-plan/parts/th_sensor.jpg",
+   "gaps": []
+  },
+  {
+   "n": 16,
+   "sec": "assemble",
+   "kind": "stop",
+   "title": "停一下，先测再装",
+   "before": "上壳",
+   "note": "扣上以后主控和传感器封在里面；屏的线先从屏的开口穿出来",
+   "parts": [
+    "主控板",
+    "主控板上的 USB-C 口",
+    "温湿度传感器"
+   ],
+   "selftest": [
+    {
+     "level": 1,
+     "name": "主控",
+     "how": "读芯片型号、存储大小、空闲内存，共 3 项",
+     "expect": "型号含 C3，存储至少 4MB，空闲内存至少 100KB"
+    },
+    {
+     "level": 1,
+     "name": "上次重启原因",
+     "how": "读芯片记下的上次重启原因",
+     "expect": "是正常上电或按键复位。如果是“电压掉下去重启”，说明整机全开时 USB 或板上稳压芯片撑不住"
+    },
+    {
+     "level": 1,
+     "name": "I2C 总线扫描",
+     "how": "把 0x08 到 0x77 的 112 个地址逐个问一遍，没找到就隔 0.3 秒再扫，最多 10 轮（刚上电的传感器头几秒可能不应答）",
+     "expect": "找到 0x38（温湿度传感器）。报告里写明扫了几轮、几个地址"
+    },
+    {
+     "level": 1,
+     "name": "温湿度连读",
+     "how": "连读 300 次（约 25 秒），每次检查校验码、是否还在忙、数值是否在室内合理范围（-10 到 60 度，湿度 0 到 100%）、相邻两次是否乱跳（温度差超 2 度或湿度差超 10 个百分点）",
+     "expect": "300 次全部正确、没有乱跳。查了 0 次算没过"
+    },
+    {
+     "level": 1,
+     "name": "Wi-Fi 收信",
+     "how": "扫一遍附近的无线网络",
+     "expect": "至少扫到 1 个网络（家里有 Wi-Fi 的前提下）。扫到 0 个算没过"
+    },
+    {
+     "level": 2,
+     "name": "屏 红绿蓝",
+     "how": "整屏依次显示红、绿、蓝各 1 秒，然后在串口里问你看到没有；一直等你回答，可输入 r 再看一遍",
+     "expect": "颜色对、没有花屏、没有缺块，你输入 y。颜色不对先查 W7、W8、W10"
+    },
+    {
+     "level": 2,
+     "name": "背光调光",
+     "how": "背光从暗到亮再到暗，慢慢变两遍，然后问你；一直等你回答，可输入 r 再看一遍",
+     "expect": "看得到平滑的明暗变化，你输入 y。只会全亮全灭说明这个脚不吃调光，夜里就没法调暗"
+    },
+    {
+     "level": 3,
+     "name": "整机全开",
+     "how": "屏全白、背光全亮，同时让 Wi-Fi 扫 3 遍、传感器不停地读",
+     "expect": "3 遍扫描都完成，传感器每次都读对，板子没有重启。如果这时重启，下次开机第 2 项会报“电压掉下去重启”"
+    },
+    {
+     "level": 3,
+     "name": "哈气测湿度",
+     "how": "让你对着传感器哈一口气，程序一直读，直到湿度涨够 5 个百分点；一直等，输入 s 可以放弃",
+     "expect": "几秒内湿度涨 5 个百分点以上"
+    }
+   ],
+   "wires_now": [
+    {
+     "id": "W7",
+     "color": "蓝",
+     "from": "mcu.GP7",
+     "to": "display.DIN",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_MOSI 屏数据"
+    },
+    {
+     "id": "W8",
+     "color": "黄",
+     "from": "mcu.GP6",
+     "to": "display.CLK",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_SCK 屏时钟"
+    },
+    {
+     "id": "W9",
+     "color": "橙",
+     "from": "mcu.GP5",
+     "to": "display.CS",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_CS 屏片选"
+    },
+    {
+     "id": "W10",
+     "color": "绿",
+     "from": "mcu.GP4",
+     "to": "display.DC",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_DC 数据/命令"
+    },
+    {
+     "id": "W11",
+     "color": "白",
+     "from": "mcu.GP3",
+     "to": "display.RST",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_RST 屏复位"
+    },
+    {
+     "id": "W12",
+     "color": "紫",
+     "from": "mcu.GP1",
+     "to": "display.BL",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_BL 背光"
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "上壳",
+   "name": "print_shell",
+   "printed": true,
+   "direction": [
+    "上面",
+    null
+   ],
+   "held_by": "底面四颗 M2.5×8 沉头自攻螺丝",
+   "note": "扣上以后主控和传感器封在里面；屏的线先从屏的开口穿出来",
+   "fasteners": [
+    {
+     "spec": "M2.5×8 沉头自攻螺丝",
+     "qty": 4,
+     "into": "塑料（上壳的螺丝柱）",
+     "at": [
+      [
+       -32.5,
+       13.0,
+       1.5
+      ],
+      [
+       32.5,
+       13.0,
+       1.5
+      ],
+      [
+       -32.0,
+       50.0,
+       1.5
+      ],
+      [
+       32.0,
+       50.0,
+       1.5
+      ]
+     ],
+     "from": [
+      0,
+      0,
+      -1
+     ],
+     "gaps": [],
+     "side": "下面"
+    }
+   ],
+   "wires": [],
+   "pictures": [],
+   "part_image": null,
+   "gaps": []
+  },
+  {
+   "n": 18,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "屏背面的排线插座",
+   "name": "display_conn",
+   "printed": false,
+   "direction": [
+    "正面",
+    "上面"
+   ],
+   "held_by": "屏的一部分",
+   "note": "和屏是一体的，跟着屏一起从正面进去",
+   "fasteners": [],
+   "wires": [],
+   "pictures": [],
+   "part_image": "../02-plan/parts/display.jpg",
+   "gaps": []
+  },
+  {
+   "n": 19,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "2 寸彩屏",
+   "name": "display",
+   "printed": false,
+   "direction": [
+    "正面",
+    "上面"
+   ],
+   "held_by": "四颗 M2×5 自攻螺丝拧进上壳里的固定片",
+   "note": "从正面开口放进去，排线先插好",
+   "fasteners": [
+    {
+     "spec": "M2×5 盘头自攻螺丝",
+     "qty": 4,
+     "into": "塑料（上壳里屏的固定片）",
+     "at": [
+      [
+       -26.5,
+       9.09,
+       13.06
+      ],
+      [
+       -26.5,
+       20.33,
+       40.87
+      ],
+      [
+       26.5,
+       9.09,
+       13.06
+      ],
+      [
+       26.5,
+       20.33,
+       40.87
+      ]
+     ],
+     "from": [
+      0,
+      -0.9272,
+      0.3746
+     ],
+     "gaps": [],
+     "side": "正面"
+    }
+   ],
+   "wires": [
+    {
+     "id": "W2",
+     "color": "红",
+     "from": "splice_3v3.out1",
+     "to": "display.VCC",
+     "length_mm": 80,
+     "gauge": "26AWG",
+     "purpose": "屏供电"
+    },
+    {
+     "id": "W5",
+     "color": "黑",
+     "from": "splice_gnd.out1",
+     "to": "display.GND",
+     "length_mm": 80,
+     "gauge": "26AWG",
+     "purpose": "屏地线"
+    },
+    {
+     "id": "W7",
+     "color": "蓝",
+     "from": "mcu.GP7",
+     "to": "display.DIN",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_MOSI 屏数据"
+    },
+    {
+     "id": "W8",
+     "color": "黄",
+     "from": "mcu.GP6",
+     "to": "display.CLK",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_SCK 屏时钟"
+    },
+    {
+     "id": "W9",
+     "color": "橙",
+     "from": "mcu.GP5",
+     "to": "display.CS",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_CS 屏片选"
+    },
+    {
+     "id": "W10",
+     "color": "绿",
+     "from": "mcu.GP4",
+     "to": "display.DC",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_DC 数据/命令"
+    },
+    {
+     "id": "W11",
+     "color": "白",
+     "from": "mcu.GP3",
+     "to": "display.RST",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_RST 屏复位"
+    },
+    {
+     "id": "W12",
+     "color": "紫",
+     "from": "mcu.GP1",
+     "to": "display.BL",
+     "length_mm": 80,
+     "gauge": "28AWG",
+     "purpose": "LCD_BL 背光"
+    }
+   ],
+   "pictures": [],
+   "part_image": "../02-plan/parts/display.jpg",
+   "gaps": []
+  },
+  {
+   "n": 20,
+   "sec": "assemble",
+   "kind": "stop",
+   "title": "停一下，先测再装",
+   "before": "黑色屏框",
+   "note": "盖住屏的螺丝，正面只露屏",
+   "parts": [
+    "屏背面的排线插座",
+    "2 寸彩屏"
+   ],
+   "selftest": [
+    {
+     "level": 1,
+     "name": "主控",
+     "how": "读芯片型号、存储大小、空闲内存，共 3 项",
+     "expect": "型号含 C3，存储至少 4MB，空闲内存至少 100KB"
+    },
+    {
+     "level": 1,
+     "name": "上次重启原因",
+     "how": "读芯片记下的上次重启原因",
+     "expect": "是正常上电或按键复位。如果是“电压掉下去重启”，说明整机全开时 USB 或板上稳压芯片撑不住"
+    },
+    {
+     "level": 1,
+     "name": "I2C 总线扫描",
+     "how": "把 0x08 到 0x77 的 112 个地址逐个问一遍，没找到就隔 0.3 秒再扫，最多 10 轮（刚上电的传感器头几秒可能不应答）",
+     "expect": "找到 0x38（温湿度传感器）。报告里写明扫了几轮、几个地址"
+    },
+    {
+     "level": 1,
+     "name": "温湿度连读",
+     "how": "连读 300 次（约 25 秒），每次检查校验码、是否还在忙、数值是否在室内合理范围（-10 到 60 度，湿度 0 到 100%）、相邻两次是否乱跳（温度差超 2 度或湿度差超 10 个百分点）",
+     "expect": "300 次全部正确、没有乱跳。查了 0 次算没过"
+    },
+    {
+     "level": 1,
+     "name": "Wi-Fi 收信",
+     "how": "扫一遍附近的无线网络",
+     "expect": "至少扫到 1 个网络（家里有 Wi-Fi 的前提下）。扫到 0 个算没过"
+    },
+    {
+     "level": 2,
+     "name": "屏 红绿蓝",
+     "how": "整屏依次显示红、绿、蓝各 1 秒，然后在串口里问你看到没有；一直等你回答，可输入 r 再看一遍",
+     "expect": "颜色对、没有花屏、没有缺块，你输入 y。颜色不对先查 W7、W8、W10"
+    },
+    {
+     "level": 2,
+     "name": "背光调光",
+     "how": "背光从暗到亮再到暗，慢慢变两遍，然后问你；一直等你回答，可输入 r 再看一遍",
+     "expect": "看得到平滑的明暗变化，你输入 y。只会全亮全灭说明这个脚不吃调光，夜里就没法调暗"
+    },
+    {
+     "level": 3,
+     "name": "整机全开",
+     "how": "屏全白、背光全亮，同时让 Wi-Fi 扫 3 遍、传感器不停地读",
+     "expect": "3 遍扫描都完成，传感器每次都读对，板子没有重启。如果这时重启，下次开机第 2 项会报“电压掉下去重启”"
+    },
+    {
+     "level": 3,
+     "name": "哈气测湿度",
+     "how": "让你对着传感器哈一口气，程序一直读，直到湿度涨够 5 个百分点；一直等，输入 s 可以放弃",
+     "expect": "几秒内湿度涨 5 个百分点以上"
+    }
+   ],
+   "wires_now": []
+  },
+  {
+   "n": 21,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "黑色屏框",
+   "name": "print_bezel",
+   "printed": true,
+   "direction": [
+    "正面",
+    "上面"
+   ],
+   "held_by": "背面两条双面泡棉胶",
+   "note": "盖住屏的螺丝，正面只露屏",
+   "fasteners": [],
+   "wires": [],
+   "pictures": [],
+   "part_image": null,
+   "gaps": []
+  },
+  {
+   "n": 22,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "脚垫",
+   "name": "foot_fr",
+   "printed": false,
+   "direction": [
+    "下面",
+    null
+   ],
+   "held_by": "自带背胶",
+   "note": "最后贴",
+   "fasteners": [],
+   "wires": [],
+   "pictures": [],
+   "part_image": null,
+   "gaps": []
+  },
+  {
+   "n": 23,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "脚垫",
+   "name": "foot_fl",
+   "printed": false,
+   "direction": [
+    "下面",
+    null
+   ],
+   "held_by": "自带背胶",
+   "note": "最后贴",
+   "fasteners": [],
+   "wires": [],
+   "pictures": [],
+   "part_image": null,
+   "gaps": []
+  },
+  {
+   "n": 24,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "脚垫",
+   "name": "foot_br",
+   "printed": false,
+   "direction": [
+    "下面",
+    null
+   ],
+   "held_by": "自带背胶",
+   "note": "最后贴",
+   "fasteners": [],
+   "wires": [],
+   "pictures": [],
+   "part_image": null,
+   "gaps": []
+  },
+  {
+   "n": 25,
+   "sec": "assemble",
+   "kind": "place",
+   "title": "脚垫",
+   "name": "foot_bl",
+   "printed": false,
+   "direction": [
+    "下面",
+    null
+   ],
+   "held_by": "自带背胶",
+   "note": "最后贴",
+   "fasteners": [],
+   "wires": [],
+   "pictures": [],
+   "part_image": null,
+   "gaps": []
+  },
+  {
+   "n": 26,
+   "sec": "final",
+   "kind": "final_test",
+   "title": "装好以后，整机再跑一遍自检",
+   "selftest": [
+    {
+     "level": 1,
+     "name": "主控",
+     "how": "读芯片型号、存储大小、空闲内存，共 3 项",
+     "expect": "型号含 C3，存储至少 4MB，空闲内存至少 100KB"
+    },
+    {
+     "level": 1,
+     "name": "上次重启原因",
+     "how": "读芯片记下的上次重启原因",
+     "expect": "是正常上电或按键复位。如果是“电压掉下去重启”，说明整机全开时 USB 或板上稳压芯片撑不住"
+    },
+    {
+     "level": 1,
+     "name": "I2C 总线扫描",
+     "how": "把 0x08 到 0x77 的 112 个地址逐个问一遍，没找到就隔 0.3 秒再扫，最多 10 轮（刚上电的传感器头几秒可能不应答）",
+     "expect": "找到 0x38（温湿度传感器）。报告里写明扫了几轮、几个地址"
+    },
+    {
+     "level": 1,
+     "name": "温湿度连读",
+     "how": "连读 300 次（约 25 秒），每次检查校验码、是否还在忙、数值是否在室内合理范围（-10 到 60 度，湿度 0 到 100%）、相邻两次是否乱跳（温度差超 2 度或湿度差超 10 个百分点）",
+     "expect": "300 次全部正确、没有乱跳。查了 0 次算没过"
+    },
+    {
+     "level": 1,
+     "name": "Wi-Fi 收信",
+     "how": "扫一遍附近的无线网络",
+     "expect": "至少扫到 1 个网络（家里有 Wi-Fi 的前提下）。扫到 0 个算没过"
+    },
+    {
+     "level": 2,
+     "name": "屏 红绿蓝",
+     "how": "整屏依次显示红、绿、蓝各 1 秒，然后在串口里问你看到没有；一直等你回答，可输入 r 再看一遍",
+     "expect": "颜色对、没有花屏、没有缺块，你输入 y。颜色不对先查 W7、W8、W10"
+    },
+    {
+     "level": 2,
+     "name": "背光调光",
+     "how": "背光从暗到亮再到暗，慢慢变两遍，然后问你；一直等你回答，可输入 r 再看一遍",
+     "expect": "看得到平滑的明暗变化，你输入 y。只会全亮全灭说明这个脚不吃调光，夜里就没法调暗"
+    },
+    {
+     "level": 3,
+     "name": "整机全开",
+     "how": "屏全白、背光全亮，同时让 Wi-Fi 扫 3 遍、传感器不停地读",
+     "expect": "3 遍扫描都完成，传感器每次都读对，板子没有重启。如果这时重启，下次开机第 2 项会报“电压掉下去重启”"
+    },
+    {
+     "level": 3,
+     "name": "哈气测湿度",
+     "how": "让你对着传感器哈一口气，程序一直读，直到湿度涨够 5 个百分点；一直等，输入 s 可以放弃",
+     "expect": "几秒内湿度涨 5 个百分点以上"
+    }
+   ]
+  },
+  {
+   "n": 27,
+   "sec": "final",
+   "kind": "final_use",
+   "title": "在真实的地方用一用",
+   "rows": [
+    {
+     "what": "壳外桌面上跑一遍自检",
+     "do": "线焊好、还没装壳时插 USB 线跑自检程序。串口里能找到 0x38、温湿度连读 300 次全对、对传感器哈气湿度明显上升，就算传感器这一关过了。"
+    },
+    {
+     "what": "装好放到书桌上用一天",
+     "do": "装壳、写好正式程序后放在书桌平常的位置，坐在椅子上看时间、天气、温湿度能不能一眼看清，白天开灯和晚上各看一次。旁边放一个普通温度计，过一两个小时对比，温度差在 1 到 2 度以内算正常，偏高很多说明主控的热带到了传感器。"
+    },
+    {
+     "what": "电源带不带得动：有 5 个数不知道，要量了才知道",
+     "do": "负载 display 的平均电流不知道。怎么量：到货把屏单独接 3.3 伏，背光全亮、全屏白色，用万用表串在 VCC 线上读电流。 负载 th_sensor 的平均电流不知道。怎么量：到货把传感器单独接 3.3 伏，万用表打到毫安档串在 VCC 线上，程序每秒读一次时看最大读数。 负载 th_sensor 的峰值电流不知道。怎么量：到货把传感器单独接 3.3 伏，万用表打到毫安档串在 VCC 线上，程序每秒读一次时看最大读数。 转换器 ldo 最多能输出多少电流不知道（i_out_max_ma 是 null），带不带得动没法判断 线性稳压 ldo 的压差（dropout_v）不知道，输入电压够不够没法判断"
+    }
+   ]
+  },
+  {
+   "n": 28,
+   "sec": "final",
+   "kind": "fail",
+   "title": "哪一项不通过怎么办",
+   "gap": "设计里没有逐项写“这一项不通过先查什么”，下面只能给通用的办法"
+  }
+ ],
+ "gaps": [
+  {
+   "kind": "fastener_no_price",
+   "where": "fasteners",
+   "what": "设计里没有写固定件和耗材的价格和购买链接，按规格自己找"
+  },
+  {
+   "kind": "fastener_no_step",
+   "where": "双面泡棉胶 约 60×3 毫米",
+   "what": "设计里没有写这样东西在哪一步用"
+  },
+  {
+   "kind": "fastener_no_step",
+   "where": "背胶硅胶脚垫 直径 8 厚 1.5",
+   "what": "设计里没有写这样东西在哪一步用"
+  },
+  {
+   "kind": "no_step_pictures",
+   "where": "05-structure/steps",
+   "what": "没有每一步的图（组装演示没有渲染过）"
+  },
+  {
+   "kind": "selftest_no_fail_action",
+   "where": "06-firmware/selftest.json",
+   "what": "设计里没有逐项写“这一项不通过先查什么”，下面只能给通用的办法"
+  }
+ ],
+ "gap_counts": {
+  "fastener_no_step": 2,
+  "fastener_no_price": 1,
+  "no_step_pictures": 1,
+  "selftest_no_fail_action": 1
+ }
+}

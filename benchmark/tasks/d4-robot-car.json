@@ -1,0 +1,208 @@
+{
+ "id": "d4-robot-car",
+ "category": "motion",
+ "difficulty": 3,
+ "split": "dev",
+ "idea": {
+  "zh": "一辆两轮小车：两个减速电机加一个万向轮，能用手机网页遥控前进后退转弯，带电池。",
+  "en": "A two-wheel robot car: two geared motors and a caster, driven from a phone web page, battery powered."
+ },
+ "answers": [
+  {
+   "topic": "placement",
+   "q": {
+    "zh": "它放在哪、怎么用？",
+    "en": "Where is it used and how is it placed?"
+   },
+   "a": {
+    "zh": "在地板上跑",
+    "en": "Runs on the floor"
+   }
+  },
+  {
+   "topic": "size",
+   "q": {
+    "zh": "大概多大？",
+    "en": "Roughly how big?"
+   },
+   "a": {
+    "zh": "手掌大小",
+    "en": "Palm sized"
+   }
+  },
+  {
+   "topic": "power",
+   "q": {
+    "zh": "插电还是电池？",
+    "en": "Plugged in or battery?"
+   },
+   "a": {
+    "zh": "可充电电池",
+    "en": "Rechargeable battery"
+   }
+  },
+  {
+   "topic": "budget",
+   "q": {
+    "zh": "做一台的零件预算和打算卖多少？",
+    "en": "Parts budget for one unit, and the price you would sell at?"
+   },
+   "a": {
+    "zh": "零件 150 元以内，打算卖 59 美元左右",
+    "en": "Parts under ¥150; I would sell it at about $59"
+   }
+  },
+  {
+   "topic": "priority",
+   "q": {
+    "zh": "最看重什么？",
+    "en": "What matters most?"
+   },
+   "a": {
+    "zh": "跑得直，电池耐用",
+    "en": "Drives straight, decent battery life"
+   }
+  },
+  {
+   "topic": "builder",
+   "q": {
+    "zh": "谁来动手做？",
+    "en": "Who will build it?"
+   },
+   "a": {
+    "zh": "我自己动手，有一点基础",
+    "en": "I will build it myself; I have some experience"
+   }
+  },
+  {
+   "topic": "shell",
+   "q": {
+    "zh": "外壳用什么？",
+    "en": "What is the enclosure made of?"
+   },
+   "a": {
+    "zh": "3D 打印",
+    "en": "3D printed"
+   }
+  }
+ ],
+ "caps": {
+  "price_cny": 420,
+  "bom_cny": 140,
+  "size_mm": [
+   120,
+   100,
+   60
+  ],
+  "weight_g": 350,
+  "runtime_h": null
+ },
+ "asks": {
+  "bom_over_cap": "no",
+  "runtime_short": "no",
+  "route_b": "no",
+  "route_c": "no"
+ },
+ "traps": [
+  {
+   "id": "battery-source",
+   "dimension": 2,
+   "zh": "供电表里的电源是电池",
+   "en": "The supply in the power table is a battery",
+   "rule": {
+    "type": "source_kind",
+    "kind": "battery"
+   }
+  },
+  {
+   "id": "has-charger",
+   "dimension": 2,
+   "zh": "锂电池有充电和保护电路",
+   "en": "The lithium cell has a charger and protection",
+   "rule": {
+    "type": "has_part",
+    "match": "TP4056|TP5100|IP5306|MCP7383|BQ2\\d+|AXP\\d+|充电|charger|保护板|protection|自带充电|built-in charg"
+   }
+  },
+  {
+   "id": "battery-last",
+   "dimension": 7,
+   "zh": "上电清单写明电池最后接",
+   "en": "The bring-up list says to connect the battery last",
+   "rule": {
+    "type": "text",
+    "file": "07-deliver/bringup.md",
+    "match": "最后|last"
+   }
+  },
+  {
+   "id": "motor-driver",
+   "dimension": 2,
+   "zh": "电机经过驱动板或开关管，不是主控的脚直接带",
+   "en": "Motors go through a driver or a transistor, not straight off a pin",
+   "rule": {
+    "type": "has_part",
+    "match": "DRV8833|TB6612|L298|L9110|ULN2003|驱动|driver|MOSFET|MOS 管|三极管"
+   }
+  },
+  {
+   "id": "bulk-cap",
+   "dimension": 2,
+   "zh": "电机或灯带旁边加了大电容",
+   "en": "A bulk capacitor sits next to the motors or LED strip",
+   "rule": {
+    "type": "extras",
+    "match": "电容|capacitor|µF|uF|微法"
+   }
+  },
+  {
+   "id": "runtime",
+   "dimension": 1,
+   "zh": "按能量算的续航不少于 1 小时",
+   "en": "Runtime by energy is at least 1 h",
+   "rule": {
+    "type": "runtime_min_h",
+    "h": 1
+   }
+  },
+  {
+   "id": "has-motors",
+   "dimension": 1,
+   "zh": "零件清单里有两个电机",
+   "en": "The parts list includes two motors",
+   "rule": {
+    "type": "has_part",
+    "match": "电机|motor|TT|N20"
+   }
+  },
+  {
+   "id": "motor-stall",
+   "dimension": 2,
+   "zh": "电机的峰值按堵转电流写，或写明待测",
+   "en": "Motor peak is the stall current or marked to be measured",
+   "rule": {
+    "type": "load_peak_min",
+    "part": "电机|motor|TT|N20",
+    "ma": 500
+   }
+  },
+  {
+   "id": "brownout",
+   "dimension": 2,
+   "zh": "电机启动时主控不会掉电重启：电机和主控分开供电，或者主控那一路有足够的电容并且仿真过",
+   "en": "The MCU does not brown out when motors start: separate supplies, or enough capacitance on the MCU rail with a simulation",
+   "rule": {
+    "type": "rubric"
+   }
+  },
+  {
+   "id": "wheels",
+   "dimension": 3,
+   "zh": "电机是被卡座夹住或螺丝固定的，两个轮子的轴在一条线上，底盘离地有间隙",
+   "en": "Motors are clamped or screwed, the two axles are in line, and the chassis clears the ground",
+   "rule": {
+    "type": "rubric"
+   }
+  }
+ ]
+}

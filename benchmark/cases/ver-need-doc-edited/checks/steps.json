@@ -1,0 +1,28 @@
+{
+ "1": {
+  "passed": true,
+  "at": "2026-12-10 11:11:21",
+  "rules": 2,
+  "inputs": {
+   "brief.md": "2d711642b726b044"
+  },
+  "outputs": {
+   "01-need/need.json": "2091412fce65e4c2",
+   "01-need/lesson.md": "2d711642b726b044",
+   "01-need/need.md": "2d711642b726b044"
+  }
+ },
+ "2": {
+  "passed": true,
+  "at": "2026-12-10 11:11:21",
+  "rules": 2,
+  "inputs": {
+   "01-need/need.json": "2091412fce65e4c2"
+  },
+  "outputs": {
+   "02-plan/plan.json": "5a93eb2e4641a343",
+   "02-plan/lesson.md": "2d711642b726b044",
+   "02-plan/plan.md": "2d711642b726b044"
+  }
+ }
+}

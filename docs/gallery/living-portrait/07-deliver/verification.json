@@ -1,0 +1,123 @@
+{
+ "green": [
+  {
+   "what": "Must-have 1: Ornate old-master frame, deep moulded profile, about 300 mm tall and 240 mm wide, portrait, with a mat around a 7-inch screen.",
+   "how": "05-structure/_build_info.json: the frame model is 240 x 49.8 x 300 mm, portrait, with a gold slip and a 4-strip mat around the 7-inch board. checks/clash.json: 33 part pairs tested, 0 clashes. Checked on the 3D model only.",
+   "cat": "use"
+  },
+  {
+   "what": "Must-have 5a: Hangs on a single screw, powered by USB-C, cable hidden in a channel down the back.",
+   "how": "05-structure/structure.json and assembly_path.md: printed keyhole in the top rail, cable channel and notch in the bottom rail, USB-C 5 V adapter. 04-wiring/interface.json power: about 470 mA known average against a 3 A adapter. Checked on the model and on paper only. Whether the keyhole holds the real weight, and whether the board's USB-C plug fits behind the board, still need the real parts.",
+   "cat": "use"
+  },
+  {
+   "what": "Must-have 5b: The frame prints in pieces.",
+   "how": "checks/slice.json: all 15 printed pieces sliced for a 256 mm bed, about 15.9 hours in total, none tips over. checks/path.json: all 22 parts have a clear path in, 0 blocked. Four pieces need supports (two frame bottom pieces, two sensor holders), as listed in 05-structure/structure.json.",
+   "cat": "use"
+  },
+  {
+   "what": "Size: within 240 x 50 x 300 mm.",
+   "how": "05-structure/_build_info.json: the assembled model measures 240.0 x 49.8 x 300.0 mm, felt pads included. Checked on the model.",
+   "cat": "use"
+  },
+  {
+   "what": "Power: USB-C 5 V wall adapter, always plugged in, no battery.",
+   "how": "04-wiring/interface.json 'power': one 5 V 3 A adapter, no battery, battery socket left empty. The board needs about 450 mA (maker's figure). This is a paper calculation. Peak current is unknown and nothing was measured.",
+   "cat": "use"
+  },
+  {
+   "what": "Stance: hangs flat against the wall, upright, from a single screw.",
+   "how": "05-structure/structure.json: one printed keyhole at the top back, 4 felt pads on the back corners. Checked on the model. Whether the frame hangs straight depends on the real weight balance, which nobody has measured.",
+   "cat": "use"
+  },
+  {
+   "what": "All 22 parts fit together without touching where they should not",
+   "how": "Computed pair by pair on the 3D model, 33 pairs",
+   "cat": "fit"
+  },
+  {
+   "what": "Every part is a sound solid shape",
+   "how": "Each part checked for faces that cut through themselves",
+   "cat": "fit"
+  },
+  {
+   "what": "All 22 parts can be put in, in the stated order",
+   "how": "Each part moved in along its direction step by step, never blocked by parts already in place",
+   "cat": "fit"
+  },
+  {
+   "what": "Nothing rattles once assembled",
+   "how": "Each part nudged 1 mm in every direction meets something that holds it",
+   "cat": "fit"
+  },
+  {
+   "what": "All 15 printed parts slice cleanly, about 15.9 h of printing",
+   "how": "Each part actually sliced for a 256 mm bed",
+   "cat": "print"
+  },
+  {
+   "what": "Every printed part stands firmly while printing",
+   "how": "Bed contact area and height measured",
+   "cat": "print"
+  },
+  {
+   "what": "The firmware's decision logic passes all 10 tests",
+   "how": "Logic tests run on a computer",
+   "cat": "code"
+  }
+ ],
+ "yellow": [
+  {
+   "what": "Must-have 1 (look): dark wood finish and gilded edges.",
+   "how": "The look comes from paint on printed PLA (05-structure/assembly_path.md, Stage 1). No real print has been painted yet.",
+   "cat": "use",
+   "do": "Paint the test-fit piece first (primer, walnut, then gold on the edge) and check it in daylight before you paint the frame."
+  },
+  {
+   "what": "Print check: the long bottom frame piece has one wall 0.7 mm thick.",
+   "how": "checks/dfm.json: print_frame_bottom_long has a supported wall of 0.7 mm, under the 0.8 mm that a common 0.4 mm nozzle prints reliably. It also has one sharp knife edge. The other 14 pieces have no wall problems. The test-fit piece has one tight gap, which is there on purpose to test your printer's fit.",
+   "cat": "use",
+   "do": "Turn on thin-wall detection in your slicer and check this piece in the layer preview. If a wall is missing or broken, print this piece with a 0.25 or 0.3 mm nozzle."
+  },
+  {
+   "what": "Must-have 5c: The frame pieces join with no visible seam on the front.",
+   "how": "The design hides the seams with epoxy, filler and paint (05-structure/assembly_path.md, Stage 1). The mat (4 strips) and gold slip (2 halves) will likely show fine lines up close (05-structure/structure.json 'unverified').",
+   "cat": "use",
+   "do": "Fill each seam, sand, prime, and check it under a side light before the color coat. Repeat until you can't feel the line."
+  }
+ ],
+ "black": [
+  {
+   "what": "Test the bare board with a real clip",
+   "do": "Before you print the frame, load the full program on the bare board and play one of your own clips. Then upload a clip from an iPhone and an Android phone through the web page. Pass: the clip plays smoothly and the upload works with no app.",
+   "covers": [
+    "Must-have 2: Loops a near-still idle clip",
+    "Must-have 4: New clips are sent from a phone"
+   ],
+   "cat": "use"
+  },
+  {
+   "what": "Hang it and live with it for a day",
+   "do": "Weigh the finished frame on a kitchen scale, then hang it in its real spot. Walk up from 3 m in dark clothes, and turn off the lights at night. Pass: under 1200 g, it moves at about 1.5 m and not before, and the picture darkens then goes black in the dark.",
+   "covers": [
+    "Must-have 2: Loops a near-still idle clip",
+    "Must-have 3: The picture dims automatically",
+    "Weight: 1200 g or less."
+   ],
+   "cat": "use"
+  },
+  {
+   "what": "Price the full build",
+   "do": "Find real prices for the hub, cable, filament, paint, epoxy, filler, felt pads and foam tape, and add them to the parts list. Then add labor, box and shipping. Pass: you know the true cost and can set a retail price.",
+   "covers": [
+    "Retail price: 1296 CNY"
+   ],
+   "cat": "use"
+  }
+ ],
+ "counts": {
+  "green": 13,
+  "yellow": 3,
+  "black": 3
+ }
+}

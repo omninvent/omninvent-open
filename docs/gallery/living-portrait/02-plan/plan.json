@@ -1,0 +1,42 @@
+{
+  "similar": [
+    {"name": "Homture Magic Frame (10.1-inch)", "how": "A finished digital photo frame. You turn still photos into short moving clips with the maker's phone app, and a motion sensor starts the movement when someone is nearby. Photos go on through the app over Wi-Fi.", "price": "$139.99 launch price (seen on sale for $79.99)", "url": "https://www.androidcentral.com/accessories/smart-home/homture-magic-frame"},
+    {"name": "Generic 9-inch digital frame with motion sensor", "how": "A plain black digital frame that wakes its screen when someone walks by. No ornate frame, and no idle-then-move clip behavior.", "price": "$89.98 (Walmart listing)", "url": "https://www.walmart.com/c/kp/frame-motion"},
+    {"name": "Harry Potter Magic Photo and Video Printer", "how": "Prints photos that seem to move when you view them through its phone app. Not a frame and not a screen.", "price": "$149.99 (2018 article)", "url": "https://thenextweb.com/news/this-printer-lets-you-make-harry-potter-style-moving-pictures"},
+    {"name": "DIY Harry Potter Moving Portrait (Instructables)", "how": "An open, home-built project. The page body could not be read, so its parts and how it starts the video are unknown.", "price": "unknown (not stated in what could be read)", "url": "https://instructables.com/Moving-Portrait-Project"}
+  ],
+  "hard_part": {
+    "question": "How does a small board play smooth video on a 7-inch screen and switch to a new clip the moment someone walks up?",
+    "options": [
+      {"name": "A. All-in-one 7-inch ESP32-S3 screen board plays pre-converted clips from a microSD card", "pros": "One board with the screen already attached, 165 CNY. Starts in a few seconds. No operating system to corrupt if the plug is pulled. The same board runs the upload web page over Wi-Fi.", "cons": "It cannot play phone videos (MP4) directly. The upload page must convert each clip in the phone's browser into a simple picture-by-picture format, already turned to portrait. How smooth it looks on this board is not measured yet. It may look a bit choppy."},
+      {"name": "B. Small Linux computer plus a separate 7-inch screen", "pros": "Plays normal phone videos smoothly with no conversion. Lots of free video software.", "cons": "The two parts alone cost at least 367 CNY (Orange Pi Zero 2W from 129 CNY plus the cheapest 7-inch screen found, 238 CNY). That pushes the parts list well over the 432 CNY budget. The Raspberry Pi Zero 2 W is out of stock. Slower to start, runs warmer, and its memory card can get corrupted if power is cut."},
+      {"name": "C. Mostly a still photo with a short fade or blink when someone walks up", "pros": "Very easy on any board.", "cons": "The person in the picture does not really move. This misses the main promise of the product, so it is listed only for comparison."}
+    ],
+    "chosen": "A. All-in-one 7-inch ESP32-S3 screen board plays pre-converted clips from a microSD card"
+  },
+  "route": "A",
+  "route_reason": "The biggest part is the 7-inch screen board, 164 x 97 mm (non-touch version, from the maker's wiki). Turned upright it needs 97 mm of width and 164 mm of height. The frame is 240 mm wide and 300 mm tall, which leaves about 70 mm of moulding on each side and about 68 mm top and bottom. The two sensors are about 22 x 20 mm and 30 x 22 mm and tuck in behind the moulding. There is no battery. The board's thickness is not stated on the maker's page, so the 50 mm depth still has to be checked against the maker's drawing in the next step. A ready-made board fits, so no custom circuit board is needed.",
+  "parts": [
+    {"id": "screen_board", "name": "7-inch 800x480 screen with an ESP32-S3 Wi-Fi board built in (no touch)", "model": "Waveshare ESP32-S3-LCD-7 (8 MB PSRAM, microSD slot, USB-C 5 V, 450 mA stated)", "qty": 1, "price_cny": 165, "dims_mm": [164, 97, null], "dims_source": "datasheet", "url": "https://spotpear.cn/shop/ESP32-S3N8R8-7inch-LCD-Display-TouchScreen-800x480-LVGL-CAN-Sensor-RS485.html", "role": "Shows the portrait, stores and plays the clips, and serves the upload web page on home Wi-Fi. Size is from the maker's wiki (https://www.waveshare.net/wiki/ESP32-S3-Touch-LCD-7); thickness is not stated. The shop page shows one price, 165 CNY, for all versions on it, and the shop list says 165 to 235 CNY. We assume the non-touch version is the 165 CNY one."},
+    {"id": "distance_sensor", "name": "Laser distance sensor (up to 2 m)", "model": "DFRobot Gravity VL53L0X ToF laser distance sensor", "qty": 1, "price_cny": 99, "dims_mm": [22, 20, null], "dims_source": "library", "url": "https://www.dfrobot.com.cn/goods-1643.html", "role": "Measures how far away a person is, so the portrait moves only when someone is within about 1.5 m and right in front of it."},
+    {"id": "light_sensor", "name": "Ambient light sensor", "model": "DFRobot Gravity I2C VEML7700 ambient light sensor (SEN0228)", "qty": 1, "price_cny": 68, "dims_mm": [30, 22, null], "dims_source": "listing", "url": "https://www.dfrobot.com.cn/goods-1430.html", "role": "Tells the board when the room is dark so it can dim the screen. Shares the same two signal wires as the distance sensor."},
+    {"id": "sd_card", "name": "microSD card, 8 GB", "model": "SanDisk Micro SD 8GB Class10 (spotpear Micro-SD-Card-8GB-(SanDisk))", "qty": 1, "price_cny": 64, "dims_mm": [null, null, null], "dims_source": "unknown", "url": "https://spotpear.cn/index/product/detail/id/80.html", "role": "Holds the idle clip and the moving clips."},
+    {"id": "power_adapter", "name": "USB-C wall adapter, 5 V 3 A, US plug, with switch", "model": "spotpear PI4-Type-C-5V-3A-US (with switch)", "qty": 1, "price_cny": 16, "dims_mm": [null, null, null], "dims_source": "unknown", "url": "https://spotpear.cn/index/product/detail/id/77.html", "role": "Powers the frame from the wall. The board needs about 0.45 A, so 3 A is plenty. Cable length is not stated."},
+    {"id": "misc", "name": "Small parts (estimate)", "model": "Sensor cables with plugs, about 10 M3 screws and heat-set nuts to join the frame pieces, a keyhole hanger plate, cable clips", "qty": 1, "price_cny": 20, "dims_mm": [null, null, null], "dims_source": "unknown", "url": "https://www.dfrobot.com.cn/", "role": "Estimate, not a quoted price. Small readers and modules in the same shops sell for about 8 to 10 CNY each, so 20 CNY is a rough figure for these bits. Real prices not checked."}
+  ],
+  "bom_total_cny": 432,
+  "within_cap": true,
+  "over_cap_options": [
+    "Swap the VEML7700 light sensor (68 CNY) for the DFRobot DFR0026 analog light sensor (20 CNY, https://www.dfrobot.com.cn/goods-75.html). Saves 48 CNY. It needs a free analog input on the board, which is not confirmed yet.",
+    "Swap the laser distance sensor (99 CNY) for the DFRobot PIR motion sensor (25 CNY). Saves 74 CNY. But it notices people up to 7 m away, so the portrait would also move when someone just crosses the room. A narrow hood in the frame can cut this down, but not fully.",
+    "Buy a no-brand microSD card instead of the brand-shop card (64 CNY). Likely much cheaper, but no price was visible without logging in, so the saving is unknown."
+  ],
+  "verdict": "Can do, with conditions",
+  "conditions": [
+    "The listed parts add up to exactly the 432 CNY budget, with nothing left over. The printed frame plastic and the paint are not priced yet (no Chinese shop price could be read), so the real total will go over the budget unless one of the swaps above is made.",
+    "How smooth the video looks on the ESP32-S3 board is not measured. It must be tested early with a real clip. If it looks too choppy, the fallback is a small Linux computer plus a separate screen, which costs 367 CNY or more for those two parts alone.",
+    "The upload web page must convert phone videos into the board's simple format, and turn them to portrait, inside the phone's browser. Modern phone browsers can do this in principle, but it has not been tested for this product.",
+    "The laser sensor's 2 m range is for a white target in good conditions. Dark clothing may only be picked up closer than 1.5 m. Needs a test.",
+    "The board's thickness is not stated on the maker's page. The 50 mm frame depth must be checked against the maker's drawing."
+  ]
+}

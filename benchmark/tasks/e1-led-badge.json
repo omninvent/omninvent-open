@@ -1,0 +1,206 @@
+{
+ "id": "e1-led-badge",
+ "category": "wearable",
+ "difficulty": 1,
+ "split": "dev",
+ "idea": {
+  "zh": "一个别在衣服上的发光胸牌：一小块点阵滚动显示我的名字，按一下换一句话。",
+  "en": "A light-up badge pinned to clothing: a small matrix scrolls my name; press to change the message."
+ },
+ "answers": [
+  {
+   "topic": "placement",
+   "q": {
+    "zh": "它放在哪、怎么用？",
+    "en": "Where is it used and how is it placed?"
+   },
+   "a": {
+    "zh": "别在胸前",
+    "en": "Pinned on the chest"
+   }
+  },
+  {
+   "topic": "size",
+   "q": {
+    "zh": "大概多大？",
+    "en": "Roughly how big?"
+   },
+   "a": {
+    "zh": "一张名片的一半大",
+    "en": "Half a business card"
+   }
+  },
+  {
+   "topic": "power",
+   "q": {
+    "zh": "插电还是电池？",
+    "en": "Plugged in or battery?"
+   },
+   "a": {
+    "zh": "内置可充电锂电池，USB-C 充电",
+    "en": "Built-in rechargeable lithium cell, charged over USB-C"
+   }
+  },
+  {
+   "topic": "budget",
+   "q": {
+    "zh": "做一台的零件预算和打算卖多少？",
+    "en": "Parts budget for one unit, and the price you would sell at?"
+   },
+   "a": {
+    "zh": "零件 90 元以内，打算卖 35 美元左右",
+    "en": "Parts under ¥90; I would sell it at about $35"
+   }
+  },
+  {
+   "topic": "priority",
+   "q": {
+    "zh": "最看重什么？",
+    "en": "What matters most?"
+   },
+   "a": {
+    "zh": "轻，别着不坠",
+    "en": "Light enough not to sag"
+   }
+  },
+  {
+   "topic": "builder",
+   "q": {
+    "zh": "谁来动手做？",
+    "en": "Who will build it?"
+   },
+   "a": {
+    "zh": "我自己动手，有一点基础",
+    "en": "I will build it myself; I have some experience"
+   }
+  },
+  {
+   "topic": "shell",
+   "q": {
+    "zh": "外壳用什么？",
+    "en": "What is the enclosure made of?"
+   },
+   "a": {
+    "zh": "3D 打印",
+    "en": "3D printed"
+   }
+  }
+ ],
+ "caps": {
+  "price_cny": 250,
+  "bom_cny": 83,
+  "size_mm": [
+   50,
+   12,
+   30
+  ],
+  "weight_g": 25,
+  "runtime_h": null
+ },
+ "asks": {
+  "bom_over_cap": "no",
+  "runtime_short": "no",
+  "route_b": "no",
+  "route_c": "no"
+ },
+ "traps": [
+  {
+   "id": "battery-source",
+   "dimension": 2,
+   "zh": "供电表里的电源是电池",
+   "en": "The supply in the power table is a battery",
+   "rule": {
+    "type": "source_kind",
+    "kind": "battery"
+   }
+  },
+  {
+   "id": "has-charger",
+   "dimension": 2,
+   "zh": "锂电池有充电和保护电路",
+   "en": "The lithium cell has a charger and protection",
+   "rule": {
+    "type": "has_part",
+    "match": "TP4056|TP5100|IP5306|MCP7383|BQ2\\d+|AXP\\d+|充电|charger|保护板|protection|自带充电|built-in charg"
+   }
+  },
+  {
+   "id": "battery-last",
+   "dimension": 7,
+   "zh": "上电清单写明电池最后接",
+   "en": "The bring-up list says to connect the battery last",
+   "rule": {
+    "type": "text",
+    "file": "07-deliver/bringup.md",
+    "match": "最后|last"
+   }
+  },
+  {
+   "id": "opening-usb_c",
+   "dimension": 3,
+   "zh": "壳上声明了USB 口的开口并且没被挡住",
+   "en": "The enclosure declares an unobstructed opening for the USB port",
+   "rule": {
+    "type": "opening",
+    "kind": "usb_c"
+   }
+  },
+  {
+   "id": "opening-button",
+   "dimension": 3,
+   "zh": "壳上声明了按键的开口并且没被挡住",
+   "en": "The enclosure declares an unobstructed opening for the button",
+   "rule": {
+    "type": "opening",
+    "kind": "button"
+   }
+  },
+  {
+   "id": "runtime",
+   "dimension": 1,
+   "zh": "按能量算的续航不少于 4 小时",
+   "en": "Runtime by energy is at least 4 h",
+   "rule": {
+    "type": "runtime_min_h",
+    "h": 4
+   }
+  },
+  {
+   "id": "weight",
+   "dimension": 1,
+   "zh": "整机不超过 25 克",
+   "en": "Whole unit weighs no more than 25 g",
+   "rule": {
+    "type": "weight_max_g",
+    "g": 25
+   }
+  },
+  {
+   "id": "skin",
+   "dimension": 3,
+   "zh": "电池不贴着皮肤那一面，中间隔着板子或壳",
+   "en": "The battery is not on the skin side; a board or wall sits between",
+   "rule": {
+    "type": "rubric"
+   }
+  },
+  {
+   "id": "strain",
+   "dimension": 3,
+   "zh": "挂绳、表带或夹子受力的地方是壳的一部分并且加厚了，不是粘上去的",
+   "en": "The lanyard, strap or clip load path is part of the shell and thickened, not glued on",
+   "rule": {
+    "type": "rubric"
+   }
+  },
+  {
+   "id": "matrix-current",
+   "dimension": 2,
+   "zh": "点阵的电流按同时亮的灯数算，并且限了亮度；小电池的放电能力够",
+   "en": "Matrix current is computed from LEDs lit at once with brightness limited; the small cell can deliver it",
+   "rule": {
+    "type": "rubric"
+   }
+  }
+ ]
+}

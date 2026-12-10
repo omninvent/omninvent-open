@@ -1,0 +1,14 @@
+{
+ "n_solids": 13,
+ "pairs_tested": 16,
+ "clashes": [],
+ "broken": [],
+ "seconds": 1.1,
+ "_meta": {
+  "inputs": {
+   "05-structure/assembly.step": "a4f3d4eb69fa9326"
+  },
+  "rules": 2,
+  "at": "2026-12-09 22:04:12"
+ }
+}

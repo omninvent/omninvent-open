@@ -1,0 +1,757 @@
+{
+ "size_mm": [
+  90.0,
+  78.0,
+  145.8
+ ],
+ "size_note": "不算电源线。电源线从背面伸出，包括线头的外包围是 90×87×145.8。",
+ "front": [
+  0,
+  -1,
+  0
+ ],
+ "screen_area_mm": [
+  27.97,
+  32.63
+ ],
+ "printed_parts": [
+  {
+   "file": "print_base_shell.stl",
+   "name": "print_base_shell",
+   "title": "底座上壳",
+   "material": "PLA",
+   "support": false,
+   "orientation": "顶面朝下（倒扣）",
+   "volume_cm3": 34.2
+  },
+  {
+   "file": "print_base_bottom.stl",
+   "name": "print_base_bottom",
+   "title": "底座底板",
+   "material": "PLA",
+   "support": false,
+   "orientation": "底面朝下",
+   "volume_cm3": 12.5
+  },
+  {
+   "file": "print_body_bottom.stl",
+   "name": "print_body_bottom",
+   "title": "身体下壳",
+   "material": "PLA",
+   "support": false,
+   "orientation": "底面朝下，开口朝上",
+   "volume_cm3": 19.7
+  },
+  {
+   "file": "print_body_top.stl",
+   "name": "print_body_top",
+   "title": "身体上壳",
+   "material": "PLA",
+   "support": false,
+   "orientation": "顶面朝下，开口朝上",
+   "volume_cm3": 10.1
+  },
+  {
+   "file": "print_neck.stl",
+   "name": "print_neck",
+   "title": "脖子（带点头立板）",
+   "material": "PLA",
+   "support": false,
+   "orientation": "脖子底面朝下，立板朝上",
+   "volume_cm3": 3.1
+  },
+  {
+   "file": "print_head_front.stl",
+   "name": "print_head_front",
+   "title": "头前壳",
+   "material": "PLA",
+   "support": true,
+   "orientation": "脸朝下趴着",
+   "volume_cm3": 20.0,
+   "support_note": "只在两个麦克风导轨的前端下面各长一小块支撑，从头前壳后面的开口用尖嘴钳掰掉"
+  },
+  {
+   "file": "print_head_back.stl",
+   "name": "print_head_back",
+   "title": "头后壳",
+   "material": "PLA",
+   "support": false,
+   "orientation": "背面朝下",
+   "volume_cm3": 13.8
+  },
+  {
+   "file": "print_face_panel.stl",
+   "name": "print_face_panel",
+   "title": "黑色脸面板",
+   "material": "PLA",
+   "support": false,
+   "orientation": "正面朝下",
+   "volume_cm3": 2.2
+  },
+  {
+   "file": "print_fin_L.stl",
+   "name": "print_fin_L",
+   "title": "左鳍",
+   "material": "PLA",
+   "support": false,
+   "orientation": "外侧面朝下",
+   "volume_cm3": 2.7
+  },
+  {
+   "file": "print_fin_R.stl",
+   "name": "print_fin_R",
+   "title": "右鳍（和左鳍同一个文件形状）",
+   "material": "PLA",
+   "support": false,
+   "orientation": "外侧面朝下",
+   "volume_cm3": 2.7
+  },
+  {
+   "file": "print_test_fit.stl",
+   "name": "print_test_fit",
+   "title": "配合试件（第一盘先打）",
+   "material": "PLA",
+   "support": false,
+   "orientation": "底板朝下"
+  }
+ ],
+ "fasteners": [
+  {
+   "spec": "M3 热熔铜螺母（外径约 4.5，长 5）",
+   "qty": 4,
+   "at": [
+    [
+     32.7,
+     -20.0,
+     4.5
+    ],
+    [
+     -32.7,
+     -20.0,
+     4.5
+    ],
+    [
+     37.2,
+     12.0,
+     4.5
+    ],
+    [
+     -37.2,
+     12.0,
+     4.5
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "after": "print_base_shell",
+   "note": "第 0 步在桌上先用烙铁压进底座上壳的 4 根柱子"
+  },
+  {
+   "spec": "M2 热熔铜螺母（外径约 3.2，长 3）",
+   "qty": 2,
+   "at": [
+    [
+     12,
+     22.0,
+     70.5
+    ],
+    [
+     -12,
+     22.0,
+     70.5
+    ]
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "after": "print_body_bottom",
+   "note": "第 0 步先压进身体下壳背面两根柱子"
+  },
+  {
+   "spec": "M2 热熔铜螺母（外径约 3.2，长 3）",
+   "qty": 2,
+   "at": [
+    [
+     -6.0,
+     1.0,
+     81.8
+    ],
+    [
+     -6.0,
+     13.0,
+     81.8
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "after": "print_neck",
+   "note": "第 0 步先压进脖子底面"
+  },
+  {
+   "spec": "M2 热熔铜螺母（外径约 3.2，长 3）",
+   "qty": 4,
+   "at": [
+    [
+     22.0,
+     9.0,
+     93.89128788536428
+    ],
+    [
+     -22.0,
+     9.0,
+     93.89128788536428
+    ],
+    [
+     21.0,
+     9.0,
+     140.11370849898478
+    ],
+    [
+     -21.0,
+     9.0,
+     140.11370849898478
+    ]
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "after": "print_head_front",
+   "note": "第 0 步先压进头前壳的 4 根柱子（从分缝面压入）"
+  },
+  {
+   "spec": "M2×8 自攻螺丝 圆头（拧进塑料柱）",
+   "qty": 2,
+   "at": [
+    [
+     -8.6,
+     0,
+     29.1
+    ],
+    [
+     19.2,
+     0,
+     29.1
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "after": "sg90_pan",
+   "note": "转头舵机的两只耳朵，拧进底座顶上的两根柱"
+  },
+  {
+   "spec": "M2×8 自攻螺丝 圆头（舵机中心螺丝，拧进输出轴）",
+   "qty": 1,
+   "at": [
+    [
+     0,
+     0,
+     46.199999999999996
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "after": "print_body_bottom",
+   "note": "穿过身体下壳底的座子和舵盘，拧进转头舵机输出轴"
+  },
+  {
+   "spec": "M2×6 圆头机螺丝（拧进铜螺母）",
+   "qty": 2,
+   "at": [
+    [
+     12,
+     24.0,
+     70.5
+    ],
+    [
+     -12,
+     24.0,
+     70.5
+    ]
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "after": "print_body_top",
+   "note": "身体背面，上壳拧到下壳的铜螺母上"
+  },
+  {
+   "spec": "M2×5 圆头机螺丝（拧进铜螺母）",
+   "qty": 2,
+   "at": [
+    [
+     -6.0,
+     1.0,
+     79.8
+    ],
+    [
+     -6.0,
+     13.0,
+     79.8
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "after": "print_neck",
+   "note": "从身体上壳里面往上拧进脖子；要在上壳装上身体之前、在桌上先拧好"
+  },
+  {
+   "spec": "M2×8 自攻螺丝 圆头（舵机中心螺丝）",
+   "qty": 2,
+   "at": [
+    [
+     37.0,
+     -7.0,
+     67.0
+    ],
+    [
+     -37.0,
+     7.0,
+     67.0
+    ]
+   ],
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "after": "print_fin_L",
+   "note": "左右鳍各一颗，从鳍外侧拧进舵机输出轴（右鳍那颗从 -X 方向拧）"
+  },
+  {
+   "spec": "M2×8 自攻螺丝 圆头（舵机中心螺丝）",
+   "qty": 1,
+   "at": [
+    [
+     8.5,
+     9.0,
+     104.5
+    ]
+   ],
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "after": "sg90_tilt",
+   "note": "从脖子立板左侧拧进点头舵机输出轴"
+  },
+  {
+   "spec": "M2×6 自攻螺丝 圆头（拧进塑料柱）",
+   "qty": 4,
+   "at": [
+    [
+     -25.0,
+     -26.0,
+     10.6
+    ],
+    [
+     -9.0,
+     -26.0,
+     10.6
+    ],
+    [
+     -25.0,
+     0.0,
+     10.6
+    ],
+    [
+     -9.0,
+     0.0,
+     10.6
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "after": "misc_base_board",
+   "note": "分电板四角拧在底板的柱子上（先在桌上拧好再装底板）"
+  },
+  {
+   "spec": "M2×16 圆头机螺丝（拧进铜螺母）",
+   "qty": 4,
+   "at": [
+    [
+     22.0,
+     21.0,
+     93.89128788536428
+    ],
+    [
+     -22.0,
+     21.0,
+     93.89128788536428
+    ],
+    [
+     21.0,
+     21.0,
+     140.11370849898478
+    ],
+    [
+     -21.0,
+     21.0,
+     140.11370849898478
+    ]
+   ],
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "after": "print_head_back",
+   "note": "头背面 4 颗，把后壳拧到前壳"
+  },
+  {
+   "spec": "M3×8 沉头机螺丝（拧进铜螺母）",
+   "qty": 4,
+   "at": [
+    [
+     32.7,
+     -20.0,
+     2.0
+    ],
+    [
+     -32.7,
+     -20.0,
+     2.0
+    ],
+    [
+     37.2,
+     12.0,
+     2.0
+    ],
+    [
+     -37.2,
+     12.0,
+     2.0
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "after": "print_base_bottom",
+   "note": "底面 4 颗"
+  },
+  {
+   "spec": "双面泡棉胶 / 扎带 / 一点胶",
+   "qty": 1,
+   "note": "贴面板、分线板、麦克风，电源线内侧打扎带"
+  }
+ ],
+ "assembly_order": [
+  {
+   "name": "print_base_shell",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "底座倒扣在桌上，先压好铜螺母",
+   "held_by": "放在桌上"
+  },
+  {
+   "name": "sg90_pan",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "从底座下面塞进去，耳朵顶住两根柱",
+   "held_by": "两颗 M2×8 自攻螺丝"
+  },
+  {
+   "name": "sg90_pan_horn",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "舵盘套到输出轴上，臂朝左（+X）",
+   "held_by": "身体下壳压住，中心螺丝拧紧"
+  },
+  {
+   "name": "esp32_devkit_wroom32e_typec",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "开发板从下面推进两侧卡槽，USB 口对侧壁的孔",
+   "held_by": "两侧卡槽，底板挡住下面"
+  },
+  {
+   "name": "typec_power_cable",
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "note": "电源线从背面孔穿进来，里面打扎带",
+   "held_by": "孔内侧扎带防拉出"
+  },
+  {
+   "name": "print_body_bottom",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "身体下壳放到舵盘上，拧中心螺丝；之后转头舵机的中心螺丝只能从身体里面拧",
+   "held_by": "一颗 M2×8 中心螺丝"
+  },
+  {
+   "name": "sg90_fin_L",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "左鳍舵机竖着放进左边托槽，轴朝外",
+   "held_by": "下壳托槽 + 上壳压块夹住耳朵"
+  },
+  {
+   "name": "sg90_fin_R",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "右鳍舵机放进右边托槽，轴朝外",
+   "held_by": "下壳托槽 + 上壳压块夹住耳朵"
+  },
+  {
+   "name": "print_body_top",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "上壳（已在桌上拧好脖子）盖下来；之后摆鳍舵机和身体里的线被封住",
+   "held_by": "背面两颗 M2×6"
+  },
+  {
+   "name": "print_neck",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "脖子和上壳是在桌上先拧好的一组",
+   "held_by": "两颗 M2×5 从上壳里面拧"
+  },
+  {
+   "name": "sg90_fin_L_horn",
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "note": "左鳍舵盘套到轴上，臂朝下",
+   "held_by": "鳍压住，中心螺丝拧紧"
+  },
+  {
+   "name": "print_fin_L",
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "note": "左鳍扣在舵盘上",
+   "held_by": "一颗 M2×8 中心螺丝"
+  },
+  {
+   "name": "sg90_fin_R_horn",
+   "from": [
+    -1,
+    0,
+    0
+   ],
+   "note": "右鳍舵盘套到轴上，臂朝下",
+   "held_by": "鳍压住，中心螺丝拧紧"
+  },
+  {
+   "name": "print_fin_R",
+   "from": [
+    -1,
+    0,
+    0
+   ],
+   "note": "右鳍扣在舵盘上",
+   "held_by": "一颗 M2×8 中心螺丝"
+  },
+  {
+   "name": "sg90_tilt_horn",
+   "from": [
+    -1,
+    0,
+    0
+   ],
+   "note": "点头舵盘放进立板右侧的槽，臂朝下",
+   "held_by": "舵机和中心螺丝夹住"
+  },
+  {
+   "name": "sg90_tilt",
+   "from": [
+    -1,
+    0,
+    0
+   ],
+   "note": "点头舵机从右往左把轴插进舵盘，再从立板左侧拧中心螺丝",
+   "held_by": "中心螺丝 + 头前后壳的耳朵槽"
+  },
+  {
+   "name": "print_head_front",
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "note": "头前壳从前面套上来，耳朵槽卡住点头舵机前半",
+   "held_by": "头背面 4 颗 M2×16"
+  },
+  {
+   "name": "i2s_mic_msm261_L",
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "note": "左麦克风从后面推进左内壁导轨，咪头朝外",
+   "held_by": "导轨 + 一点胶"
+  },
+  {
+   "name": "i2s_mic_msm261_R",
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "note": "右麦克风推进右内壁导轨",
+   "held_by": "导轨 + 一点胶"
+  },
+  {
+   "name": "print_head_back",
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "note": "头后壳从后面合上；之后头里的线和麦克风被封住",
+   "held_by": "头背面 4 颗 M2×16"
+  },
+  {
+   "name": "misc_head_board",
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "note": "分线板从脸的开口放进去，贴在屏幕位置后面",
+   "held_by": "一小块双面胶贴在屏幕插座背面"
+  },
+  {
+   "name": "lcd_169_st7789v2",
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "note": "屏幕从脸的开口放进去，插好排线",
+   "held_by": "面板背后的定位框 + 后面的分线板顶住"
+  },
+  {
+   "name": "print_face_panel",
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "note": "黑色面板最后贴上，定位框套住屏幕",
+   "held_by": "台阶上贴双面胶"
+  },
+  {
+   "name": "misc_base_board",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "分电板先在桌上拧到底板上，接好线后一起装",
+   "held_by": "四颗 M2×6 自攻螺丝"
+  },
+  {
+   "name": "print_base_bottom",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "底板从下面合上；之后底座里所有东西被封住",
+   "held_by": "四颗 M3×8 沉头螺丝"
+  },
+  {
+   "name": "misc_foot_1",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "贴脚垫",
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "misc_foot_2",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "贴脚垫",
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "misc_foot_3",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "贴脚垫",
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "misc_foot_4",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "贴脚垫",
+   "held_by": "自带背胶"
+  }
+ ],
+ "printed_volume_cm3": 121.0
+}

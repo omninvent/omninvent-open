@@ -1,0 +1,47 @@
+{
+ "status": "pass",
+ "items": [
+  {
+   "kind": "display",
+   "part": "display",
+   "open_ratio": 1.0,
+   "needed": 1.0,
+   "ok": true,
+   "blocked_by": [],
+   "rays": 432
+  },
+  {
+   "kind": "usb_c",
+   "part": "mcu_usb",
+   "open_ratio": 1.0,
+   "needed": 1.0,
+   "ok": true,
+   "blocked_by": [],
+   "rays": 118
+  },
+  {
+   "kind": "sensor",
+   "part": "th_sensor",
+   "open_ratio": 1.0,
+   "needed": 0.0,
+   "ok": true,
+   "blocked_by": [],
+   "rays": 6
+  }
+ ],
+ "errors": [],
+ "missing": [],
+ "scope": "从零件的接口面、显示面往外，每隔约 1 毫米打一条直线，看有没有被别的零件挡住。USB 口按标准插头查：金属头 8.4×2.6 毫米、塑料柄最大 12.4×6.5 毫米。位置是设计里写的，买到的零件接口是不是在那里，没有查。",
+ "_meta": {
+  "inputs": {
+   "05-structure/assembly.step": "a4f3d4eb69fa9326",
+   "05-structure/structure.json": "6bd7f5ef25d7d9dc",
+   "05-structure/materials.json": "c0809b762aee9674",
+   "04-wiring/interface.json": "109a788b509a13e2",
+   "02-plan/plan.json": "4fe60f582e06c79c",
+   "01-need/need.json": "06c2f6f28e5a80d8"
+  },
+  "rules": 2,
+  "at": "2026-12-09 22:04:37"
+ }
+}

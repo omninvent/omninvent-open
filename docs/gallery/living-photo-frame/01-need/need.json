@@ -1,0 +1,30 @@
+{
+ "name": "Living Photo Frame",
+ "one_line": "An upright desk frame that plays short silent video loops of your family on a 4-inch color screen, wakes when someone walks by, and gets new clips from your phone over Wi-Fi with no app.",
+ "audience": "Families who want a moving-photo keepsake on a desk or shelf at home. Also a gift for grandparents.",
+ "must_haves": [
+  "4-inch color screen that plays short silent video loops smoothly, set inside a classic dark wood-look frame that stands upright with a slight backward lean on a built-in foot.",
+  "Send new clips from a phone over home Wi-Fi with no app: open a web page the frame hosts and upload.",
+  "Wakes up when someone walks by and turns the screen off when the room is empty.",
+  "Powered by a USB-C cable. No battery.",
+  "Stores at least a few dozen short clips on the frame itself, so it keeps playing without internet."
+ ],
+ "price_cap_cny": 639,
+ "bom_cap_cny": 213,
+ "size_limit_mm": [
+  150,
+  50,
+  130
+ ],
+ "weight_limit_g": 350,
+ "power": "USB-C, 5 V wall power, always plugged in. No battery. Should run from a common 5 V / 2 A phone charger.",
+ "out_of_scope": [
+  "Sound or speakers",
+  "Battery or cordless use",
+  "A phone app or cloud account",
+  "Touchscreen controls",
+  "Real wood frame (wood-look finish instead)",
+  "Long videos or full phone-quality video (clips are shrunk to fit the screen)"
+ ],
+ "size_axes": "width x depth x height: 150 mm wide, 50 mm deep (front to back, including the foot), 130 mm tall. The frame stands upright."
+}

@@ -1,0 +1,181 @@
+{
+  "similar": [
+    {
+      "name": "StackChan（M5Stack 与社区合作的开源桌面机器人）",
+      "how": "ESP32-S3 主控，2.0 寸彩屏当脸，2 个舵机做左右转和上下点头，带双麦克风和喇叭。外形 54×70×62mm，187 克。软件和外壳开源。没有手臂。",
+      "price": "英国 The Pi Hut 单机 £90.60",
+      "url": "https://thepihut.com/products/stackchan-kawaii-co-created-open-source-ai-desktop-robot"
+    },
+    {
+      "name": "EMO（Living.ai 桌面宠物机器人）",
+      "how": "带电池、会走动、有摄像头和语音，脸是小屏眼睛。功能比我们多很多，但不开源。",
+      "price": "约 279 美元起，带充电站约 369 美元（零售文章报价）",
+      "url": "https://keyirobot.com/blogs/buying-guide/emo-robot-faqs-in-2-minutes-price-subscription-age-fit-and-battery"
+    },
+    {
+      "name": "esp32_sound_direction（开源代码）",
+      "how": "一块 ESP32 加两个 I2S 麦克风，按声音到两边的先后算方向。作者提醒两个麦克风必须当一对立体声同步读，不能分开读。正是我们“转头看你”要用的做法。",
+      "price": "开源免费，零件只有主控和两个麦克风",
+      "url": "https://entron.github.io/posts/Sound-direction-detection-with-ESP32-and-two-microphones/"
+    },
+    {
+      "name": "Miguel 小鸟（学生作品）",
+      "how": "Arduino Nano ESP32 + 两个 INMP441 麦克风判断声音方向，一个舵机转头，叫名字会转过来。说明做法可行，但没查到完整开源代码。",
+      "price": "没有售价（课程作品）",
+      "url": "https://ocw.cs.pub.ro/courses/pm/prj2026/bianca.popa1106/stefan.alexe0308"
+    }
+  ],
+  "hard_part": {
+    "question": "听到说话，怎么知道声音从哪边来、再把头转过去？",
+    "options": [
+      {
+        "name": "两个数字麦克风比先后（推荐）",
+        "pros": "两个麦克风共 30 元，有开源代码参考；能分出左边、正前、右边的大致角度。",
+        "cons": "只能分左右，分不清前后；精度要实测，估计是粗略几档；舵机转动时自己有噪音，只能头停下时听。两个麦克风要隔开几厘米，头里要留位置。",
+        "url": "https://www.dfrobot.com.cn/goods-2567.html",
+        "image": "https://ws.dfrobot.com.cn/FgVm2pQRBdh_u_eLLdKNBdn-3Pya?imageView2/1/w/486/h/486"
+      },
+      {
+        "name": "两三个简单声音传感器比谁更响",
+        "pros": "最简单，代码少。",
+        "cons": "很不准，只能粗分左/右，桌面回声一大就乱转；这类模块的国内价格这次没查，没有具体型号。",
+        "url": null,
+        "image": null
+      },
+      {
+        "name": "现成 4 麦克风阵列板（如 ReSpeaker XVF3800），板子自己算方向",
+        "pros": "方向最准，带降噪，能 360 度分方向。",
+        "cons": "国内价格没查到，英国店约 £48，单这一块就会把零件钱顶出上限；板子大，塞进小头里难。",
+        "url": "https://thepihut.com/products/respeaker-xmos-xvf3800-ai-powered-4-mic-array-for-clear-voice-even-in-noise",
+        "image": null
+      }
+    ],
+    "chosen": "两个数字麦克风比先后（推荐）"
+  },
+  "route": "A",
+  "route_reason": "开发板加模块就装得下。最大的几样：屏 31.5×39mm，舵机 22.8×12.2×28.5mm（4 个），开发板尺寸页面文字没写（这类板通常是一根手指长短，到货要量）。加起来远小于 100×100×150mm 的外形，不用画电路板。不带电池，走 USB 线供电。",
+  "parts": [
+    {
+      "id": "esp32_devkit_wroom32e_typec",
+      "name": "经典 ESP32 开发板（Type-C）",
+      "model": "ESP32-DEV-KIT-WROOM-32E-N4",
+      "qty": 1,
+      "price_cny": 38.9,
+      "dims_mm": [
+        null,
+        null,
+        null
+      ],
+      "dims_source": "unknown",
+      "url": "https://www.spotpear.cn/shop/ESP32-WROOM-ESP32-WROVER-4MB-16MB-Flash.html",
+      "image": "https://cdn.static.spotpear.cn/uploads/picture/product/esp32/ESP32-DEV-KIT-WROOM-32E-N4/ESP32-DEV-KIT-WROOM-32E-N4-01-CN.jpg",
+      "role": "大脑：画表情、读两个麦克风、算声音方向、控制 4 个舵机。商品页的尺寸只有图片、文字里没写，零件库里也是 unknown，到货要量。"
+    },
+    {
+      "id": "lcd_169_st7789v2",
+      "name": "1.69 寸圆角彩屏（脸）",
+      "model": "1.69inch LCD Module ST7789V2 240x280 IPS（斑梨/微雪同款）",
+      "qty": 1,
+      "price_cny": 49,
+      "dims_mm": [
+        31.5,
+        39.0,
+        null
+      ],
+      "dims_source": "datasheet",
+      "url": "https://spotpear.cn/index/product/detail/id/1283.html",
+      "image": "https://cdn.static.spotpear.cn/uploads/picture/product/lcd/lcd/1.69inch-lcd-module/1.69inch-lcd-module-01.jpg",
+      "role": "脸。四角是圆的（R5），显示区 27.97×32.63mm。长宽来自微雪资料页 waveshare.net/wiki/1.69inch_LCD_Module；厚度没写，到货要量。零件库里没有，价格是斑梨商品页标价。"
+    },
+    {
+      "id": "i2s_mic_msm261",
+      "name": "I2S 数字麦克风模块",
+      "model": "DFRobot I2S麦克风模块 (MSM261S4030H0)",
+      "qty": 2,
+      "price_cny": 15,
+      "dims_mm": [
+        14,
+        14,
+        null
+      ],
+      "dims_source": "library",
+      "url": "https://www.dfrobot.com.cn/goods-2567.html",
+      "image": "https://ws.dfrobot.com.cn/FgVm2pQRBdh_u_eLLdKNBdn-3Pya?imageView2/1/w/486/h/486",
+      "role": "耳朵。左右各一个。模块有左/右声道选择脚，两个接在同一组线上同时录，用来比声音先到哪边。供电不能超过 3.3V。"
+    },
+    {
+      "id": "sg90",
+      "name": "9 克小舵机",
+      "model": "SG90 舵机 180°",
+      "qty": 4,
+      "price_cny": 11.9,
+      "dims_mm": [
+        22.8,
+        12.2,
+        28.5
+      ],
+      "dims_source": "library",
+      "url": "https://www.spotpear.cn/shop/SG90-Micro-Servo-Metal-Gear-High-Torque-2kg-2.2kg-Rotate-180Angle.html",
+      "image": "https://cdn.static.spotpear.cn/uploads/picture/product/Robot-Car-Drone/Robot-Car/SG90-Servo/SG90-Servo-01.jpg",
+      "role": "4 个：头左右转、点头、左鳍、右鳍。"
+    },
+    {
+      "id": "typec_power_cable",
+      "name": "Type-C 公头转免焊端子电源线",
+      "model": "DFRobot FIT0993（30cm，5V2A）",
+      "qty": 1,
+      "price_cny": 19,
+      "dims_mm": [
+        null,
+        null,
+        null
+      ],
+      "dims_source": "unknown",
+      "url": "https://www.dfrobot.com.cn/goods-3919.html",
+      "image": "https://ws.dfrobot.com.cn/FpTMraU_-e4n-RxvqyJy68c_5Pzn?imageView2/1/w/486/h/486",
+      "role": "总电源入口：插 USB-C 充电头，把 5V 直接分给舵机和开发板，舵机不从开发板上取电。是一根线，没有外形尺寸。商品页没写库存。"
+    },
+    {
+      "id": "misc",
+      "name": "辅料（估）",
+      "model": "杜邦线一包、M2/M3 螺丝一小盒、1000µF 电容 1 个、洞洞板 1 块、配重垫圈若干",
+      "qty": 1,
+      "price_cny": 25,
+      "dims_mm": [
+        null,
+        null,
+        null
+      ],
+      "dims_source": "unknown",
+      "url": "https://spotpear.cn/index/product/detail/id/1279.html",
+      "image": "https://cdn.static.spotpear.cn/uploads/picture/product/module/acc/1PIN-2.54-20cm/1PIN-2.54-20cm-01.jpg",
+      "role": "估算，没有逐项查价。依据：按 5 样、每样约 5 元估。配重垫圈放底座，转头时不晃。 链接是其中杜邦线的商品页（斑梨，2.54 间距 20 厘米双母头，每根 0.35 元，工作台查过在售）；螺丝、电容、洞洞板、垫圈没有逐项查价。"
+    },
+    {
+      "id": "shell_material",
+      "name": "外壳材料（估）",
+      "model": "PLA 打印耗材约 200 克 + 喷漆（底漆、哑光色漆、哑光清漆）",
+      "qty": 1,
+      "price_cny": 75,
+      "dims_mm": [
+        null,
+        null,
+        null
+      ],
+      "dims_source": "unknown",
+      "url": "https://item.jd.com/100209635553.html",
+      "image": null,
+      "role": "估算，没有逐项查价。依据：耗材按一卷 1 公斤约 70 元折算约 15 元；喷漆按 3 罐、每罐约 20 元估 60 元。已有喷漆可省下大半。 链接是一款 1.75 毫米、1 公斤白色 PLA 耗材的京东商品页（得力）；页面里的价格和图片工作台看不到，价格仍是估的，下单前请自己看一眼。喷漆没有找链接。"
+    }
+  ],
+  "bom_total_cny": 284.5,
+  "within_cap": true,
+  "over_cap_options": [],
+  "verdict": "有条件能做",
+  "conditions": [
+    "要用 5V、2A 以上的 USB-C 充电头供电（不算在零件钱里），4 个舵机同时动很吃电。",
+    "听声转头只能分左右大致方向，分不清前后；头要先停下来再听。",
+    "零件钱 284.5 元，离上限 309 元只剩 24.5 元；其中辅料和外壳材料共 100 元是估的，运费没算，实际可能超。",
+    "开发板尺寸、屏幕厚度没有文字资料，到货要量。"
+  ]
+}

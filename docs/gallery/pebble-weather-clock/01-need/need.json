@@ -1,0 +1,26 @@
+{
+  "name": "Pebble Weather Clock",
+  "one_line": "A palm-sized, pebble-shaped desk clock that shows the time and today's weather, and glows soft blue when rain is coming within the hour.",
+  "audience": "Home and office users in the US who want a calm, good-looking desk gadget. No setup skills needed beyond joining Wi-Fi from a phone.",
+  "must_haves": [
+    "Small color screen shows the time and today's weather (icon, temperature, high/low), readable from about 3 feet away.",
+    "Soft blue glow turns on when rain is likely in the next 60 minutes, and turns off when the chance passes.",
+    "Gets time and weather over home Wi-Fi by itself; set up once from a phone.",
+    "Smooth pebble shape about the size of a palm, with no sharp edges and no visible screws on top.",
+    "Powered by a USB-C cable only. No battery."
+  ],
+  "price_cap_cny": 432,
+  "bom_cap_cny": 144,
+  "size_limit_mm": [95, 75, 40],
+  "weight_limit_g": 200,
+  "power": "USB-C, 5 V from any phone charger or computer port. Wall power only, no battery. Should draw under 2.5 W so a basic 5 V / 1 A charger is enough.",
+  "out_of_scope": [
+    "Battery or running unplugged",
+    "Alarm, sound, or speaker",
+    "Touch screen or voice control",
+    "Phone app (setup uses a simple web page the clock opens on your phone)",
+    "Weather beyond today and the next hour (no multi-day forecast)",
+    "Waterproofing or outdoor use",
+    "Store-ready safety certification (FCC, UL) for this prototype"
+  ]
+}

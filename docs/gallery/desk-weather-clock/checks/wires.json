@@ -1,0 +1,141 @@
+{
+ "status": "pass",
+ "items": [
+  {
+   "id": "W1",
+   "from": "mcu",
+   "to": "mcu",
+   "length_mm": 30,
+   "status": "same_part"
+  },
+  {
+   "id": "W2",
+   "from": "mcu",
+   "to": "display",
+   "length_mm": 80,
+   "route": "inside",
+   "path_mm": 17.0,
+   "status": "ok"
+  },
+  {
+   "id": "W3",
+   "from": "mcu",
+   "to": "th_sensor",
+   "length_mm": 60,
+   "route": "inside",
+   "path_mm": 12.0,
+   "status": "ok"
+  },
+  {
+   "id": "W4",
+   "from": "mcu",
+   "to": "mcu",
+   "length_mm": 30,
+   "status": "same_part"
+  },
+  {
+   "id": "W5",
+   "from": "mcu",
+   "to": "display",
+   "length_mm": 80,
+   "route": "inside",
+   "path_mm": 17.0,
+   "status": "ok"
+  },
+  {
+   "id": "W6",
+   "from": "mcu",
+   "to": "th_sensor",
+   "length_mm": 60,
+   "route": "inside",
+   "path_mm": 12.0,
+   "status": "ok"
+  },
+  {
+   "id": "W7",
+   "from": "mcu",
+   "to": "display",
+   "length_mm": 80,
+   "route": "inside",
+   "path_mm": 17.0,
+   "status": "ok"
+  },
+  {
+   "id": "W8",
+   "from": "mcu",
+   "to": "display",
+   "length_mm": 80,
+   "route": "inside",
+   "path_mm": 17.0,
+   "status": "ok"
+  },
+  {
+   "id": "W9",
+   "from": "mcu",
+   "to": "display",
+   "length_mm": 80,
+   "route": "inside",
+   "path_mm": 17.0,
+   "status": "ok"
+  },
+  {
+   "id": "W10",
+   "from": "mcu",
+   "to": "display",
+   "length_mm": 80,
+   "route": "inside",
+   "path_mm": 17.0,
+   "status": "ok"
+  },
+  {
+   "id": "W11",
+   "from": "mcu",
+   "to": "display",
+   "length_mm": 80,
+   "route": "inside",
+   "path_mm": 17.0,
+   "status": "ok"
+  },
+  {
+   "id": "W12",
+   "from": "mcu",
+   "to": "display",
+   "length_mm": 80,
+   "route": "inside",
+   "path_mm": 17.0,
+   "status": "ok"
+  },
+  {
+   "id": "W13",
+   "from": "mcu",
+   "to": "th_sensor",
+   "length_mm": 60,
+   "route": "inside",
+   "path_mm": 12.0,
+   "status": "ok"
+  },
+  {
+   "id": "W14",
+   "from": "mcu",
+   "to": "th_sensor",
+   "length_mm": 60,
+   "route": "inside",
+   "path_mm": 12.0,
+   "status": "ok"
+  }
+ ],
+ "voxel_mm": 1.0,
+ "scope": "把模型切成边长 1.0 毫米的小方块，在壳里没被占的格子中，从一头的零件表面到另一头的零件表面找最短的路。路长是下限（斜着走按一步算，起点终点取零件表面而不是插座的位置），所以“线太短”是可靠的，“线够长”只是没发现问题。比两三格还窄的缝当作过不去。不查线的粗细、弯折半径、插头后面的空间。",
+ "_meta": {
+  "inputs": {
+   "05-structure/assembly.step": "a4f3d4eb69fa9326",
+   "05-structure/structure.json": "6bd7f5ef25d7d9dc",
+   "05-structure/materials.json": "c0809b762aee9674",
+   "04-wiring/interface.json": "109a788b509a13e2",
+   "02-plan/plan.json": "4fe60f582e06c79c",
+   "01-need/need.json": "06c2f6f28e5a80d8"
+  },
+  "rules": 2,
+  "at": "2026-12-09 22:04:37"
+ }
+}

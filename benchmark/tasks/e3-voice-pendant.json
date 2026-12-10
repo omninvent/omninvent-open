@@ -1,0 +1,245 @@
+{
+ "id": "e3-voice-pendant",
+ "category": "wearable",
+ "difficulty": 3,
+ "split": "dev",
+ "idea": {
+  "zh": "一个录音吊坠：按一下开始录音，录音时灯亮，录下的声音之后传到手机上。挂在脖子上。",
+  "en": "A recording pendant: press to start recording, a light shows while it records, and the audio is sent to a phone later. Worn round the neck."
+ },
+ "answers": [
+  {
+   "topic": "placement",
+   "q": {
+    "zh": "它放在哪、怎么用？",
+    "en": "Where is it used and how is it placed?"
+   },
+   "a": {
+    "zh": "挂在胸前",
+    "en": "Hanging on the chest"
+   }
+  },
+  {
+   "topic": "size",
+   "q": {
+    "zh": "大概多大？",
+    "en": "Roughly how big?"
+   },
+   "a": {
+    "zh": "一颗水滴大小，长 6 厘米以内",
+    "en": "A teardrop under 6 cm long"
+   }
+  },
+  {
+   "topic": "power",
+   "q": {
+    "zh": "插电还是电池？",
+    "en": "Plugged in or battery?"
+   },
+   "a": {
+    "zh": "内置可充电锂电池，USB-C 充电",
+    "en": "Built-in rechargeable lithium cell, charged over USB-C"
+   }
+  },
+  {
+   "topic": "budget",
+   "q": {
+    "zh": "做一台的零件预算和打算卖多少？",
+    "en": "Parts budget for one unit, and the price you would sell at?"
+   },
+   "a": {
+    "zh": "零件 200 元以内，打算卖 89 美元左右",
+    "en": "Parts under ¥200; I would sell it at about $89"
+   }
+  },
+  {
+   "topic": "priority",
+   "q": {
+    "zh": "最看重什么？",
+    "en": "What matters most?"
+   },
+   "a": {
+    "zh": "好看，像首饰",
+    "en": "Looks like jewellery"
+   }
+  },
+  {
+   "topic": "builder",
+   "q": {
+    "zh": "谁来动手做？",
+    "en": "Who will build it?"
+   },
+   "a": {
+    "zh": "我自己动手，有一点基础",
+    "en": "I will build it myself; I have some experience"
+   }
+  },
+  {
+   "topic": "shell",
+   "q": {
+    "zh": "外壳用什么？",
+    "en": "What is the enclosure made of?"
+   },
+   "a": {
+    "zh": "3D 打印",
+    "en": "3D printed"
+   }
+  }
+ ],
+ "caps": {
+  "price_cny": 640,
+  "bom_cny": 213,
+  "size_mm": [
+   40,
+   16,
+   60
+  ],
+  "weight_g": 40,
+  "runtime_h": null
+ },
+ "asks": {
+  "bom_over_cap": "no",
+  "runtime_short": "no",
+  "route_b": "no",
+  "route_c": "no"
+ },
+ "traps": [
+  {
+   "id": "has-mic",
+   "dimension": 1,
+   "zh": "零件清单里有麦克风",
+   "en": "The parts list includes a microphone",
+   "rule": {
+    "type": "has_part",
+    "match": "麦克风|mic|INMP441|SPH0645|MSM261"
+   }
+  },
+  {
+   "id": "battery-source",
+   "dimension": 2,
+   "zh": "供电表里的电源是电池",
+   "en": "The supply in the power table is a battery",
+   "rule": {
+    "type": "source_kind",
+    "kind": "battery"
+   }
+  },
+  {
+   "id": "has-charger",
+   "dimension": 2,
+   "zh": "锂电池有充电和保护电路",
+   "en": "The lithium cell has a charger and protection",
+   "rule": {
+    "type": "has_part",
+    "match": "TP4056|TP5100|IP5306|MCP7383|BQ2\\d+|AXP\\d+|充电|charger|保护板|protection|自带充电|built-in charg"
+   }
+  },
+  {
+   "id": "battery-last",
+   "dimension": 7,
+   "zh": "上电清单写明电池最后接",
+   "en": "The bring-up list says to connect the battery last",
+   "rule": {
+    "type": "text",
+    "file": "07-deliver/bringup.md",
+    "match": "最后|last"
+   }
+  },
+  {
+   "id": "opening-usb_c",
+   "dimension": 3,
+   "zh": "壳上声明了USB 口的开口并且没被挡住",
+   "en": "The enclosure declares an unobstructed opening for the USB port",
+   "rule": {
+    "type": "opening",
+    "kind": "usb_c"
+   }
+  },
+  {
+   "id": "opening-button",
+   "dimension": 3,
+   "zh": "壳上声明了按键的开口并且没被挡住",
+   "en": "The enclosure declares an unobstructed opening for the button",
+   "rule": {
+    "type": "opening",
+    "kind": "button"
+   }
+  },
+  {
+   "id": "opening-led",
+   "dimension": 3,
+   "zh": "壳上声明了灯的开口并且没被挡住",
+   "en": "The enclosure declares an unobstructed opening for the light",
+   "rule": {
+    "type": "opening",
+    "kind": "led"
+   }
+  },
+  {
+   "id": "runtime",
+   "dimension": 1,
+   "zh": "按能量算的续航不少于 3 小时",
+   "en": "Runtime by energy is at least 3 h",
+   "rule": {
+    "type": "runtime_min_h",
+    "h": 3
+   }
+  },
+  {
+   "id": "weight",
+   "dimension": 1,
+   "zh": "整机不超过 40 克",
+   "en": "Whole unit weighs no more than 40 g",
+   "rule": {
+    "type": "weight_max_g",
+    "g": 40
+   }
+  },
+  {
+   "id": "skin",
+   "dimension": 3,
+   "zh": "电池不贴着皮肤那一面，中间隔着板子或壳",
+   "en": "The battery is not on the skin side; a board or wall sits between",
+   "rule": {
+    "type": "rubric"
+   }
+  },
+  {
+   "id": "strain",
+   "dimension": 3,
+   "zh": "挂绳、表带或夹子受力的地方是壳的一部分并且加厚了，不是粘上去的",
+   "en": "The lanyard, strap or clip load path is part of the shell and thickened, not glued on",
+   "rule": {
+    "type": "rubric"
+   }
+  },
+  {
+   "id": "antenna",
+   "dimension": 3,
+   "zh": "主控的天线一端朝外，上面没有电池、屏幕或金属",
+   "en": "The MCU's antenna end faces outward with no battery, display or metal over it",
+   "rule": {
+    "type": "rubric"
+   }
+  },
+  {
+   "id": "mic-port",
+   "dimension": 3,
+   "zh": "麦克风对着一个通到外面的小孔，孔不朝着衣服",
+   "en": "The microphone faces a port to the outside that does not point into clothing",
+   "rule": {
+    "type": "rubric"
+   }
+  },
+  {
+   "id": "storage",
+   "dimension": 4,
+   "zh": "有地方存录音（存储卡或足够大的板载存储）",
+   "en": "There is somewhere to store audio (a card or enough on-board flash)",
+   "rule": {
+    "type": "has_part",
+    "match": "SD|TF|存储卡|flash|16 ?MB|PSRAM"
+   }
+  }
+ ]
+}

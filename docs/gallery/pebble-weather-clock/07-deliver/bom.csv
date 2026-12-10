@@ -1,0 +1,11 @@
+名称,型号,数量,单价,小计,链接
+Wi-Fi controller board with USB-C,Waveshare ESP32-C3-Zero (ESP32-C3FH4),1,19.19,19.19,https://www.waveshare.net/shop/ESP32-C3-Zero.htm
+1.54 inch color screen 240x240,Waveshare 1.54inch LCD Module (ST7789 IPS),1,49.49,49.49,https://www.waveshare.net/shop/1.54inch-LCD-Module.htm
+Ring of 12 color LEDs,DFRobot WS2812-12 RGB LED Ring (DFR0888-12),1,35.00,35.00,https://www.dfrobot.com.cn/goods-3470.html
+"Small parts: 26-28 AWG silicone wire, heat-shrink, 4x M2x16 + 2x M2x6 self-tapping screws, 1 mm foam tape","Mixed; estimate from step 2, not checked on a store page",1,10.00,10.00,https://so.szlcsc.com/global.html?k=M2%E8%9E%BA%E4%B8%9D
+Diode (drops LED ring power to about 4.2 V),1N4007,1,unknown,unknown,unknown
+Resistor on the LED data wire,330 ohm 1/4 W,1,unknown,unknown,unknown
+Capacitor at the LED ring power pads,"100 uF, 10 V electrolytic",1,unknown,unknown,unknown
+Printed top shell,print_top.stl in warm white PLA or PETG (17.1 cm3),1,unknown,unknown,unknown
+Printed base,print_base.stl in translucent white PETG or natural PLA (15.3 cm3),1,unknown,unknown,unknown
+Printed screen bracket,print_bracket.stl in any PLA or PETG (2.9 cm3),1,unknown,unknown,unknown

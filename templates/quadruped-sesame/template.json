@@ -1,0 +1,16 @@
+{
+  "id": "quadruped-sesame",
+  "title": "Walking mini quadruped",
+  "description": "A small four-legged robot with eight servos and a tiny screen for a face. Omninvent takes a proven open design and re-engineers it into your own device. The legs, the frame and the gait stay as they are. The head, the colours and the expressions are yours.",
+  "built_on": {
+    "name": "Sesame Robot",
+    "url": "https://github.com/dorianborian/sesame-robot",
+    "licence": "Apache-2.0",
+    "pinned": "commit dcd1b8e (2026-12-08)"
+  },
+  "you_can_change": "The top cover (ears, head shape), magnetic hats, colours and faces. You can also add new moves next to the existing ones.",
+  "kept_fixed": "The eight leg parts, the inner frame and the bottom cover. MG90S 180° servos. Ten pins. Every walking motion. Only the hand-wired version (Lolin S2 Mini) is covered.",
+  "change_with_care": "The battery, the buck converter, another brand of MG90S, extra sensors.\n\nWeight is the main limit. Keep the whole robot at or under 350 g and anything added on top at or under 60 g. Both figures are estimated from the servos' rated torque and have not been tried.",
+  "out_of_scope": "Changing leg length or joint positions, other servo types, scaling the body, the optional custom circuit board.",
+  "status": "spec ready"
+}

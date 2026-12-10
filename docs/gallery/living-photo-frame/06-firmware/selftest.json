@@ -1,0 +1,16 @@
+{
+ "items": [
+  {"name": "Main chip and flash", "how": "Reads the chip model and flash size.", "expect": "OK, ESP32-S3, flash 16 MB"},
+  {"name": "Video memory (PSRAM)", "how": "Checks the extra memory used to hold video frames.", "expect": "OK, 8 MB"},
+  {"name": "Screen helper chip", "how": "Calls the board's own helper chip on the I2C bus at address 0x24.", "expect": "OK, address 0x24 answered"},
+  {"name": "Clock chip", "how": "Calls the board's clock chip on the I2C bus at address 0x51.", "expect": "OK, address 0x51 answered"},
+  {"name": "Add-on input board", "how": "Reads the 8 inputs of the add-on board at address 0x20.", "expect": "OK, inputs read (a value like 0xFE or 0xFF)"},
+  {"name": "Motion sensor", "how": "Waits up to 10 seconds for motion on add-on input P0. Wave your hand in front of the frame.", "expect": "OK, saw motion. Give the sensor about a minute after power-up to settle."},
+  {"name": "Setup button", "how": "Waits up to 10 seconds for a press on add-on input P1. Press the button behind the brass cap.", "expect": "OK, press seen"},
+  {"name": "Wi-Fi radio", "how": "Scans for nearby Wi-Fi networks, up to 10 seconds.", "expect": "OK, at least 1 network found"}
+ ],
+ "not_checked": [
+  "Screen picture: the program does not draw on the screen yet. The screen's own pins are not in the wiring pin list, so results only show on the computer.",
+  "Memory card: which card-slot pin does what (clock, command, data) is not confirmed in the wiring step, so the card is not tested here."
+ ]
+}

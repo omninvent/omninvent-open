@@ -1,0 +1,25 @@
+{
+ "n_parts": 15,
+ "order": [
+  "print_bottom",
+  "aux_foot_front_left",
+  "aux_foot_front_right",
+  "aux_foot_rear_left",
+  "aux_foot_rear_right",
+  "esp32_c3_zero",
+  "speaker_8ohm_1w",
+  "aux_electronics",
+  "print_body",
+  "oled_13_sh1106",
+  "ec11_alps",
+  "print_plate",
+  "ws2812_ring12",
+  "print_cap",
+  "print_knob"
+ ],
+ "checks": 7,
+ "blocked": [],
+ "loose": [],
+ "errors": [],
+ "seconds": 13.9
+}

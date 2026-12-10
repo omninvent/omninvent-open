@@ -1,0 +1,1 @@
+{"rows": [{"requirement_id": "M1", "requirement": "会亮", "status": "unverified", "kind": "real"}, {"requirement_id": "M2", "requirement": "有个旋钮", "status": "unverified", "kind": "design"}, {"requirement_id": "M3", "requirement": "插 USB 用", "status": "ok", "checks": ["power_budget"], "evidence": "按所列电流在供给能力以内"}], "real_world": [{"title": "上电", "how": "插上看", "covers": ["会亮"]}]}

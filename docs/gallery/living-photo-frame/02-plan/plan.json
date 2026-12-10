@@ -1,0 +1,141 @@
+{
+ "similar": [
+  {
+   "name": "Aluratek 10-inch digital photo frame with motion sensor (ADMSF310F)",
+   "how": "Store-bought 10-inch frame, 1024x600 screen, 4 GB built-in memory. Motion sensor turns the screen on when someone is within about 10 feet. You load photos by card or USB, not from a phone web page.",
+   "price": "About $50-$53 at US stores (listings vary)",
+   "url": "https://www.quill.com/aluratek-10-desktop-digital-photo-frame-motion-sensor-4gb-built-memory-admsf310f/cbs/52373115.html"
+  },
+  {
+   "name": "Homture 10.1-inch AI digital frame (HFRM-AI10)",
+   "how": "Store-bought Wi-Fi frame with a radar-style presence sensor. It can turn photos into short animated clips.",
+   "price": "$139.99 listed",
+   "url": "https://www.newegg.com/homture-hfrm-ai10-digital-photo-frames/p/12B-011T-00001"
+  },
+  {
+   "name": "J-Frame (open source)",
+   "how": "An ESP32 'video polaroid' hobby project. The frame makes its own Wi-Fi and hosts a web page. The page turns a phone video into simple motion-JPEG and uploads it. Plays on a 3.2-inch 320x240 screen.",
+   "price": "Not sold. Parts list only.",
+   "url": "https://github.com/jasonlash/j-frame"
+  },
+  {
+   "name": "Adafruit Qualia S3 'fireplace' project",
+   "how": "An ESP32-S3 board drives a large RGB screen and loops a motion-JPEG video from a memory card. The video is converted on a computer first.",
+   "price": "Not sold as a product. Tutorial only.",
+   "url": "https://www.digikey.in/en/maker/projects/qualia-s3-fireplace/c42ad1052d1242b19c80eee1549ed5ee"
+  }
+ ],
+ "hard_part": {
+  "question": "How does a small, cheap frame play phone videos smoothly on a 4-inch screen, when phone videos are big, high-quality files the small chip can't play directly?",
+  "options": [
+   {
+    "name": "ESP32-S3 screen board plays pre-shrunk motion-JPEG clips. The frame's own web page shrinks each clip inside the phone's browser before upload.",
+    "pros": "One cheap ready-made board with screen and card slot. Starts in about a second. No app, no cloud. Hobby projects like J-Frame and the Qualia fireplace show the pieces work.",
+    "cons": "Not phone-quality video: square 480x480, frame rate not tested yet (hobby projects report roughly 15-20 per second). The shrink step in the web page is real work and may be slow for long clips on old phones. Clips must be short."
+   },
+   {
+    "name": "Tiny Linux computer (Raspberry Pi Zero 2 W) plus a 4-inch screen. It plays normal phone videos and shrinks them itself.",
+    "pros": "Smoothest video. Accepts any phone video file. Easy to write the upload page.",
+    "cons": "Both checked China shops show it out of stock; one lists it at 360 CNY, which alone breaks the 213 CNY parts limit. Takes 20-30 seconds to boot. The memory card can get corrupted if unplugged. Needs a separate screen."
+   },
+   {
+    "name": "Slideshow of a few still frames per clip (flip-book style)",
+    "pros": "Easiest and lightest for the chip.",
+    "cons": "Looks choppy. Does not meet 'plays short video loops smoothly'. Not recommended."
+   }
+  ],
+  "chosen": "ESP32-S3 screen board plays pre-shrunk motion-JPEG clips; the frame's web page shrinks clips in the phone's browser before upload."
+ },
+ "route": "A",
+ "route_reason": "The frame stands upright: 150 mm wide, 130 mm tall, 50 mm deep. The main board with its built-in screen is 76.5 mm wide and 74.7 mm tall (no-touch version, from the maker's spec table), so it fits the front with about 36 mm of border on each side and about 55 mm to spare in height for the frame border and the foot. The motion sensor board (36 x 28 mm) fits in the border below or beside the screen, facing forward. The board's thickness is not published, but a screen board like this is far thinner than the 50 mm depth, which also has to hold the leaning foot. No battery. No custom circuit board needed.",
+ "parts": [
+  {
+   "id": "esp32_s3_lcd4",
+   "name": "ESP32-S3 board with built-in 4-inch square screen and memory card slot",
+   "model": "Waveshare ESP32-S3-LCD-4 (ESP32-S3 N16R8, 4-inch 480x480 RGB screen, microSD slot, USB-C)",
+   "qty": 1,
+   "price_cny": 146.45,
+   "dims_mm": [
+    76.54,
+    74.66,
+    null
+   ],
+   "dims_source": "listing",
+   "url": "https://www.spotpear.cn/shop/ESP32-S3N16R8-4inch-LCD-Captive-TouchScreen-Display-LVGL-HMI-480x480-TVBOX.html",
+   "role": "Brain, Wi-Fi, web page host, video player, screen and clip storage slot in one board. Price is the one shown on the listing page (touch and no-touch versions share one price there; no stock count shown, listed as on sale). Width and height come from the maker's spec table for the no-touch version. Thickness is unknown; it must be measured before the case is finalized."
+  },
+  {
+   "id": "pir",
+   "name": "Motion sensor (body heat)",
+   "model": "DFRobot Gravity PIR motion sensor",
+   "qty": 1,
+   "price_cny": 25,
+   "dims_mm": [
+    36,
+    28,
+    null
+   ],
+   "dims_source": "library",
+   "url": "https://www.dfrobot.com.cn/goods-286.html",
+   "role": "Wakes the screen when someone walks by. Reaches about 7 m, 110 degrees."
+  },
+  {
+   "id": "microsd_card",
+   "name": "microSD memory card, 16-32 GB",
+   "model": "unknown brand, 16-32 GB microSD (Class 10)",
+   "qty": 1,
+   "price_cny": 25,
+   "dims_mm": [
+    15,
+    11,
+    1
+   ],
+   "dims_source": "datasheet",
+   "url": "unknown",
+   "role": "Holds the clips. ESTIMATE: no login-free China price page was checked. Size is the standard microSD card size."
+  },
+  {
+   "id": "aux",
+   "name": "Supplies: USB-C cable, frame shell, front window, wires, screws",
+   "model": "mixed",
+   "qty": 1,
+   "price_cny": 32,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "unknown",
+   "url": "unknown",
+   "role": "ESTIMATE, not checked: USB-C cable ~10, 3D-printed wood-look shell (~100 g filament) ~12, thin clear acrylic front ~5, jumper wires and screws ~5."
+  }
+ ],
+ "bom_total_cny": 228.45,
+ "within_cap": false,
+ "over_cap_options": [
+  {
+   "cut": "Leave out the USB-C cable; the owner uses one they already have.",
+   "saves_cny": 10,
+   "effect": "Brings the total to about 218.45 CNY, still a little over. A gift without a cable feels less complete."
+  },
+  {
+   "cut": "Use a bare, unbranded motion sensor (HC-SR501 or AM312 type) instead of the DFRobot one.",
+   "saves_cny": "about 15-20 (unverified; no login-free price found)",
+   "effect": "Same job, less tidy wiring, less tested. Together with the cable cut, likely gets under 213 CNY."
+  },
+  {
+   "cut": "Switch to the 3.5-inch ESP32-S3 screen board (Guition JC3248W535, 109 CNY) plus an add-on card reader (10 CNY).",
+   "saves_cny": "about 27",
+   "effect": "Gets under the limit, but the screen is 3.5 inches and wide, not the 4 inches asked for. The video picture is smaller."
+  }
+ ],
+ "verdict": "有条件能做",
+ "conditions": [
+  "Parts cost comes to about 228.45 CNY, over the 213 CNY limit by about 15.45 CNY. You need to accept that or pick one of the cuts.",
+  "Video will be smaller and simpler than phone video: square 480x480, short clips, frame rate not yet tested.",
+  "The board's thickness is unknown. The 50 mm depth leaves a lot of room, but the case design must be checked once a board is measured.",
+  "The board's spare pins for the motion sensor still need checking on the board's wiring diagram. The 4-inch screen uses most pins.",
+  "How much power the board draws was not checked. A 5 V / 2 A charger is very likely enough, but this is not confirmed.",
+  "The microSD card, cable and shell prices are estimates, not checked."
+ ]
+}

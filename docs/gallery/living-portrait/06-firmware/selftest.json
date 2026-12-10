@@ -1,0 +1,17 @@
+{
+  "items": [
+    {"name": "Main chip", "level": 1, "how": "Reads the chip model and flash memory size. 1 check.", "expect": "OK, ESP32-S3, flash 8 MB"},
+    {"name": "I2C bus scan", "level": 1, "how": "Asks all 112 possible addresses on the sensor bus. Tries up to 3 times, 1 second apart, because sensors can be slow right after power-up.", "expect": "OK, found list includes 0x10 (light) and 0x29 (distance), missing 0. The board's own IO expander also shows up."},
+    {"name": "IO expander (screen light, SD select)", "level": 1, "how": "Writes the board's IO expander 200 times: backlight on, screen out of reset, SD card not selected.", "expect": "OK, 200 of 200 answered. The screen glows evenly with no picture."},
+    {"name": "Distance sensor ID", "level": 1, "how": "Reads the distance sensor's model ID 2000 times and checks every value, not just that it answered.", "expect": "OK, 2000 of 2000 ID reads right (0xEE 0xAA), 0 wrong, 0 no reply"},
+    {"name": "Light sensor settings", "level": 1, "how": "Writes two different settings to the light sensor 500 times and reads each one back.", "expect": "OK, 500 of 500 matched, 0 wrong, 0 no reply"},
+    {"name": "Night dimming chain", "level": 3, "how": "Takes 10 light readings and runs them through the same dimming logic the finished frame will use.", "expect": "OK, 10 of 10 readings. A lit room gives a screen level above 0%. Then cover the light hole with a finger: the live lines that follow drop toward 0 lux and 0%. There is no time limit, so take your time."},
+    {"name": "Distance hand test", "level": 3, "how": "Not in this self-test. Measuring real distance needs the sensor's full start-up routine, which comes with the full program and its Check page.", "expect": "Later, on the Check page: hand at 30 cm reads about 300 mm; no hand reads more than 1500 mm or out of range."}
+  ],
+  "levels": {
+    "1": "Talk to each part. Nothing moves, nothing is stressed.",
+    "2": "Move one part gently. None in this product: nothing in the frame moves.",
+    "3": "Whole frame working together."
+  },
+  "not_checked_yet": "The picture on the screen, the microSD card and Wi-Fi. Their board pins are not in the wiring step's pin list, and the screen and Wi-Fi drivers belong to the full program."
+}

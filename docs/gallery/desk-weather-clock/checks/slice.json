@@ -1,0 +1,92 @@
+{
+ "parts": [
+  {
+   "file": "print_base.stl",
+   "overhang_cm2": 2.4,
+   "size_mm": [
+    73.5,
+    62.8,
+    6.6
+   ],
+   "bed_cm2": 38.53,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 20,
+   "warning": ""
+  },
+  {
+   "file": "print_bezel.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    63.5,
+    39.5,
+    1.2
+   ],
+   "bed_cm2": 12.17,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 4,
+   "warning": ""
+  },
+  {
+   "file": "print_mcu_clip.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    20.0,
+    12.4,
+    2.0
+   ],
+   "bed_cm2": 2.41,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 2,
+   "warning": ""
+  },
+  {
+   "file": "print_shell.stl",
+   "overhang_cm2": 41.2,
+   "size_mm": [
+    74.0,
+    62.8,
+    48.3
+   ],
+   "bed_cm2": 6.6,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 63,
+   "warning": "It seems object print_shell.stl has floating regions. Please re-orient the object or enable support generation."
+  },
+  {
+   "file": "print_test_fit.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    44.0,
+    22.0,
+    12.0
+   ],
+   "bed_cm2": 9.68,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 9,
+   "warning": ""
+  }
+ ],
+ "total_hours": 1.6,
+ "all_sliced": true,
+ "_meta": {
+  "inputs": {
+   "05-structure/print_base.stl": "c4b4c567d7162ee5",
+   "05-structure/print_bezel.stl": "bcd5226399c380eb",
+   "05-structure/print_mcu_clip.stl": "22c70c0494ee9a95",
+   "05-structure/print_shell.stl": "2c6f5a23a09172ee",
+   "05-structure/print_test_fit.stl": "fec7b97d073aeb01"
+  },
+  "rules": 2,
+  "at": "2026-12-09 22:04:14"
+ }
+}

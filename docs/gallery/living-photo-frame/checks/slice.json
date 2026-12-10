@@ -1,0 +1,42 @@
+{
+ "parts": [
+  {
+   "file": "print_back_cover.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    124.0,
+    124.0,
+    6.5
+   ],
+   "sliced": true,
+   "minutes": 185,
+   "warning": ""
+  },
+  {
+   "file": "print_easel_leg.stl",
+   "overhang_cm2": 0.2,
+   "size_mm": [
+    24.5,
+    57.4,
+    16.0
+   ],
+   "sliced": true,
+   "minutes": 22,
+   "warning": ""
+  },
+  {
+   "file": "print_front_frame.stl",
+   "overhang_cm2": 3.0,
+   "size_mm": [
+    124.0,
+    127.8,
+    19.0
+   ],
+   "sliced": true,
+   "minutes": 240,
+   "warning": ""
+  }
+ ],
+ "total_hours": 7.5,
+ "all_sliced": true
+}

@@ -1,0 +1,1 @@
+{"rows": [{"requirement_id": "M1", "requirement": "会亮", "status": "unverified", "kind": "real"}, {"requirement_id": "M2", "requirement": "能调亮度", "status": "unverified", "kind": "design"}, {"requirement_id": "M3", "requirement": "插 USB 用", "status": "ok", "checks": [], "evidence": "算过了，没问题，有数字 42"}], "real_world": [{"title": "上电", "how": "插上看", "covers": ["会亮"]}]}

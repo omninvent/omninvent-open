@@ -1,0 +1,49 @@
+{
+ "n_parts": 13,
+ "order": [
+  "print_base",
+  "mcu",
+  "mcu_usb",
+  "print_mcu_clip",
+  "th_sensor",
+  "print_shell",
+  "display_conn",
+  "display",
+  "print_bezel",
+  "foot_fr",
+  "foot_fl",
+  "foot_br",
+  "foot_bl"
+ ],
+ "checks": 156,
+ "blocked": [],
+ "loose": [],
+ "unknown": [],
+ "held_by_not_checked": [
+  "print_base",
+  "mcu",
+  "mcu_usb",
+  "print_mcu_clip",
+  "th_sensor",
+  "print_shell",
+  "display_conn",
+  "display",
+  "print_bezel",
+  "foot_fr",
+  "foot_fl",
+  "foot_br",
+  "foot_bl"
+ ],
+ "errors": [],
+ "step_mm": 0.99,
+ "seconds": 10.2,
+ "scope": "直线平移装入。对每一对零件，只在它们的包围盒会碰到的那一段路上算重叠，每段至少停 3 次，间隔最大 0.99 毫米。藏在大零件包围盒里面、沿装入方向比这个间隔还薄的筋或凸起可能漏掉；转动、拐弯、挤压装入、线缆和工具空间没有查。",
+ "_meta": {
+  "inputs": {
+   "05-structure/assembly.step": "a4f3d4eb69fa9326",
+   "05-structure/structure.json": "6bd7f5ef25d7d9dc"
+  },
+  "rules": 2,
+  "at": "2026-12-09 22:04:32"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "rows": [
+  {
+   "requirement": "手机蓝牙连上就能放歌，盒子自己出声",
+   "status": "unverified",
+   "evidence": "只有设计，没有跑通。04-wiring/wiring.md 第 17~21 根线把经典 ESP32 接到功放和喇叭；checks/qemu.json 里模拟芯片能开机、空闲内存 325KB（够蓝牙用的估计值），但功放一项在模拟器里报 FAIL（模拟器没有声音硬件，属正常）。06-firmware/src/main.cpp 里还没有蓝牙收歌的程序，只有自检。蓝牙能不能连、声音好不好，都要等完整程序和实物。"
+  },
+  {
+   "requirement": "屏幕显示正在放的歌的歌词，唱到哪句走到哪句",
+   "status": "unverified",
+   "evidence": "对时间的逻辑已在电脑上测过：checks/native_test.json 5 项全过（读带时间的歌词、按时间找到当前句、自己计时、两块板的消息格式）。但屏幕板的程序还没写（06-firmware/flash.md），手机 App 发不发播放进度没验证，歌词网站 LRCLIB 中文歌收得全不全没验证（02-plan/plan.json 的 lyric_sync）。"
+  },
+  {
+   "requirement": "盒子里的氛围灯跟着音乐变，可以一键关掉",
+   "status": "unverified",
+   "evidence": "灯环接在经典 ESP32 的 GPIO18（04-wiring/interface.json）。亮度限 25% 和开灯/关灯消息在电脑上测过（native_test 的 test_brightness_capped、test_link_messages）。灯跟音乐变的程序和屏幕上的关灯按钮都还没写；模拟器里灯环一项跳过（checks/qemu.json）。"
+  },
+  {
+   "requirement": "内置电池，充满一次连续用约 6 小时",
+   "status": "unverified",
+   "evidence": "04-wiring/interface.json 的 power 算出约 6.4 小时（5000 毫安时 × 0.85 ÷ 660 毫安），只比 6 小时多 7%。每一项电流都是估计，没有实测。checks/power_sim.json 只说明最费电那一下电压不会掉到 4.5 伏以下（最低 4.68 伏），不说明续航。"
+  },
+  {
+   "requirement": "USB-C 充电",
+   "status": "unverified",
+   "evidence": "选了带 USB-C 的充电升压一体板（02-plan/plan.json 的 charge_boost_5v2a），05-structure/assembly_path.md 第 4 步在后墙给它开了方孔。充电板实物尺寸是预留框，开孔能不能对上、边充边用行不行（页面没写），都没验证。"
+  },
+  {
+   "requirement": "一只手能拿起：最长一边不超过 20 厘米；尺寸上限 200×120×150 毫米",
+   "status": "ok",
+   "evidence": "05-structure/structure.json：外形 116×84×146 毫米，三个方向都在上限内，高度只剩 4 毫米余量。checks/clash.json：18 个实体 0 处相碰。注意：外壳尺寸是 CAD 定死的，可信；但壳里屏幕板、ESP32 板、功放、灯环、电池座、开关用的是预留框，不是厂家尺寸。"
+  },
+  {
+   "requirement": "重量不超过 600 克",
+   "status": "unverified",
+   "evidence": "05-structure/structure.json 的 weight_note：打印件实心约 170 克、亚克力罩约 180 克、两节电池约 90 克，已知部分约 440 克；屏幕板、ESP32 板、功放、喇叭、灯环、线材的重量 unknown。可能接近 600 克，要称实物。"
+  },
+  {
+   "requirement": "零件钱不超过 266 元",
+   "status": "warn",
+   "evidence": "超了。02-plan/plan.json 算的零件钱 319 元，超 53 元。asks.json 里的回答原话：“测试运行，操作员代答：只做一台演示样机，接受 319 元。不是真实用户的回答。”注意这不是真实用户本人的回答，真实用户要重新确认。另外 319 元不含：透明亚克力罩加工、5 件打印件、螺丝、二极管电阻电容、屏幕板小插头、2A 开关，这些价格 unknown，算上只会更超（见 07-deliver/bom.csv）。"
+  },
+  {
+   "requirement": "售价不超过 799 元",
+   "status": "unverified",
+   "evidence": "这台是演示样机，没有定售价，也没算量产成本。零件钱的上限 266 元是按 799 ÷ 3 来的（decisions.json 01-need）。"
+  }
+ ]
+}

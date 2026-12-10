@@ -1,0 +1,12 @@
+{
+  "parts": [
+    {"id": "mcu", "name": "ESP32-C3-Zero controller board", "qty": 1, "size_mm": [18, 23.5, 5], "size_source": "maker's drawing; height is an estimate", "buy": "ESP32-C3-Zero", "note": "USB-C on the short edge"},
+    {"id": "ring", "name": "WS2812B LED ring, 16 LEDs", "qty": 1, "size_mm": [68, 68, 3.2], "size_source": "estimate from listings; inner hole about 53 mm", "buy": "WS2812B ring 16", "note": "Sizes vary between sellers"},
+    {"id": "encoder", "name": "EC11 rotary encoder with push switch, 20 mm shaft", "qty": 1, "size_mm": [12, 12, 26.5], "size_source": "estimate from listings", "buy": "EC11 rotary encoder 20mm", "note": "Comes with a nut and washer for the M7 bushing"},
+    {"id": "r1", "name": "330 Ohm resistor, 1/4 W", "qty": 1, "size_mm": [], "size_source": "", "buy": "", "note": "In series with LED data"},
+    {"id": "screw_m2x6", "name": "M2 x 6 pan-head self-tapping screw", "qty": 2, "size_mm": [], "size_source": "", "buy": "M2x6 self tapping pan head", "note": "Holds the deck on the ledge"},
+    {"id": "wire", "name": "Silicone wire, 24 AWG and 28 AWG", "qty": 1, "size_mm": [], "size_source": "", "buy": "silicone wire kit", "note": "About 0.5 m in total"},
+    {"id": "filament_clear", "name": "Natural or white PETG filament", "qty": 1, "size_mm": [], "size_source": "", "buy": "", "note": "For the diffuser only"},
+    {"id": "usb_cable", "name": "USB-C cable and 5 V 2 A charger", "qty": 1, "size_mm": [], "size_source": "", "buy": "", "note": ""}
+  ]
+}

@@ -1,0 +1,82 @@
+{
+ "print_front_frame": {
+  "kind": "plastic",
+  "color": [
+   0.36,
+   0.22,
+   0.13
+  ]
+ },
+ "print_back_cover": {
+  "kind": "plastic",
+  "color": [
+   0.27,
+   0.16,
+   0.1
+  ]
+ },
+ "print_easel_leg": {
+  "kind": "plastic",
+  "color": [
+   0.27,
+   0.16,
+   0.1
+  ]
+ },
+ "aux_front_window": {
+  "kind": "glass",
+  "color": [
+   0.85,
+   0.9,
+   0.95
+  ]
+ },
+ "esp32_s3_lcd4": {
+  "kind": "screen",
+  "color": [
+   0.02,
+   0.02,
+   0.02
+  ]
+ },
+ "microsd_card": {
+  "kind": "plastic",
+  "color": [
+   0.1,
+   0.1,
+   0.12
+  ]
+ },
+ "pir": {
+  "kind": "plastic",
+  "color": [
+   0.95,
+   0.95,
+   0.92
+  ]
+ },
+ "aux_io_expander": {
+  "kind": "pcb",
+  "color": [
+   0.1,
+   0.25,
+   0.55
+  ]
+ },
+ "aux_usbc_jack": {
+  "kind": "metal",
+  "color": [
+   0.75,
+   0.75,
+   0.78
+  ]
+ },
+ "aux_button": {
+  "kind": "plastic",
+  "color": [
+   0.08,
+   0.08,
+   0.08
+  ]
+ }
+}

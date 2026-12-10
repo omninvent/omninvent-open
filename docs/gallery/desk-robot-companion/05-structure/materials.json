@@ -1,0 +1,234 @@
+{
+ "sg90_pan": {
+  "kind": "plastic",
+  "color": [
+   0.18,
+   0.38,
+   0.78
+  ]
+ },
+ "sg90_pan_horn": {
+  "kind": "plastic",
+  "color": [
+   0.96,
+   0.96,
+   0.95
+  ]
+ },
+ "sg90_fin_L": {
+  "kind": "plastic",
+  "color": [
+   0.18,
+   0.38,
+   0.78
+  ]
+ },
+ "sg90_fin_L_horn": {
+  "kind": "plastic",
+  "color": [
+   0.96,
+   0.96,
+   0.95
+  ]
+ },
+ "sg90_fin_R": {
+  "kind": "plastic",
+  "color": [
+   0.18,
+   0.38,
+   0.78
+  ]
+ },
+ "sg90_fin_R_horn": {
+  "kind": "plastic",
+  "color": [
+   0.96,
+   0.96,
+   0.95
+  ]
+ },
+ "sg90_tilt": {
+  "kind": "plastic",
+  "color": [
+   0.18,
+   0.38,
+   0.78
+  ]
+ },
+ "sg90_tilt_horn": {
+  "kind": "plastic",
+  "color": [
+   0.96,
+   0.96,
+   0.95
+  ]
+ },
+ "esp32_devkit_wroom32e_typec": {
+  "kind": "pcb",
+  "color": [
+   0.08,
+   0.08,
+   0.1
+  ]
+ },
+ "misc_base_board": {
+  "kind": "pcb",
+  "color": [
+   0.22,
+   0.48,
+   0.28
+  ]
+ },
+ "typec_power_cable": {
+  "kind": "rubber",
+  "color": [
+   0.08,
+   0.08,
+   0.08
+  ]
+ },
+ "lcd_169_st7789v2": {
+  "kind": "screen",
+  "color": [
+   0.05,
+   0.05,
+   0.06
+  ]
+ },
+ "misc_head_board": {
+  "kind": "pcb",
+  "color": [
+   0.22,
+   0.48,
+   0.28
+  ]
+ },
+ "i2s_mic_msm261_L": {
+  "kind": "pcb",
+  "color": [
+   0.1,
+   0.22,
+   0.55
+  ]
+ },
+ "i2s_mic_msm261_R": {
+  "kind": "pcb",
+  "color": [
+   0.1,
+   0.22,
+   0.55
+  ]
+ },
+ "misc_foot_1": {
+  "kind": "rubber",
+  "color": [
+   0.2,
+   0.2,
+   0.2
+  ]
+ },
+ "misc_foot_2": {
+  "kind": "rubber",
+  "color": [
+   0.2,
+   0.2,
+   0.2
+  ]
+ },
+ "misc_foot_3": {
+  "kind": "rubber",
+  "color": [
+   0.2,
+   0.2,
+   0.2
+  ]
+ },
+ "misc_foot_4": {
+  "kind": "rubber",
+  "color": [
+   0.2,
+   0.2,
+   0.2
+  ]
+ },
+ "print_base_shell": {
+  "kind": "plastic",
+  "color": [
+   0.93,
+   0.91,
+   0.87
+  ]
+ },
+ "print_base_bottom": {
+  "kind": "plastic",
+  "color": [
+   0.93,
+   0.91,
+   0.87
+  ]
+ },
+ "print_body_bottom": {
+  "kind": "plastic",
+  "color": [
+   0.93,
+   0.91,
+   0.87
+  ]
+ },
+ "print_body_top": {
+  "kind": "plastic",
+  "color": [
+   0.93,
+   0.91,
+   0.87
+  ]
+ },
+ "print_fin_L": {
+  "kind": "plastic",
+  "color": [
+   0.62,
+   0.71,
+   0.63
+  ]
+ },
+ "print_fin_R": {
+  "kind": "plastic",
+  "color": [
+   0.62,
+   0.71,
+   0.63
+  ]
+ },
+ "print_neck": {
+  "kind": "plastic",
+  "color": [
+   0.62,
+   0.71,
+   0.63
+  ]
+ },
+ "print_head_front": {
+  "kind": "plastic",
+  "color": [
+   0.93,
+   0.91,
+   0.87
+  ]
+ },
+ "print_head_back": {
+  "kind": "plastic",
+  "color": [
+   0.93,
+   0.91,
+   0.87
+  ]
+ },
+ "print_face_panel": {
+  "kind": "plastic",
+  "color": [
+   0.06,
+   0.06,
+   0.07
+  ]
+ }
+}

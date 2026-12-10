@@ -1,0 +1,253 @@
+{
+ "size_mm": [
+  66,
+  62,
+  87
+ ],
+ "front": [
+  0,
+  -1,
+  0
+ ],
+ "printed_parts": [
+  {
+   "file": "print_shell.stl",
+   "name": "print_shell",
+   "material": "PLA 米白",
+   "support": false,
+   "orientation": "顶面朝下（倒着打），下口朝上"
+  },
+  {
+   "file": "print_front.stl",
+   "name": "print_front",
+   "material": "PLA 深灰",
+   "support": false,
+   "orientation": "正面朝下平放"
+  },
+  {
+   "file": "print_deck.stl",
+   "name": "print_deck",
+   "material": "PLA 白",
+   "support": false,
+   "orientation": "底面朝下平放"
+  },
+  {
+   "file": "print_band.stl",
+   "name": "print_band",
+   "material": "PETG 半透明（白色或透明料）",
+   "support": false,
+   "orientation": "直立，下沿朝下"
+  },
+  {
+   "file": "print_base.stl",
+   "name": "print_base",
+   "material": "PLA 浅灰",
+   "support": false,
+   "orientation": "贴桌的底面朝下"
+  },
+  {
+   "file": "print_test_fit.stl",
+   "name": "print_test_fit",
+   "material": "PLA 任意颜色",
+   "support": false,
+   "orientation": "平放；第一盘先打它，只用来试配合，不进装配体"
+  }
+ ],
+ "fasteners": [
+  {
+   "spec": "M3 热熔铜螺母，座孔 Φ4 深 6（常见外径约 4.5-5、长 4，到货量）",
+   "qty": 4
+  },
+  {
+   "spec": "M3×8 圆柱头内六角螺丝，从底面拧进铜螺母",
+   "qty": 4,
+   "at": [
+    [
+     -24,
+     -16,
+     2
+    ],
+    [
+     24,
+     -16,
+     2
+    ],
+    [
+     -23.83,
+     21.83,
+     2
+    ],
+    [
+     23.83,
+     21.83,
+     2
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "after": "print_base"
+  },
+  {
+   "spec": "双面泡棉胶，约 1 毫米厚，剪成小块",
+   "qty": 8
+  },
+  {
+   "spec": "自粘硅胶脚垫 Φ8×2（模型里的 foot_pad_1 到 4）",
+   "qty": 4
+  }
+ ],
+ "assembly_order": [
+  {
+   "name": "print_shell",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "外壳倒扣在桌上当底座，先烫好 4 颗铜螺母。后面所有件都从下口放进去（成品坐标里是从下往上来）。"
+  },
+  {
+   "name": "light_dfr0026",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "放进顶内面的四面挡边里，光敏管对准顶上 Φ4 小孔。",
+   "held_by": "四面挡边，加一小块双面泡棉胶贴在顶内面"
+  },
+  {
+   "name": "stcc4_dfr",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "沿后壁两条导槽滑到顶，背后离后壁 3 毫米留风道。",
+   "held_by": "导槽管左右和前后，往下的方向靠背后靠筋上的双面泡棉胶"
+  },
+  {
+   "name": "oled_13_sh1106",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "实际是在桌上先贴到前面板上（屏幕子组件），再和面板一起推进去。",
+   "held_by": "面板上的下托条和两侧挡边，加屏幕玻璃以外边框上的两条双面泡棉胶"
+  },
+  {
+   "name": "print_front",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "深色前面板沿前框后面的通道往上推，上沿进顶壁的槽。之后屏幕被封在面板后面。",
+   "held_by": "前框挡外面，顶槽管上沿，中层板上的挡块管下沿"
+  },
+  {
+   "name": "esp32_c3_zero",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "实际是在桌上先放进中层板的板托里（中层子组件），USB 口朝后。",
+   "held_by": "三面挡边加两条边托，往上靠一小块双面泡棉胶"
+  },
+  {
+   "name": "pwr_split",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "实际是在桌上先放进中层板的矮挡边里，和主控一起焊好线。",
+   "held_by": "一圈矮挡边加双面泡棉胶"
+  },
+  {
+   "name": "print_deck",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "中层板连同主控、分线板一起放进去，USB 口对准后壁的孔。之后上层的线就够不着了。",
+   "held_by": "四颗 M3 螺丝穿过它，夹在底板螺丝柱和外壳铜螺母柱之间"
+  },
+  {
+   "name": "ws2812_ring12",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "灯珠朝中层板，线从中层板 Φ8 孔穿上去。实际是先放在底板的定位凸台上。",
+   "held_by": "底板定位凸台定心，上面被中层板挡住（留 1 毫米）"
+  },
+  {
+   "name": "print_band",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "半透明灯带套上，被底板定位块和外壳下沿夹住。",
+   "held_by": "底板四个定位块，上下被外壳和底板夹住"
+  },
+  {
+   "name": "print_base",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "底板盖上，4 颗 M3×8 从底面拧进外壳的铜螺母。之后整机封住，只有底面 4 颗螺丝能打开。",
+   "held_by": "四颗 M3×8 圆柱头螺丝拧进铜螺母"
+  },
+  {
+   "name": "foot_pad_1",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "自粘脚垫贴底面，不盖住螺丝孔。",
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "foot_pad_2",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "同上。",
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "foot_pad_3",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "同上。",
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "foot_pad_4",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "同上。",
+   "held_by": "自带背胶"
+  }
+ ]
+}

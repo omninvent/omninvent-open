@@ -1,0 +1,17 @@
+{
+  "connections": [
+    {"from": "mcu.3V3", "to": "oled.VCC", "signal": "3.3 V", "wire": "28 AWG, 80 mm, red"},
+    {"from": "mcu.GND", "to": "oled.GND", "signal": "ground", "wire": "28 AWG, 80 mm, black"},
+    {"from": "mcu.GPIO6", "to": "oled.SDA", "signal": "I2C data", "wire": "28 AWG, 80 mm, blue"},
+    {"from": "mcu.GPIO7", "to": "oled.SCL", "signal": "I2C clock", "wire": "28 AWG, 80 mm, yellow"},
+    {"from": "mcu.3V3", "to": "sht30.VIN", "signal": "3.3 V", "wire": "28 AWG, 60 mm, red"},
+    {"from": "mcu.GND", "to": "sht30.GND", "signal": "ground", "wire": "28 AWG, 60 mm, black"},
+    {"from": "mcu.GPIO6", "to": "sht30.SDA", "signal": "I2C data", "wire": "28 AWG, 60 mm, blue"},
+    {"from": "mcu.GPIO7", "to": "sht30.SCL", "signal": "I2C clock", "wire": "28 AWG, 60 mm, yellow"}
+  ],
+  "notes": [
+    "The screen and the sensor share one I2C bus. Usual addresses: screen 0x3C, sensor 0x44. Confirm on the parts you buy.",
+    "Most breakouts carry their own pull-up resistors on SDA and SCL. If neither of yours does, add 4.7 kOhm from each line to 3.3 V.",
+    "Power comes in through the USB-C socket on the controller board."
+  ]
+}

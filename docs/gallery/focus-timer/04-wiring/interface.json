@@ -1,0 +1,394 @@
+{
+ "mcu": {
+  "part_id": "esp32_c3_zero",
+  "model": "微雪 ESP32-C3-Zero (ESP32-C3FH4)"
+ },
+ "mcu_rules": "这块主控是 ESP32-C3，不是经典款 ESP32：没有只能输入的脚，所有脚都有内部上拉；启动时要看电平的是 GPIO2、8、9，全部不用；GPIO12~17 接内部存储，板上没引出；GPIO18/19 是 USB，不用；GPIO10 接板上自带的彩灯，不用（程序开机关掉它）；这次不用模拟输入。",
+ "pins": [
+  {
+   "gpio": 0,
+   "dir": "in",
+   "to_part": "ec11_alps",
+   "to_pin": "A",
+   "signal": "ENC_A",
+   "note": "旋钮 A 相。用芯片内部上拉，程序里消抖。"
+  },
+  {
+   "gpio": 1,
+   "dir": "in",
+   "to_part": "ec11_alps",
+   "to_pin": "B",
+   "signal": "ENC_B",
+   "note": "旋钮 B 相。用芯片内部上拉。"
+  },
+  {
+   "gpio": 3,
+   "dir": "in",
+   "to_part": "ec11_alps",
+   "to_pin": "SW1",
+   "signal": "ENC_SW",
+   "note": "旋钮按下。内部上拉，按下读到 0。"
+  },
+  {
+   "gpio": 4,
+   "dir": "out",
+   "to_part": "oled_13_sh1106",
+   "to_pin": "CLK",
+   "signal": "OLED_CLK",
+   "note": "屏的时钟线（SPI）。"
+  },
+  {
+   "gpio": 5,
+   "dir": "out",
+   "to_part": "oled_13_sh1106",
+   "to_pin": "D/C",
+   "signal": "OLED_DC",
+   "note": "屏的“命令/数据”选择。只当数字脚用，不做模拟输入。"
+  },
+  {
+   "gpio": 6,
+   "dir": "out",
+   "to_part": "oled_13_sh1106",
+   "to_pin": "DIN",
+   "signal": "OLED_DIN",
+   "note": "屏的数据线（SPI）。"
+  },
+  {
+   "gpio": 7,
+   "dir": "out",
+   "to_part": "aux_electronics",
+   "to_pin": "RING_DIN_IN",
+   "signal": "RING_DIN",
+   "note": "灯环数据，经配电小板上 330Ω 电阻再到灯环 DIN。"
+  },
+  {
+   "gpio": 20,
+   "dir": "out",
+   "to_part": "aux_electronics",
+   "to_pin": "SPK_IN",
+   "signal": "SPK_PWM",
+   "note": "喇叭驱动信号，经 1kΩ 到三极管。这个脚出厂是串口接收；我们不用串口（日志走 USB），所以拿来用。开机时它悬空，靠 10kΩ 下拉让喇叭不乱响。"
+  },
+  {
+   "gpio": 21,
+   "dir": "out",
+   "to_part": "oled_13_sh1106",
+   "to_pin": "RES",
+   "signal": "OLED_RST",
+   "note": "屏的复位。这个脚出厂是串口发送，开机时会抖几下，只会让屏多复位几次；程序启动后重新初始化屏，没有影响。"
+  }
+ ],
+ "unused_pins": [
+  "GPIO2（启动电平脚）",
+  "GPIO8（启动电平脚）",
+  "GPIO9（BOOT 按键）",
+  "GPIO10（板载彩灯）",
+  "GPIO18/19（USB，若板边有引出）",
+  "多余的 5V/GND/3V3 焊盘（如有）",
+  "屏的 NC 脚",
+  "灯环的 DOUT（输出，不接）"
+ ],
+ "wires": [
+  {
+   "id": "W01",
+   "from": "esp32_c3_zero.5V",
+   "to": "aux_electronics.5V_IN",
+   "color": "红",
+   "length_mm": 50,
+   "voltage": "5V",
+   "gauge": "26AWG",
+   "purpose": "整机 5 伏总进线（来自 USB-C）"
+  },
+  {
+   "id": "W02",
+   "from": "esp32_c3_zero.GND",
+   "to": "aux_electronics.GND_IN",
+   "color": "黑",
+   "length_mm": 50,
+   "voltage": "0V",
+   "gauge": "26AWG",
+   "purpose": "整机地线总进线"
+  },
+  {
+   "id": "W03",
+   "from": "esp32_c3_zero.3V3",
+   "to": "aux_electronics.3V3_IN",
+   "color": "橙",
+   "length_mm": 50,
+   "voltage": "3.3V",
+   "gauge": "28AWG",
+   "purpose": "3.3 伏总进线，给屏供电"
+  },
+  {
+   "id": "W04",
+   "from": "esp32_c3_zero.GPIO0",
+   "to": "ec11_alps.A",
+   "color": "黄",
+   "length_mm": 90,
+   "voltage": "3.3V",
+   "gauge": "28AWG",
+   "purpose": "旋钮 A 相"
+  },
+  {
+   "id": "W05",
+   "from": "esp32_c3_zero.GPIO1",
+   "to": "ec11_alps.B",
+   "color": "绿",
+   "length_mm": 90,
+   "voltage": "3.3V",
+   "gauge": "28AWG",
+   "purpose": "旋钮 B 相"
+  },
+  {
+   "id": "W06",
+   "from": "esp32_c3_zero.GPIO3",
+   "to": "ec11_alps.SW1",
+   "color": "蓝",
+   "length_mm": 90,
+   "voltage": "3.3V",
+   "gauge": "28AWG",
+   "purpose": "旋钮按键"
+  },
+  {
+   "id": "W07",
+   "from": "aux_electronics.GND_3",
+   "to": "ec11_alps.C",
+   "color": "黑",
+   "length_mm": 90,
+   "voltage": "0V",
+   "gauge": "28AWG",
+   "purpose": "旋钮转动部分的公共脚接地"
+  },
+  {
+   "id": "W08",
+   "from": "aux_electronics.GND_4",
+   "to": "ec11_alps.SW2",
+   "color": "黑",
+   "length_mm": 90,
+   "voltage": "0V",
+   "gauge": "28AWG",
+   "purpose": "旋钮按键另一脚接地"
+  },
+  {
+   "id": "W09",
+   "from": "aux_electronics.3V3_1",
+   "to": "oled_13_sh1106.VCC",
+   "color": "橙",
+   "length_mm": 80,
+   "voltage": "3.3V",
+   "gauge": "28AWG",
+   "purpose": "屏供电"
+  },
+  {
+   "id": "W10",
+   "from": "aux_electronics.GND_1",
+   "to": "oled_13_sh1106.GND",
+   "color": "黑",
+   "length_mm": 80,
+   "voltage": "0V",
+   "gauge": "28AWG",
+   "purpose": "屏地线"
+  },
+  {
+   "id": "W11",
+   "from": "esp32_c3_zero.GPIO6",
+   "to": "oled_13_sh1106.DIN",
+   "color": "白",
+   "length_mm": 80,
+   "voltage": "3.3V",
+   "gauge": "28AWG",
+   "purpose": "屏数据"
+  },
+  {
+   "id": "W12",
+   "from": "esp32_c3_zero.GPIO4",
+   "to": "oled_13_sh1106.CLK",
+   "color": "紫",
+   "length_mm": 80,
+   "voltage": "3.3V",
+   "gauge": "28AWG",
+   "purpose": "屏时钟"
+  },
+  {
+   "id": "W13",
+   "from": "aux_electronics.GND_2",
+   "to": "oled_13_sh1106.CS",
+   "color": "黑",
+   "length_mm": 80,
+   "voltage": "0V",
+   "gauge": "28AWG",
+   "purpose": "屏片选常接地：屏一直被选中，省一个主控脚"
+  },
+  {
+   "id": "W14",
+   "from": "esp32_c3_zero.GPIO5",
+   "to": "oled_13_sh1106.D/C",
+   "color": "灰",
+   "length_mm": 80,
+   "voltage": "3.3V",
+   "gauge": "28AWG",
+   "purpose": "屏命令/数据选择"
+  },
+  {
+   "id": "W15",
+   "from": "esp32_c3_zero.GPIO21",
+   "to": "oled_13_sh1106.RES",
+   "color": "棕",
+   "length_mm": 80,
+   "voltage": "3.3V",
+   "gauge": "28AWG",
+   "purpose": "屏复位"
+  },
+  {
+   "id": "W16",
+   "from": "esp32_c3_zero.GPIO7",
+   "to": "aux_electronics.RING_DIN_IN",
+   "color": "白",
+   "length_mm": 40,
+   "voltage": "3.3V",
+   "gauge": "28AWG",
+   "purpose": "灯环数据进配电小板"
+  },
+  {
+   "id": "W17",
+   "from": "aux_electronics.RING_DIN_OUT",
+   "to": "ws2812_ring12.DIN",
+   "color": "白",
+   "length_mm": 90,
+   "voltage": "3.3V",
+   "gauge": "28AWG",
+   "purpose": "灯环数据（已串 330Ω）"
+  },
+  {
+   "id": "W18",
+   "from": "aux_electronics.5V_RING",
+   "to": "ws2812_ring12.VCC",
+   "color": "红",
+   "length_mm": 90,
+   "voltage": "约 4.2V",
+   "gauge": "26AWG",
+   "purpose": "灯环供电（5 伏经二极管降到约 4.2 伏）"
+  },
+  {
+   "id": "W19",
+   "from": "aux_electronics.GND_5",
+   "to": "ws2812_ring12.GND",
+   "color": "黑",
+   "length_mm": 90,
+   "voltage": "0V",
+   "gauge": "26AWG",
+   "purpose": "灯环地线"
+  },
+  {
+   "id": "W20",
+   "from": "esp32_c3_zero.GPIO20",
+   "to": "aux_electronics.SPK_IN",
+   "color": "黄",
+   "length_mm": 40,
+   "voltage": "3.3V",
+   "gauge": "28AWG",
+   "purpose": "喇叭驱动信号进配电小板"
+  },
+  {
+   "id": "W21",
+   "from": "aux_electronics.SPK_P",
+   "to": "speaker_8ohm_1w.+",
+   "color": "红",
+   "length_mm": 70,
+   "voltage": "5V",
+   "gauge": "28AWG",
+   "purpose": "喇叭正极（经 47Ω 来自 5 伏）"
+  },
+  {
+   "id": "W22",
+   "from": "aux_electronics.SPK_N",
+   "to": "speaker_8ohm_1w.-",
+   "color": "黑",
+   "length_mm": 70,
+   "voltage": "0~5V",
+   "gauge": "28AWG",
+   "purpose": "喇叭负极，接三极管集电极（不是地线）"
+  }
+ ],
+ "extras": [
+  {
+   "what": "配电小板：一小块 2.54 毫米洞洞板，约 30×20 毫米，上面三条母线（5V、3.3V、地）",
+   "why": "主控板上每种电源脚只用一个；屏、灯环、旋钮一共要 5 根地线，还要分 5 伏和 3.3 伏，全从这块板上分出去，一个焊点只焊一根线。价格 unknown，没查。外壳里要留约 30×20×10 毫米放它，第 5 步画进去。这块小板算在零件清单的“辅料（电子）”一行里（零件编号 aux_electronics），接线表里写成 aux_electronics.某某焊点。"
+  },
+  {
+   "what": "1N4007 二极管 1 只（串在灯环 5 伏供电上）",
+   "why": "灯环吃 5 伏时，数据信号要高于约 3.5 伏才认，主控只给 3.3 伏，可能认不出。用二极管把灯环电压降到约 4.2 伏，它的门槛也降到约 3 伏，3.3 伏信号就够了。价格 unknown，没查。"
+  },
+  {
+   "what": "330Ω 电阻 1 只（串在灯环数据线上，放配电小板上）",
+   "why": "减小数据线上的冲击，保护灯环第一颗灯。用辅料里的电阻。"
+  },
+  {
+   "what": "100µF 16V 电解电容 1 只（灯环电源和地之间，放配电小板上）",
+   "why": "灯环亮度突变时稳住电压，防止主控重启或灯乱闪。注意正负极。价格 unknown，没查。"
+  },
+  {
+   "what": "S8050 三极管 1 只，建议买直插 TO-92 封装",
+   "why": "推动喇叭。第 2 步链接的是贴片 SOT-23，很小，手焊到洞洞板上难；直插版功能一样。直插版价格 unknown，没查。"
+  },
+  {
+   "what": "1kΩ 电阻 1 只（GPIO20 到三极管基极）、10kΩ 电阻 1 只（基极到地）",
+   "why": "1kΩ 把主控脚电流限在约 2.6 毫安；10kΩ 让开机时喇叭不乱响。用辅料里的电阻。"
+  },
+  {
+   "what": "47Ω 0.5W 电阻 1 只（5 伏到喇叭正极）",
+   "why": "喇叭只有 8Ω，直接接 5 伏电流会到 600 多毫安，太响、费电，还可能让 USB 掉电。串 47Ω 后峰值约 91 毫安，声音轻。要 0.5 瓦的，普通 1/4 瓦会发烫。价格 unknown。"
+  },
+  {
+   "what": "1N4148 二极管 1 只（并在喇叭两端，带色环的一头朝 5 伏一侧）",
+   "why": "吸收喇叭线圈断电时的反冲电压，保护三极管。价格 unknown，没查。"
+  },
+  {
+   "what": "硅胶线：26AWG 红黑各约 0.5 米，28AWG 多色共约 2 米；号码标签或白色热缩管",
+   "why": "每根线两头贴编号（W01 到 W22），按编号认线，不按颜色认。辅料里有细导线，够不够要看实际。"
+  }
+ ],
+ "power": {
+  "items": [
+   {
+    "part_id": "esp32_c3_zero",
+    "avg_ma": 25,
+    "peak_ma": 80,
+    "source": "估算：不开无线时芯片约 20~30 毫安；开机瞬间按 80 估。厂家没给整板数，到货可用 USB 电流表实测。"
+   },
+   {
+    "part_id": "oled_13_sh1106",
+    "avg_ma": 8,
+    "peak_ma": 29,
+    "source": "厂家页面：全亮约 29 毫安、全灭约 1 毫安（3.3 伏）。两位大数字约亮 20% 的点，平均按 8 估。"
+   },
+   {
+    "part_id": "ws2812_ring12",
+    "avg_ma": 40,
+    "peak_ma": 125,
+    "source": "估算：程序把亮度上限压到约 40/255；12 颗全亮白光约 125 毫安，倒计时平均一半灯亮按 40 估。不压亮度、全白全亮时可到约 720 毫安（按常见每颗每色 20 毫安估），所以程序必须限亮度。灯全灭时每颗仍有约 1 毫安静态电流（估）。"
+   },
+   {
+    "part_id": "speaker_8ohm_1w",
+    "avg_ma": 1,
+    "peak_ma": 94,
+    "source": "算的：5V÷(8Ω+47Ω)≈91 毫安，加三极管基极约 3 毫安；只在到点响 1~2 秒，平均几乎为 0。"
+   },
+   {
+    "part_id": "ec11_alps",
+    "avg_ma": 0.1,
+    "peak_ma": 0.3,
+    "source": "估算：只在按下或转到接通位置时，内部上拉电阻上有零点几毫安。"
+   }
+  ],
+  "battery_mah": 0,
+  "runtime_h": null,
+  "required_h": null,
+  "total_avg_ma": 74.1,
+  "total_peak_ma": 328.3,
+  "usb_limit_ma": 500,
+  "note": "不带电池，插线一直能用，没有续航问题，所以 runtime_h 和 required_h 留空。平均约 74 毫安（5 伏下约 0.37 瓦），峰值约 328 毫安，在普通电脑 USB 口 500 毫安以内。3.3 伏这一路只带主控、屏和旋钮，峰值约 110 毫安；主控板上的稳压芯片 ME6217 厂家标 800 毫安，够用。",
+  "standby": "没在计时时：灯环全灭、屏 5 分钟后熄灭（程序做），整机估约 33 毫安，约 0.17 瓦。一直插着一年约 1.4 度电。屏一直亮同一个画面会烧屏，程序要做自动熄屏。",
+  "switch": "没有电源开关，断电就是拔 USB 线。没有电池、充电电路、保护板，也没有降压模块。主控板 5V 脚和 USB 口之间有没有防倒灌二极管，厂家资料没写（unknown），所以不要在 5V 脚上另外接电。"
+ }
+}

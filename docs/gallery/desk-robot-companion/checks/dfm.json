@@ -1,0 +1,103 @@
+{
+ "parts": [
+  {
+   "file": "print_base_bottom.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_base_shell.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": 5.3,
+   "knife_edges": 2,
+   "tight_gaps": 0,
+   "overhang_cm2": 5.7
+  },
+  {
+   "file": "print_body_bottom.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": 6.3,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 4.2
+  },
+  {
+   "file": "print_body_top.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 5.2
+  },
+  {
+   "file": "print_face_panel.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_fin_L.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.7
+  },
+  {
+   "file": "print_fin_R.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.7
+  },
+  {
+   "file": "print_head_back.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 3.9
+  },
+  {
+   "file": "print_head_front.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 4.7
+  },
+  {
+   "file": "print_neck.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.3
+  },
+  {
+   "file": "print_test_fit.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 2,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  }
+ ]
+}

@@ -1,0 +1,172 @@
+{
+ "similar": [
+  {
+   "name": "Aranet4 Home",
+   "how": "商品成品。红外式二氧化碳传感器加温湿度，墨水屏，电池供电，手机蓝牙看历史。",
+   "price": "国外零售价：2023 年促销 149 美元，加拿大店 244.99 加元；国内人民币价 unknown",
+   "url": "https://kottke.org/23/12/0043646-this-is-the-lowest-price"
+  },
+  {
+   "name": "青萍空气质量检测仪 2",
+   "how": "商品成品。测二氧化碳、温湿度、PM2.5 等 7 项，彩屏，插电用，可联网。",
+   "price": "中文页面标价 999 元",
+   "url": "https://smartairfilters.com/cn/zh/product/qp-pro-plus-air-monitor/"
+  },
+  {
+   "name": "AirGradient ONE（开源）",
+   "how": "图纸和程序全公开。ESP32-C3 主控，SenseAir S8 红外二氧化碳传感器，另有 PM2.5、小屏和一排灯，可买散件自己装。",
+   "price": "散件套装加拿大店 225 加元；人民币价 unknown",
+   "url": "https://www.cnx-software.com/2023/11/29/airgradient-one-kit-review-an-open-source-indoor-air-quality-monitor/"
+  },
+  {
+   "name": "CO2-Ampel 二氧化碳红绿灯（开源）",
+   "how": "德国学校常用的自制件：ESP8266 开发板 + SCD30 红外二氧化碳传感器 + 12 颗彩灯圆环，按浓度变绿/黄/红。和本产品思路最像。",
+   "price": "开源自制，无标价；零件钱 unknown",
+   "url": "https://github.com/lrswss/co2ampel"
+  }
+ ],
+ "hard_part": {
+  "question": "二氧化碳要测得准，又要零件钱在 200 元以内：用哪种二氧化碳传感器？",
+  "options": [
+   {
+    "name": "STCC4 热导式（DFRobot SEN0678，99 元）",
+    "pros": "真正测二氧化碳，不是估算；自带 SHT40 温湿度，一块板管三样读数；3.3-5V、I2C，耗电极小（持续测约 1mA），自己不发热；价格和货源工作台查过。",
+    "cons": "精度 ±(100ppm+10%)，在 1000ppm 时误差可到约 ±200ppm，比红外式粗一倍；型号较新，现成程序和用的人少；模块尺寸页面没写。"
+   },
+   {
+    "name": "SCD41 光声红外式（DFRobot SEN0536，315 元）",
+    "pros": "精度 ±(40ppm+5%)，三种里最准；自带温湿度；尺寸 32×27×8 毫米写明了；资料和程序最多。",
+    "cons": "一块传感器就 315 元，整机零件钱约 450 元，是上限的两倍多。"
+   },
+   {
+    "name": "ACD10 红外式（奥松，立创编号 C3012634）",
+    "pros": "传统红外原理，精度 ±(50ppm+5%)，接近 SCD41；单买可能很便宜。",
+    "cons": "工作台只查到立创英文站的美元价，国内人民币价 unknown；尺寸 unknown；必须 5V 供电、约 50mA；温度读数解不出来，还要另买温湿度传感器；开源程序标着“实验性”。"
+   }
+  ],
+  "chosen": "STCC4 热导式（DFRobot SEN0678，99 元）"
+ },
+ "route": "A",
+ "route_reason": "不带电池，零件全是小模块。已知尺寸里：光线传感器 20×30 毫米，参考用的 SCD41 模块 32×27×8 毫米，最大的开发板参考 FireBeetle 60×25.4 毫米；几样加起来的体积不到 10×10×10 厘米盒子的百分之五，开发板加模块装得下。主控板、屏幕、灯圈、二氧化碳模块的尺寸商品页没写，到货要量。",
+ "parts": [
+  {
+   "id": "esp32_c3_zero",
+   "name": "ESP32-C3 迷你开发板（主控）",
+   "model": "微雪 ESP32-C3-Zero (ESP32-C3FH4)",
+   "qty": 1,
+   "price_cny": 19.19,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "unknown",
+   "url": "https://www.waveshare.net/shop/ESP32-C3-Zero.htm",
+   "role": "大脑：读传感器、画屏幕、控制灯圈；自带 USB-C 口，直接插电用。不放音乐，不需要经典蓝牙。"
+  },
+  {
+   "id": "stcc4_dfr",
+   "name": "二氧化碳 + 温湿度传感器",
+   "model": "DFRobot Gravity: STCC4 二氧化碳（CO₂）传感器 SEN0678",
+   "qty": 1,
+   "price_cny": 99,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "unknown",
+   "url": "https://www.dfrobot.com.cn/goods-4301.html",
+   "role": "测二氧化碳（热导式，400-5000ppm），板上 SHT40 测温度湿度。页面写：3.3-5V，I2C，持续测量 950μA，峰值 4.2mA。"
+  },
+  {
+   "id": "oled_13_sh1106",
+   "name": "1.3 寸黑白屏",
+   "model": "微雪 1.3inch OLED (B) SH1106 128x64",
+   "qty": 1,
+   "price_cny": 37.37,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "unknown",
+   "url": "https://www.waveshare.net/shop/1.3inch-OLED-B.htm",
+   "role": "正面显示二氧化碳、温度、湿度三个数。比 0.96 寸大，书桌距离看得清，还便宜 2 元。"
+  },
+  {
+   "id": "ws2812_ring12",
+   "name": "12 颗彩灯圆环",
+   "model": "DFRobot WS2812-12 RGB LED Ring DFR0888-12",
+   "qty": 1,
+   "price_cny": 35,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "unknown",
+   "url": "https://www.dfrobot.com.cn/goods-3470.html",
+   "role": "底部一圈灯，绿/橙变色。页面写 3.3-5V，整环最大电流 <100mA。"
+  },
+  {
+   "id": "light_dfr0026",
+   "name": "环境光线传感器",
+   "model": "DFRobot Gravity: 模拟环境光线传感器 DFR0026（PT550 光敏二极管）",
+   "qty": 1,
+   "price_cny": 20,
+   "dims_mm": [
+    20,
+    30,
+    null
+   ],
+   "dims_source": "listing",
+   "url": "https://www.dfrobot.com.cn/goods-75.html",
+   "role": "感知屋里亮不亮，天黑时把灯圈调暗或关掉。"
+  },
+  {
+   "id": "misc_wire_screw",
+   "name": "辅料（线、螺丝、小电阻电容）",
+   "model": "杜邦线/排针、M2 螺丝螺母、灯圈数据线上的小电阻和电源上的电容、热缩管",
+   "qty": 1,
+   "price_cny": 15,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "unknown",
+   "url": "unknown",
+   "role": "估算，没有逐个查价：线一包约 5 元、螺丝一小包约 5 元、电阻电容热缩管约 5 元。"
+  },
+  {
+   "id": "misc_shell_print",
+   "name": "外壳打印耗材",
+   "model": "PLA 打印料",
+   "qty": 1,
+   "price_cny": 8,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "unknown",
+   "url": "unknown",
+   "role": "估算：外壳约 80 克，按打印料每公斤约 100 元估。不含打印机，也不含外包打印的加工费。"
+  }
+ ],
+ "bom_total_cny": 233.56,
+ "within_cap": false,
+ "over_cap_options": [
+  "把零件上限放宽到约 235 元（售价跟着约 700 元）。功能一样不砍，最省事。",
+  "屏幕、灯圈、光线传感器改在网店买无牌模块，光线传感器换成几毛钱的光敏电阻。可能降到 200 元以内，但这些价格工作台没核实，质量参差，要自己比价、到货自己试。",
+  "去掉小屏幕，只留灯圈。省 37.37 元，降到约 196 元；代价是看不到具体读数，丢掉一条必须功能。"
+ ],
+ "verdict": "有条件能做",
+ "conditions": [
+  "零件钱约 233.56 元，比上限 200 元多约 33.56 元，要用户决定怎么处理。",
+  "二氧化碳传感器选的是 STCC4，精度比红外式粗（1000ppm 时约 ±200ppm）。够判断“该开窗了”，但不是专业仪器的准度；要更准就换 SCD41，零件钱约 450 元。",
+  "温湿度传感器要和主控、灯圈隔开放，外壳要开通气孔，不然温度会读高、二氧化碳反应变慢。",
+  "主控板、屏幕、灯圈、二氧化碳模块的尺寸商品页没写，到货要量过再画外壳。"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "requirement": "Must have 1a: dark wood-look frame that stands upright with a slight backward lean on a built-in foot.",
+   "status": "ok",
+   "evidence": "05-structure/assembly.step and render_hero.png: walnut-look PLA front frame, 12-degree easel leg screwed to the back cover. checks/clash.json: 10 parts, 0 clashes. checks/slice.json: all 3 printed parts slice with no warnings (about 7.5 hours of printing). Not yet printed or stood on a real desk."
+  },
+  {
+   "requirement": "Must have 1b: 4-inch color screen that plays short silent video loops smoothly.",
+   "status": "unverified",
+   "evidence": "02-plan/plan.json picks the Waveshare ESP32-S3-LCD-4 (4-inch, 480x480). The video player is not written yet: 06-firmware/src/main.cpp is a self-test only, and it does not draw on the screen. Frame rate is untested (similar hobby projects report about 15-20 frames per second)."
+  },
+  {
+   "requirement": "Must have 2: send new clips from a phone over home Wi-Fi with no app, through a web page the frame hosts.",
+   "status": "unverified",
+   "evidence": "Chosen in step 1 and 2 (decisions.json). The firmware does not include the web page or the in-browser clip shrinking yet. The self-test only checks that the Wi-Fi radio can see networks (06-firmware/selftest.json)."
+  },
+  {
+   "requirement": "Must have 3: wakes when someone walks by and turns the screen off when the room is empty.",
+   "status": "unverified",
+   "evidence": "Wiring in 04-wiring/wiring.md (motion sensor through a PCF8574 input board at address 0x20). checks/native_test.json: 6 of 6 logic tests pass on the computer, including 'screen turns off after idle and back on' (5 minutes). The real sensor, input board and screen on/off have not been tested on hardware. checks/qemu.json: chip boot simulation was skipped because it does not support this chip."
+  },
+  {
+   "requirement": "Must have 4: powered by a USB-C cable, no battery.",
+   "status": "ok",
+   "evidence": "02-plan/plan.json and 04-wiring/wiring.md: no battery part, power comes in through the board's USB-C via a panel-mount USB-C socket on the back cover (05-structure/assembly_path.md)."
+  },
+  {
+   "requirement": "Must have 5: stores at least a few dozen short clips on the frame so it plays without internet.",
+   "status": "unverified",
+   "evidence": "A 16-32 GB microSD card in the board's slot (02-plan/plan.json). The card slot is not tested by the self-test (06-firmware/selftest.json, not_checked). How many clips fit depends on clip length and quality, which are not set yet."
+  },
+  {
+   "requirement": "Parts cost limit: 213 CNY.",
+   "status": "warn",
+   "evidence": "Known prices add up to 228.45 CNY (bom.csv), 15.45 CNY over. You answered the over-limit question with: \"Accepted in the studio\" (asks.json). That answer was for about 228 CNY. Since then the wiring and case steps added parts with no checked price: the PCF8574 input board, a panel-mount USB-C extension, a 6x6 mm button and two resistors. So the real total is higher than 228.45 CNY, by an unknown amount."
+  },
+  {
+   "requirement": "Selling price limit: about 639 CNY ($90).",
+   "status": "unverified",
+   "evidence": "No selling price has been set. Note: the parts limit was set as one third of the price. With parts at 228.45 CNY or more, that same rule would put the price at about 685 CNY or more, which is over 639 CNY."
+  },
+  {
+   "requirement": "Size limit: 150 wide x 50 deep x 130 tall mm, foot included.",
+   "status": "ok",
+   "evidence": "05-structure/structure.json: the 3D model is 124 wide x 47.4 deep x 125 tall mm. The USB-C plug sticks out about 20-25 mm behind when plugged in (not counted). This assumes the screen board is 12 mm thick and its USB-C port is on an edge; both are unknown until the board is measured."
+  },
+  {
+   "requirement": "Weight limit: 350 g.",
+   "status": "unverified",
+   "evidence": "05-structure/structure.json: plastic about 120 g and window about 14 g. The screen board's weight is not published, so the total is unknown. Very likely under 350 g, but not confirmed."
+  },
+  {
+   "requirement": "Power: runs from a common 5 V / 2 A phone charger.",
+   "status": "unverified",
+   "evidence": "04-wiring/wiring.md: the screen board's current draw is not published. Only the motion sensor's standby draw is known (about 0.05 mA)."
+  }
+ ]
+}

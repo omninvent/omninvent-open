@@ -1,0 +1,16 @@
+{
+ "n_parts": 6,
+ "order": [],
+ "checks": 0,
+ "blocked": [],
+ "loose": [],
+ "errors": [
+  "装配体里的 print_base 没有出现在装配顺序里",
+  "装配体里的 print_top 没有出现在装配顺序里",
+  "装配体里的 print_bracket 没有出现在装配顺序里",
+  "装配体里的 lcd_154_st7789 没有出现在装配顺序里",
+  "装配体里的 ws2812_ring12 没有出现在装配顺序里",
+  "装配体里的 esp32_c3_zero 没有出现在装配顺序里"
+ ],
+ "seconds": 0.2
+}

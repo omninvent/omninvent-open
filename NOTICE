@@ -1,0 +1,34 @@
+Omninvent Open
+Copyright 2026 Omninvent
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). This covers the code in starter/ and benchmark/,
+the benchmark data, and the designs, documents, firmware and renders in docs/.
+
+Third-party software redistributed in this repository
+
+- docs/gallery/desk-weather-clock/explainer/machine-lab-kit.js contains:
+    lab-kit.js from Machine Skill, MIT License, Copyright (c) 2026 Air Supply Technologies Inc. (Airsup),
+    modified (no network download; options intro, keys, maxPixelRatio added);
+    three.js r170 with addons, MIT License, Copyright (c) 2010-2024 three.js authors.
+  The full text of both licences is at the top of that file, as the MIT License requires.
+
+Artworks shown on device screens in renders (docs/assets/living-portrait/screen.jpg,
+docs/assets/living-photo-frame/screen.jpg, screen-2.jpg, and the renders and
+animations made with them)
+
+- Self-Portrait, Rembrandt, 1660. The Metropolitan Museum of Art, Open Access (public domain).
+- Self-Portrait with a Straw Hat, Vincent van Gogh, 1887. The Metropolitan Museum of Art, Open Access
+  (public domain).
+- Wheat Field with Cypresses, Vincent van Gogh, 1889. The Metropolitan Museum of Art, Open Access
+  (public domain).
+
+Third-party software referenced but not redistributed
+
+- Pages under docs/ and starter/ load three.js r170 (MIT License) from a public CDN at view time.
+- Firmware projects under docs/gallery/*/06-firmware/ list their libraries in platformio.ini. The libraries
+  are fetched at build time under their own licences.
+- templates/ contains no code or CAD from other projects. Each template is built on one open design:
+    voice-core-xiaozhi: built on xiaozhi-esp32 (MIT)
+    quadruped-sesame: built on Sesame Robot (Apache-2.0)
+    eink-weather: built on esp32-weather-epd (GPL-3.0)
+    so-arm101-companion: built on SO-ARM100 (Apache-2.0)

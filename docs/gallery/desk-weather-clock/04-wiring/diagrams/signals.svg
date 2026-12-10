@@ -1,0 +1,320 @@
+<svg width="1019" height="306" style="max-width:100%;height:auto;min-width:784px" class="sc-svg sc-still" id="谁和主控说话-emqu9n" xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 784 235" role="img" aria-labelledby="谁和主控说话-emqu9n-title 谁和主控说话-emqu9n-desc" lang="zh-CN" data-sc-type="architecture" data-sc-slug="谁和主控说话" data-sc-steps="3"><title id="谁和主控说话-emqu9n-title">谁和主控说话</title><style>#谁和主控说话-emqu9n{--sc-paper:#f4f2ec;--sc-paper-2:#e9e7e1;--sc-ink:#1c1a15;--sc-ink-strong:#0e0d0b;--sc-muted:#5d584c;--sc-soft:#8c8a85;--sc-rule:rgba(28,26,21,0.12);--sc-rule-solid:#bcbab4;--sc-accent:#2f8f57;--sc-accent-tint:rgba(47,143,87,0.1);--sc-link:#2f8f57;--sc-node:#faf9f6;--sc-store:rgba(28,26,21,0.05);--sc-external:rgba(28,26,21,0.025);--sc-series-1:#6b8f71;--sc-series-2:#c08a3e;--sc-series-3:#8a6fb0;--sc-series-4:#b5604b;--sc-series-5:#5f7f9e;--sc-ax-shade:#1c1a15;--sc-ax-lift:#ffffff;--sc-ax-screen:#24252b;--sc-ax-dark-edge:rgba(255,255,255,0);--sc-ax-t-o:0;--sc-ax-l-o:0.07;--sc-ax-r-o:0.16;--sc-on-v00:#000000;--sc-on-v01:#000000;--sc-on-v10:#ffffff;--sc-on-v11:#ffffff;--sc-font-serif:'Fraunces', 'Noto Serif', Georgia, serif;--sc-font-sans:'IBM Plex Sans', 'Noto Sans', system-ui, sans-serif;--sc-font-mono:'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;}
+#谁和主控说话-emqu9n.sc-svg{font-family:var(--sc-font-sans);color:var(--sc-ink);direction:ltr}
+#谁和主控说话-emqu9n .sc-mark{opacity:.88;pointer-events:none}
+#谁和主控说话-emqu9n .sc-mark-word{fill:var(--sc-ink)}
+#谁和主控说话-emqu9n .sc-bg{fill:var(--sc-paper)}
+#谁和主控说话-emqu9n .n-mask{fill:var(--sc-paper)}
+#谁和主控说话-emqu9n .n-box{fill:var(--sc-node);stroke:var(--sc-ink);stroke-width:1}
+#谁和主控说话-emqu9n .k-focal .n-box{fill:var(--sc-accent-tint);stroke:var(--sc-accent);stroke-width:1.2}
+#谁和主控说话-emqu9n .k-store .n-box{fill:var(--sc-store);stroke:var(--sc-muted)}
+#谁和主控说话-emqu9n .k-external .n-box{fill:var(--sc-external);stroke:var(--sc-soft)}
+#谁和主控说话-emqu9n .k-input .n-box{fill:var(--sc-external);stroke:var(--sc-soft)}
+#谁和主控说话-emqu9n .k-optional .n-box{fill:transparent;stroke:var(--sc-soft);stroke-dasharray:4 3}
+#谁和主控说话-emqu9n .k-security .n-box{fill:var(--sc-accent-tint);stroke:var(--sc-accent);stroke-opacity:.55;stroke-dasharray:4 4}
+#谁和主控说话-emqu9n .k-muted .n-box{fill:var(--sc-store);stroke:var(--sc-rule-solid)}
+#谁和主控说话-emqu9n .n-label{fill:var(--sc-ink);font-size:12px;font-weight:600}
+#谁和主控说话-emqu9n .n-sub{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9px}
+#谁和主控说话-emqu9n .n-icon{fill:none;stroke:var(--sc-muted);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#谁和主控说话-emqu9n .k-focal .n-icon{stroke:var(--sc-accent)}
+#谁和主控说话-emqu9n .n-tag{fill:var(--sc-soft);font-family:var(--sc-font-mono);font-size:7px;letter-spacing:.12em;text-transform:uppercase}
+#谁和主控说话-emqu9n .n-tag-box{fill:none;stroke:var(--sc-rule-solid);stroke-width:.8}
+#谁和主控说话-emqu9n .k-focal .n-tag{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .k-focal .n-tag-box{stroke:var(--sc-accent);stroke-opacity:.5}
+#谁和主控说话-emqu9n .e-line{fill:none;stroke:var(--sc-muted);stroke-width:1.1}
+#谁和主控说话-emqu9n .ek-primary .e-line{stroke:var(--sc-accent);stroke-width:1.4}
+#谁和主控说话-emqu9n .ek-link .e-line{stroke:var(--sc-link);stroke-width:1.2}
+#谁和主控说话-emqu9n .ek-async .e-line,#谁和主控说话-emqu9n .ek-return .e-line{stroke-width:1}
+#谁和主控说话-emqu9n .ek-muted .e-line{stroke:var(--sc-soft);stroke-width:1}
+#谁和主控说话-emqu9n .e-label{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.06em;text-transform:uppercase}
+#谁和主控说话-emqu9n .ek-primary .e-label{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .ek-link .e-label{fill:var(--sc-link)}
+#谁和主控说话-emqu9n .e-label-bg{fill:var(--sc-paper)}
+#谁和主控说话-emqu9n .m-default{fill:var(--sc-muted)}#谁和主控说话-emqu9n .m-primary{fill:var(--sc-accent)}#谁和主控说话-emqu9n .m-link{fill:var(--sc-link)}#谁和主控说话-emqu9n .m-muted{fill:var(--sc-soft)}
+#谁和主控说话-emqu9n .g-box{fill:var(--sc-ink);fill-opacity:.018;stroke:var(--sc-rule);stroke-width:.8}
+#谁和主控说话-emqu9n .g-box.g-dashed{stroke-dasharray:4 4;stroke:var(--sc-soft);stroke-opacity:.6}
+#谁和主控说话-emqu9n .g-label{fill:var(--sc-soft);font-family:var(--sc-font-mono);font-size:7px;letter-spacing:.16em;text-transform:uppercase}
+#谁和主控说话-emqu9n .g-label-bg{fill:var(--sc-paper)}
+#谁和主控说话-emqu9n .lg-rule{stroke:var(--sc-rule);stroke-width:.8}
+#谁和主控说话-emqu9n .lg-title{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.18em}
+#谁和主控说话-emqu9n .lg-text{fill:var(--sc-muted);font-size:9px}
+#谁和主控说话-emqu9n .ax-line{stroke:var(--sc-rule-solid);stroke-width:1}
+#谁和主控说话-emqu9n .ax-grid{stroke:var(--sc-rule);stroke-width:.8}
+#谁和主控说话-emqu9n .ax-text{fill:var(--sc-soft);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.04em}
+#谁和主控说话-emqu9n .ax-label{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+#谁和主控说话-emqu9n .c-cat{fill:var(--sc-muted);font-size:10px}
+#谁和主控说话-emqu9n .c-val{fill:var(--sc-ink);font-family:var(--sc-font-mono);font-size:9px}
+#谁和主控说话-emqu9n .c-bar{fill:var(--sc-muted);fill-opacity:.38}
+#谁和主控说话-emqu9n .c-bar.is-focal{fill:var(--sc-accent);fill-opacity:1}
+#谁和主控说话-emqu9n .c-val.is-focal{fill:var(--sc-accent);font-weight:500}
+#谁和主控说话-emqu9n .s-1{fill:var(--sc-series-1)}#谁和主控说话-emqu9n .s-2{fill:var(--sc-series-2)}#谁和主控说话-emqu9n .s-3{fill:var(--sc-series-3)}#谁和主控说话-emqu9n .s-4{fill:var(--sc-series-4)}#谁和主控说话-emqu9n .s-5{fill:var(--sc-series-5)}
+#谁和主控说话-emqu9n .sk-node{fill:var(--sc-muted)}
+#谁和主控说话-emqu9n .sk-node.is-focal{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .sk-link{fill:var(--sc-muted);fill-opacity:.14}
+#谁和主控说话-emqu9n .sk-link.is-focal{fill:var(--sc-accent);fill-opacity:.28}
+#谁和主控说话-emqu9n .sk-label{fill:var(--sc-ink);font-size:11px;font-weight:500;paint-order:stroke;stroke:var(--sc-paper);stroke-width:3px;stroke-linejoin:round}
+#谁和主控说话-emqu9n .sk-val{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9px;paint-order:stroke;stroke:var(--sc-paper);stroke-width:3px;stroke-linejoin:round}
+#谁和主控说话-emqu9n .q-life{stroke:var(--sc-rule-solid);stroke-width:1;stroke-dasharray:3 4}
+#谁和主控说话-emqu9n .q-frag{fill:none;stroke:var(--sc-soft);stroke-width:.8}
+#谁和主控说话-emqu9n .q-frag-tag{fill:var(--sc-paper-2);stroke:var(--sc-soft);stroke-width:.8}
+#谁和主控说话-emqu9n .q-frag-text{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+#谁和主控说话-emqu9n .q-num{fill:var(--sc-soft);font-family:var(--sc-font-mono);font-size:8px}
+#谁和主控说话-emqu9n .q-note{fill:var(--sc-paper-2);stroke:var(--sc-rule-solid);stroke-width:.8}
+#谁和主控说话-emqu9n .q-note-text{fill:var(--sc-muted);font-size:10px;font-style:italic;font-family:var(--sc-font-serif)}
+#谁和主控说话-emqu9n .n-head{fill:var(--sc-ink);fill-opacity:.035;stroke:none}
+#谁和主控说话-emqu9n .k-focal .n-head{fill:var(--sc-accent);fill-opacity:.08}
+#谁和主控说话-emqu9n .n-rule{stroke:var(--sc-rule-solid);stroke-width:.8}
+#谁和主控说话-emqu9n .n-field{fill:var(--sc-ink);font-size:10px}
+#谁和主控说话-emqu9n .n-field-t{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9px}
+#谁和主控说话-emqu9n .n-key{font-family:var(--sc-font-mono);font-size:7.5px;letter-spacing:.06em;fill:var(--sc-soft)}
+#谁和主控说话-emqu9n .n-key-pk{fill:var(--sc-accent)}#谁和主控说话-emqu9n .n-key-fk{fill:var(--sc-link)}
+#谁和主控说话-emqu9n .sh-start .n-box{fill:var(--sc-ink);stroke:none}
+#谁和主控说话-emqu9n .sh-end .n-box{fill:var(--sc-paper);stroke:var(--sc-ink);stroke-width:1.2}
+#谁和主控说话-emqu9n .n-dot{fill:var(--sc-ink)}
+#谁和主控说话-emqu9n .n-status{stroke:var(--sc-paper);stroke-width:1.5}
+#谁和主控说话-emqu9n .st-ok{fill:var(--sc-series-1)}#谁和主控说话-emqu9n .st-risk{fill:var(--sc-series-2)}#谁和主控说话-emqu9n .st-legacy{fill:var(--sc-series-5)}#谁和主控说话-emqu9n .st-retire{fill:var(--sc-series-4)}
+#谁和主控说话-emqu9n .n-change{fill:var(--sc-accent);font-family:var(--sc-font-mono);font-size:7.5px;letter-spacing:.12em}
+#谁和主控说话-emqu9n .ch-added .n-box{stroke:var(--sc-accent);stroke-width:1.3}
+#谁和主控说话-emqu9n .ch-removed{opacity:.55}#谁和主控说话-emqu9n .ch-removed .n-box{stroke-dasharray:4 3;stroke:var(--sc-soft)}#谁和主控说话-emqu9n .ch-removed .n-label{text-decoration:line-through}
+#谁和主控说话-emqu9n .ch-removed .n-change{fill:var(--sc-soft)}
+#谁和主控说话-emqu9n .ch-changed .n-box{stroke:var(--sc-accent);stroke-dasharray:6 2}
+#谁和主控说话-emqu9n .sc-edge.ch-added .e-line{stroke:var(--sc-accent)}#谁和主控说话-emqu9n .sc-edge.ch-removed .e-line{stroke-dasharray:3 3}
+#谁和主控说话-emqu9n .e-line.dashed{stroke-dasharray:4 3}
+#谁和主控说话-emqu9n .ek-rel .e-line{stroke:var(--sc-muted);stroke-width:1}
+#谁和主控说话-emqu9n .e-glyph.stroke{fill:none;stroke:var(--sc-muted);stroke-width:1}
+#谁和主控说话-emqu9n .e-glyph.hollow{fill:var(--sc-paper);stroke:var(--sc-muted);stroke-width:1}
+#谁和主控说话-emqu9n .e-glyph.filled{fill:var(--sc-muted);stroke:var(--sc-muted);stroke-width:1}
+#谁和主控说话-emqu9n .lane-band{fill:var(--sc-ink);fill-opacity:.022}
+#谁和主控说话-emqu9n .lane-band.alt{fill-opacity:0}
+#谁和主控说话-emqu9n .lane-rule{stroke:var(--sc-rule);stroke-width:.8}
+#谁和主控说话-emqu9n .lane-label{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+#谁和主控说话-emqu9n .loop-center{fill:var(--sc-ink);font-family:var(--sc-font-serif);font-size:20px}
+#谁和主控说话-emqu9n .nest-mask{fill:var(--sc-paper)}
+#谁和主控说话-emqu9n .nest-box{fill:var(--sc-ink);fill-opacity:.025;stroke:var(--sc-rule-solid);stroke-width:.9}
+#谁和主控说话-emqu9n .nest-d0 .nest-box{fill-opacity:.012}#谁和主控说话-emqu9n .nest-d2 .nest-box{fill-opacity:.04}#谁和主控说话-emqu9n .nest-d3 .nest-box{fill-opacity:.055}
+#谁和主控说话-emqu9n .k-focal .nest-box{fill:var(--sc-accent-tint);fill-opacity:1;stroke:var(--sc-accent)}
+#谁和主控说话-emqu9n .nest-label{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase}
+#谁和主控说话-emqu9n .chip{fill:var(--sc-paper-2);stroke:var(--sc-rule);stroke-width:.8}
+#谁和主控说话-emqu9n .chip-text{fill:var(--sc-ink);font-size:10px}
+#谁和主控说话-emqu9n .k-focal .chip{fill:var(--sc-paper);stroke:var(--sc-accent);stroke-opacity:.4}
+#谁和主控说话-emqu9n .venn-c{fill:var(--sc-muted);fill-opacity:.07;stroke:var(--sc-muted);stroke-width:1}
+#谁和主控说话-emqu9n .vs-2 .venn-c{fill:var(--sc-series-2);stroke:var(--sc-series-2);fill-opacity:.09}
+#谁和主控说话-emqu9n .vs-3 .venn-c{fill:var(--sc-series-1);stroke:var(--sc-series-1);fill-opacity:.09}
+#谁和主控说话-emqu9n .venn.k-focal .venn-c{fill:var(--sc-accent);stroke:var(--sc-accent);fill-opacity:.09}
+#谁和主控说话-emqu9n .venn-label{fill:var(--sc-ink);font-size:13px;font-weight:600}
+#谁和主控说话-emqu9n .venn-ov{fill:var(--sc-muted);font-family:var(--sc-font-serif);font-style:italic;font-size:13px}
+#谁和主控说话-emqu9n .venn-ov.is-focal{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .fb-spine{stroke-width:1.6}
+#谁和主控说话-emqu9n .fb-tick{stroke:var(--sc-rule-solid);stroke-width:.8}
+#谁和主控说话-emqu9n .fb-cat{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9px;letter-spacing:.14em}
+#谁和主控说话-emqu9n .fb-cat.is-focal{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .fb-cause{fill:var(--sc-ink);font-size:10px}
+#谁和主控说话-emqu9n .kb-col{fill:var(--sc-ink);fill-opacity:.025;stroke:var(--sc-rule);stroke-width:.8;rx:8}
+#谁和主控说话-emqu9n .kb-col.is-over{stroke:var(--sc-accent);stroke-opacity:.6}
+#谁和主控说话-emqu9n .kb-head{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8.5px;letter-spacing:.14em}
+#谁和主控说话-emqu9n .kb-count{fill:var(--sc-soft);font-family:var(--sc-font-mono);font-size:9px}
+#谁和主控说话-emqu9n .kb-count.is-over{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .kb-card{fill:var(--sc-ink);font-size:11px;font-weight:500}
+#谁和主控说话-emqu9n .sm-act{fill:var(--sc-ink)}
+#谁和主控说话-emqu9n .sm-activity.k-focal .sm-act{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .sm-act-text{fill:var(--sc-paper);font-size:11px;font-weight:600}
+#谁和主控说话-emqu9n .q-frame{fill:none;stroke:var(--sc-rule-solid);stroke-width:1}
+#谁和主控说话-emqu9n .q-focal{fill:var(--sc-accent-tint)}
+#谁和主控说话-emqu9n .q-title{fill:var(--sc-soft);font-family:var(--sc-font-mono);font-size:8.5px;letter-spacing:.14em}
+#谁和主控说话-emqu9n .quad.k-focal .q-title,#谁和主控说话-emqu9n .quad.k-focal .q-title-big{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .q-title-big{fill:var(--sc-ink);font-family:var(--sc-font-serif);font-size:19px}
+#谁和主控说话-emqu9n .q-item{fill:var(--sc-muted);font-size:11px}
+#谁和主控说话-emqu9n .q-dot{fill:var(--sc-muted)}
+#谁和主控说话-emqu9n .q-pt.k-focal .q-dot{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .q-pt-label{fill:var(--sc-ink);font-size:10.5px;font-weight:500}
+#谁和主控说话-emqu9n .q-pt.k-focal .q-pt-label{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .mx-col{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.08em}
+#谁和主控说话-emqu9n .mx-row{fill:var(--sc-ink);font-size:11px;font-weight:500}
+#谁和主控说话-emqu9n .mx-band{fill:var(--sc-ink);fill-opacity:.025}
+#谁和主控说话-emqu9n .mx-g.fill{fill:var(--sc-ink)}#谁和主控说话-emqu9n .mx-g.ring{fill:none;stroke:var(--sc-ink);stroke-width:1}
+#谁和主控说话-emqu9n .mx-g.dashed{stroke-dasharray:2 2}#谁和主控说话-emqu9n .mx-g.admin{fill:var(--sc-accent)}#谁和主控说话-emqu9n .mx-g.none{fill:var(--sc-soft)}
+#谁和主控说话-emqu9n .mx-r.k-focal .mx-row{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .tl-axis{stroke:var(--sc-ink);stroke-width:1.2}
+#谁和主控说话-emqu9n .tl-stem{stroke:var(--sc-rule-solid);stroke-width:.8}
+#谁和主控说话-emqu9n .tl-dot{fill:var(--sc-paper);stroke:var(--sc-ink);stroke-width:1.4}
+#谁和主控说话-emqu9n .tl-ev.k-focal .tl-dot{fill:var(--sc-accent);stroke:var(--sc-accent)}
+#谁和主控说话-emqu9n .tl-ev.k-focal .tl-label{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .tl-label{font-size:11px}
+#谁和主控说话-emqu9n .tl-when{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9px;letter-spacing:.04em}
+#谁和主控说话-emqu9n .tl-period{fill:var(--sc-ink);fill-opacity:.07}
+#谁和主控说话-emqu9n .tl-period.is-focal{fill:var(--sc-accent);fill-opacity:.16}
+#谁和主控说话-emqu9n .tl-period-text{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.08em}
+#谁和主控说话-emqu9n .g-task{fill:var(--sc-ink);font-size:11px}
+#谁和主控说话-emqu9n .g-bar{fill:var(--sc-muted);fill-opacity:.45}
+#谁和主控说话-emqu9n .g-bar.is-focal{fill:var(--sc-accent);fill-opacity:1}
+#谁和主控说话-emqu9n .g-bar.is-done{fill-opacity:.2}
+#谁和主控说话-emqu9n .g-done{fill:var(--sc-muted);font-size:10px}
+#谁和主控说话-emqu9n .g-mile{fill:var(--sc-ink)}
+#谁和主控说话-emqu9n .k-focal .g-mile{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .g-today{stroke:var(--sc-accent);stroke-width:1;stroke-dasharray:3 3}
+#谁和主控说话-emqu9n .g-today-text{fill:var(--sc-accent);font-family:var(--sc-font-mono);font-size:7.5px;letter-spacing:.14em}
+#谁和主控说话-emqu9n .jr-band{fill:var(--sc-ink);fill-opacity:.025}#谁和主控说话-emqu9n .jr-band.alt{fill-opacity:0}
+#谁和主控说话-emqu9n .jr-stage{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8.5px;letter-spacing:.14em}
+#谁和主控说话-emqu9n .jr-curve{stroke:var(--sc-ink);stroke-width:1.6}
+#谁和主控说话-emqu9n .jr-dot{fill:var(--sc-paper);stroke:var(--sc-ink);stroke-width:1.4}
+#谁和主控说话-emqu9n .jr-dot.is-pain,#谁和主控说话-emqu9n .jr-dot.is-focal{fill:var(--sc-accent);stroke:var(--sc-accent)}
+#谁和主控说话-emqu9n .jr-step{fill:var(--sc-ink);font-size:10.5px;font-weight:500}
+#谁和主控说话-emqu9n .jr-note{fill:var(--sc-muted);font-family:var(--sc-font-serif);font-style:italic;font-size:11px;paint-order:stroke;stroke:var(--sc-paper);stroke-width:4px;stroke-linejoin:round}
+#谁和主控说话-emqu9n .jr-note.is-pain{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .ln{fill:none;stroke-width:1.6;stroke:var(--sc-muted)}
+#谁和主控说话-emqu9n .ln.is-focal{stroke:var(--sc-accent);stroke-width:2.2}#谁和主控说话-emqu9n .ln.is-muted{stroke:var(--sc-soft);stroke-opacity:.55}
+#谁和主控说话-emqu9n .ln-1{stroke:var(--sc-series-1)}#谁和主控说话-emqu9n .ln-2{stroke:var(--sc-series-2)}#谁和主控说话-emqu9n .ln-3{stroke:var(--sc-series-3)}#谁和主控说话-emqu9n .ln-4{stroke:var(--sc-series-4)}#谁和主控说话-emqu9n .ln-5{stroke:var(--sc-series-5)}
+#谁和主控说话-emqu9n .ln-pt{fill:var(--sc-paper);stroke-width:1.4}
+#谁和主控说话-emqu9n .ln-pt.is-focal{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .ln-label{font-size:10.5px;font-weight:500;fill:var(--sc-muted)}
+#谁和主控说话-emqu9n .is-muted-t{fill:var(--sc-soft)}
+#谁和主控说话-emqu9n .ln-1-t{fill:var(--sc-series-1)}#谁和主控说话-emqu9n .ln-2-t{fill:var(--sc-series-2)}#谁和主控说话-emqu9n .ln-3-t{fill:var(--sc-series-3)}#谁和主控说话-emqu9n .ln-4-t{fill:var(--sc-series-4)}#谁和主控说话-emqu9n .ln-5-t{fill:var(--sc-series-5)}
+#谁和主控说话-emqu9n .ln-area{fill:var(--sc-muted);fill-opacity:.08}#谁和主控说话-emqu9n .ln-area.is-focal{fill:var(--sc-accent);fill-opacity:.1}
+#谁和主控说话-emqu9n .rg-area{fill:var(--sc-muted);fill-opacity:.18}#谁和主控说话-emqu9n .rg-area.is-focal{fill:var(--sc-accent);fill-opacity:.28}
+#谁和主控说话-emqu9n .rg-line{fill:none;stroke:var(--sc-ink);stroke-width:1.1}#谁和主控说话-emqu9n .rg-line.is-focal{stroke:var(--sc-accent)}
+#谁和主控说话-emqu9n .st-area{fill-opacity:.55;stroke:var(--sc-paper);stroke-width:1}
+#谁和主控说话-emqu9n .st-area.is-focal{fill:var(--sc-accent);fill-opacity:.75}
+#谁和主控说话-emqu9n .st-label{fill:var(--sc-ink-strong);font-size:10px;font-weight:600}
+#谁和主控说话-emqu9n .is-focal-t{fill:var(--sc-accent)!important}
+#谁和主控说话-emqu9n .sp-dot{fill:var(--sc-muted);fill-opacity:.55;stroke:var(--sc-paper);stroke-width:.8}
+#谁和主控说话-emqu9n .sp-dot.is-bubble{fill-opacity:.25;stroke:var(--sc-muted);stroke-opacity:.7}
+#谁和主控说话-emqu9n .sp-dot.is-focal{fill:var(--sc-accent);fill-opacity:.9;stroke:var(--sc-accent)}
+#谁和主控说话-emqu9n .sp-label{fill:var(--sc-ink);font-size:10px;font-weight:500}
+#谁和主控说话-emqu9n .rd-area{fill:var(--sc-muted);fill-opacity:.1}#谁和主控说话-emqu9n .rd-line{fill:none;stroke:var(--sc-muted);stroke-width:1.4}
+#谁和主控说话-emqu9n .rd-area.is-focal{fill:var(--sc-accent);fill-opacity:.16}#谁和主控说话-emqu9n .rd-line.is-focal{stroke:var(--sc-accent);stroke-width:2}
+#谁和主控说话-emqu9n .rd-area.is-muted{fill-opacity:.04}#谁和主控说话-emqu9n .rd-line.is-muted{stroke:var(--sc-soft)}
+#谁和主控说话-emqu9n .rd-area.s-1,#谁和主控说话-emqu9n .rd-area.s-2,#谁和主控说话-emqu9n .rd-area.s-3,#谁和主控说话-emqu9n .rd-area.s-4,#谁和主控说话-emqu9n .rd-area.s-5{fill-opacity:.14}
+#谁和主控说话-emqu9n .rd-line.s-1{stroke:var(--sc-series-1)}#谁和主控说话-emqu9n .rd-line.s-2{stroke:var(--sc-series-2)}#谁和主控说话-emqu9n .rd-line.s-3{stroke:var(--sc-series-3)}#谁和主控说话-emqu9n .rd-line.s-4{stroke:var(--sc-series-4)}#谁和主控说话-emqu9n .rd-line.s-5{stroke:var(--sc-series-5)}
+#谁和主控说话-emqu9n .rd-pt{fill:var(--sc-paper);stroke:var(--sc-muted)}#谁和主控说话-emqu9n .rd-pt.is-focal{stroke:var(--sc-accent)}
+#谁和主控说话-emqu9n .rd-key{fill:var(--sc-muted)}#谁和主控说话-emqu9n .rd-key.is-focal{fill:var(--sc-accent)}#谁和主控说话-emqu9n .rd-key.is-muted{fill:var(--sc-soft)}
+#谁和主控说话-emqu9n .rd-ring{fill:none}
+#谁和主控说话-emqu9n .pl-stem{stroke:var(--sc-muted);stroke-width:1.4}#谁和主控说话-emqu9n .pl-stem.is-focal{stroke:var(--sc-accent);stroke-width:2}
+#谁和主控说话-emqu9n .pl-dot{fill:var(--sc-muted)}#谁和主控说话-emqu9n .pl-dot.is-focal{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .wf-bar{fill:var(--sc-muted);fill-opacity:.4}
+#谁和主控说话-emqu9n .wf-up{fill:var(--sc-series-1);fill-opacity:.75}#谁和主控说话-emqu9n .wf-down{fill:var(--sc-series-4);fill-opacity:.75}
+#谁和主控说话-emqu9n .wf-total{fill:var(--sc-ink);fill-opacity:.82}
+#谁和主控说话-emqu9n .wf-bar.is-focal{fill:var(--sc-accent);fill-opacity:1}
+#谁和主控说话-emqu9n .wf-link{stroke:var(--sc-soft);stroke-width:.8;stroke-dasharray:2 2}
+#谁和主控说话-emqu9n .tm-cell{fill:var(--sc-muted);fill-opacity:.16;stroke:var(--sc-paper);stroke-width:1}
+#谁和主控说话-emqu9n .tm-cell.is-focal{fill:var(--sc-accent);fill-opacity:.85}
+#谁和主控说话-emqu9n .tm-sub{fill:var(--sc-paper);fill-opacity:.55}
+#谁和主控说话-emqu9n .tm-label{fill:var(--sc-ink);font-size:11px;font-weight:600}#谁和主控说话-emqu9n .tm-label.is-focal{fill:var(--sc-paper)}
+#谁和主控说话-emqu9n .tm-val{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9px}#谁和主控说话-emqu9n .tm-val.is-focal{fill:var(--sc-paper);fill-opacity:.85}
+#谁和主控说话-emqu9n .tm-sub-label{fill:var(--sc-muted);font-size:9.5px}
+#谁和主控说话-emqu9n .hm-cell.hm-pos{fill:var(--sc-accent)}#谁和主控说话-emqu9n .hm-cell.hm-neg{fill:var(--sc-series-4)}
+#谁和主控说话-emqu9n .hm-val{fill:var(--sc-ink);font-family:var(--sc-font-mono);font-size:8.5px}#谁和主控说话-emqu9n .hm-val.v00{fill:var(--sc-on-v00)}#谁和主控说话-emqu9n .hm-val.v01{fill:var(--sc-on-v01)}#谁和主控说话-emqu9n .hm-val.v10{fill:var(--sc-on-v10)}#谁和主控说话-emqu9n .hm-val.v11{fill:var(--sc-on-v11)}
+#谁和主控说话-emqu9n .db-line{stroke:var(--sc-rule-solid);stroke-width:2.4}#谁和主控说话-emqu9n .db-line.is-focal{stroke:var(--sc-accent);stroke-opacity:.45}
+#谁和主控说话-emqu9n .db-a{fill:var(--sc-paper);stroke:var(--sc-muted);stroke-width:1.4}#谁和主控说话-emqu9n .db-b{fill:var(--sc-muted)}#谁和主控说话-emqu9n .db-b.is-focal{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .mk-seg{fill-opacity:.7;stroke:var(--sc-paper)}
+#谁和主控说话-emqu9n .mk-pct{fill:var(--sc-ink-strong);font-family:var(--sc-font-mono);font-size:8.5px}
+#谁和主控说话-emqu9n .wm-link{stroke:var(--sc-soft)!important;stroke-width:1!important}
+#谁和主控说话-emqu9n .wm-dot{fill:var(--sc-paper);stroke:var(--sc-ink);stroke-width:1.4}#谁和主控说话-emqu9n .wm-dot.is-focal{fill:var(--sc-accent);stroke:var(--sc-accent)}
+#谁和主控说话-emqu9n .wm-label{fill:var(--sc-ink);font-size:10.5px;font-weight:500;paint-order:stroke;stroke:var(--sc-paper);stroke-width:3px;stroke-linejoin:round}
+#谁和主控说话-emqu9n .wm-label.is-anchor{font-weight:700;font-size:12px}
+#谁和主控说话-emqu9n .wm-move{stroke:var(--sc-accent);stroke-width:1.2;stroke-dasharray:4 3;fill:none}#谁和主控说话-emqu9n .wm-move-head{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .wm-ghost{fill:none;stroke:var(--sc-accent);stroke-dasharray:2 2}
+#谁和主控说话-emqu9n .wm-inertia{stroke:var(--sc-ink);stroke-width:3}
+#谁和主控说话-emqu9n .callout{fill:var(--sc-muted);font-family:var(--sc-font-serif);font-style:italic;font-size:13px}
+
+#谁和主控说话-emqu9n .iso-base{fill:var(--sc-node)}
+#谁和主控说话-emqu9n .iso-t{fill:var(--sc-ax-lift);fill-opacity:var(--sc-ax-t-o)}
+#谁和主控说话-emqu9n .iso-l{fill:var(--sc-ax-shade);fill-opacity:var(--sc-ax-l-o)}
+#谁和主控说话-emqu9n .iso-r{fill:var(--sc-ax-shade);fill-opacity:var(--sc-ax-r-o)}
+#谁和主控说话-emqu9n .k-focal .iso-t{fill:var(--sc-accent);fill-opacity:.12}
+#谁和主控说话-emqu9n .k-focal .iso-l{fill:var(--sc-accent);fill-opacity:.22}
+#谁和主控说话-emqu9n .k-focal .iso-r{fill:var(--sc-accent);fill-opacity:.34}
+#谁和主控说话-emqu9n .iso-edge{fill:none;stroke:var(--sc-ink);stroke-opacity:.5;stroke-width:.8;stroke-linejoin:round}
+#谁和主控说话-emqu9n .iso-sil{fill:none;stroke:var(--sc-ink);stroke-width:1.2;stroke-linejoin:round}
+#谁和主控说话-emqu9n .k-focal .iso-sil{stroke:var(--sc-accent)}
+#谁和主控说话-emqu9n .iso-inset{fill:var(--sc-ink);fill-opacity:.06;stroke:var(--sc-ink);stroke-opacity:.5;stroke-width:.7}
+#谁和主控说话-emqu9n .k-focal .iso-inset{fill:var(--sc-accent);fill-opacity:.16;stroke:var(--sc-accent)}
+#谁和主控说话-emqu9n .iso-trace{fill:none;stroke:var(--sc-ink);stroke-opacity:.3;stroke-width:.8;stroke-dasharray:4 3}
+#谁和主控说话-emqu9n .iso-leader{stroke:var(--sc-ink);stroke-opacity:.4;stroke-width:.8}
+#谁和主控说话-emqu9n .iso-dot{fill:var(--sc-ink)}
+#谁和主控说话-emqu9n .k-focal .iso-leader{stroke:var(--sc-accent);stroke-opacity:1}#谁和主控说话-emqu9n .k-focal .iso-dot{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .iso-name{fill:var(--sc-ink);font-size:14px;font-weight:600}
+#谁和主控说话-emqu9n .iso-sub{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9.5px;letter-spacing:.06em}
+#谁和主控说话-emqu9n .k-focal .iso-sub{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .iso-contour{fill:none;stroke:var(--sc-ink);stroke-opacity:.22;stroke-width:.7}
+#谁和主控说话-emqu9n .iso-plate .iso-t{fill-opacity:0}
+#谁和主控说话-emqu9n .iso-mark{fill:var(--sc-ink);fill-opacity:.07}
+#谁和主控说话-emqu9n .iso-floor{fill:var(--sc-ink);fill-opacity:.035}
+#谁和主控说话-emqu9n .k-focal .iso-floor,#谁和主控说话-emqu9n .iso-floor.k-focal{fill:var(--sc-accent);fill-opacity:.1}
+#谁和主控说话-emqu9n .iso-canopy .iso-t{fill:var(--sc-series-1);fill-opacity:.55}
+#谁和主控说话-emqu9n .iso-canopy .iso-l,#谁和主控说话-emqu9n .iso-canopy .iso-r{fill:var(--sc-series-1);fill-opacity:.35}
+#谁和主控说话-emqu9n .iso-tag rect{fill:var(--sc-paper);stroke:var(--sc-rule-solid);stroke-width:.8}
+#谁和主控说话-emqu9n .k-focal.iso-tag rect,#谁和主控说话-emqu9n .k-focal .iso-tag rect{stroke:var(--sc-accent)}
+#谁和主控说话-emqu9n .iso-tag .iso-name{font-size:11px}#谁和主控说话-emqu9n .iso-tag .iso-sub{font-size:8px}
+
+#谁和主控说话-emqu9n .it-light .iso-base{fill:var(--sc-node)}
+#谁和主控说话-emqu9n .it-dark .iso-base,#谁和主控说话-emqu9n .it-black .iso-base{fill:var(--sc-ax-screen)}
+#谁和主控说话-emqu9n .it-dark .iso-t,#谁和主控说话-emqu9n .it-black .iso-t{fill:#fff;fill-opacity:.07}
+#谁和主控说话-emqu9n .it-dark .iso-edge,#谁和主控说话-emqu9n .it-black .iso-edge{stroke:#fff;stroke-opacity:.18}
+#谁和主控说话-emqu9n .it-accent .iso-base{fill:var(--sc-node)}#谁和主控说话-emqu9n .it-accent .iso-t,#谁和主控说话-emqu9n .it-accent .iso-l,#谁和主控说话-emqu9n .it-accent .iso-r{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .it-accent .iso-t{fill-opacity:.25}#谁和主控说话-emqu9n .it-accent .iso-l{fill-opacity:.4}#谁和主控说话-emqu9n .it-accent .iso-r{fill-opacity:.55}
+#谁和主控说话-emqu9n .it-accent .iso-sil{stroke:var(--sc-accent)}
+#谁和主控说话-emqu9n .it-mid .iso-base{fill:var(--sc-node)}
+#谁和主控说话-emqu9n .it-solid .iso-sil{stroke-width:.9}
+#谁和主控说话-emqu9n path.it-dark{fill:var(--sc-ax-screen)}
+#谁和主控说话-emqu9n path.it-black{fill:#000;fill-opacity:.85}
+#谁和主控说话-emqu9n /* dark panels and solids keep an edge where they sit on dark walls (dark themes) */
+path.it-dark,#谁和主控说话-emqu9n path.it-black{stroke:var(--sc-ax-dark-edge);stroke-width:.7}
+#谁和主控说话-emqu9n .it-dark .iso-sil,#谁和主控说话-emqu9n .it-black .iso-sil{stroke:var(--sc-ink)}
+#谁和主控说话-emqu9n path.it-line.it-stroke-dark{stroke:var(--sc-ax-screen);stroke-opacity:.8}
+#谁和主控说话-emqu9n path.it-light{fill:var(--sc-node);stroke:var(--sc-ink);stroke-opacity:.45;stroke-width:.6}
+#谁和主控说话-emqu9n path.it-accent{fill:var(--sc-accent);fill-opacity:.9}
+#谁和主控说话-emqu9n path.it-mid{fill:var(--sc-ink);fill-opacity:.08}
+#谁和主控说话-emqu9n path.it-cut{fill:var(--sc-ink);fill-opacity:.13;stroke:var(--sc-ink);stroke-opacity:.45;stroke-width:.5}
+#谁和主控说话-emqu9n path.it-line{fill:none;stroke:var(--sc-ink);stroke-opacity:.5;stroke-width:.8;stroke-linecap:round}
+#谁和主控说话-emqu9n path.it-text{fill:none;stroke:var(--sc-ink);stroke-opacity:.35;stroke-width:1.4;stroke-linecap:round}
+#谁和主控说话-emqu9n path.it-line.it-stroke-accent,#谁和主控说话-emqu9n path.it-text.it-stroke-accent{stroke:var(--sc-accent);stroke-opacity:1}
+#谁和主控说话-emqu9n path.it-stroke-light{stroke:#fff;stroke-opacity:.7}
+#谁和主控说话-emqu9n path.it-line.it-stroke-dark{stroke-width:2.2}
+#谁和主控说话-emqu9n path.it-dash{stroke-dasharray:4 3}
+#谁和主控说话-emqu9n path.it-button{fill:var(--sc-node);stroke:var(--sc-ink);stroke-opacity:.6;stroke-width:.8}
+#谁和主控说话-emqu9n path.it-cavity{fill:var(--sc-ink);fill-opacity:.07}
+#谁和主控说话-emqu9n path.it-floor{fill:var(--sc-ink);fill-opacity:.04;stroke:var(--sc-ink);stroke-opacity:.35;stroke-width:.7}
+
+#谁和主控说话-emqu9n .iso-beam-o{fill:none;stroke:var(--sc-ink);stroke-linecap:round}
+#谁和主控说话-emqu9n .iso-beam{fill:none;stroke:var(--sc-node);stroke-linecap:round}
+#谁和主控说话-emqu9n .iso-beam-dark{stroke:var(--sc-ax-screen)}
+#谁和主控说话-emqu9n .iso-beam-accent,#谁和主控说话-emqu9n .k-focal .iso-beam{stroke:var(--sc-accent);stroke-opacity:.55}
+#谁和主控说话-emqu9n .iso-leader{fill:none;stroke:var(--sc-ink);stroke-opacity:.4;stroke-width:.8}
+#谁和主控说话-emqu9n .k-focal .iso-leader{stroke:var(--sc-accent);stroke-opacity:1}
+
+@keyframes sc-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sc-fade{from{opacity:0}to{opacity:1}}
+@keyframes sc-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sc-grow-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sc-grow-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sc-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes sc-wipe-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes sc-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes sc-token{from{offset-distance:0%;opacity:0}8%{opacity:1}92%{opacity:1}to{offset-distance:100%;opacity:0}}
+@keyframes sc-pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+@keyframes sc-lift{from{transform:translateY(var(--lift))}to{transform:none}}
+@keyframes sc-drop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+#谁和主控说话-emqu9n .e-token{display:none}
+@media (prefers-reduced-motion: no-preference){
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) [data-sc-step]{--d:calc(var(--step) * var(--sc-stagger))}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-node[data-sc-step],#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-enter[data-sc-step]{animation:sc-in var(--sc-enter) cubic-bezier(.2,.7,.2,1) var(--d) both}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-edge[data-sc-step]{animation:sc-fade 240ms ease-out var(--d) both}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-edge[data-sc-step] .e-head,#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-edge[data-sc-step] .e-glyph,#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-edge[data-sc-step] .e-label-g{animation:sc-fade 200ms ease-out calc(var(--d) + var(--sc-draw) * .8) both}
+#谁和主控说话-emqu9n.sc-svg:is([data-sc-motion="trace"],#谁和主控说话-emqu9n [data-sc-motion="loop"]):not(.sc-still) .sc-edge[data-sc-step] .e-line.sc-draw{stroke-dasharray:1;animation:sc-draw var(--sc-draw) cubic-bezier(.4,0,.2,1) var(--d) both}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-grow-y[data-sc-step]{transform-box:fill-box;transform-origin:50% 100%;animation:sc-grow-y var(--sc-enter) cubic-bezier(.2,.7,.2,1) var(--d) both}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-grow-x[data-sc-step]{transform-box:fill-box;transform-origin:0 50%;animation:sc-grow-x var(--sc-enter) cubic-bezier(.2,.7,.2,1) var(--d) both}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-wipe[data-sc-step]{animation:sc-wipe var(--sc-draw) cubic-bezier(.4,0,.2,1) var(--d) both}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-wipe-down[data-sc-step]{animation:sc-wipe-down var(--sc-draw) cubic-bezier(.4,0,.2,1) var(--d) both}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-pop[data-sc-step]{transform-box:fill-box;transform-origin:50% 50%;animation:sc-pop var(--sc-enter) cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-fade[data-sc-step]{animation:sc-fade var(--sc-enter) ease-out var(--d) both}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .iso-part[data-sc-step]{animation:none}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .iso-part.sc-lift[data-sc-step]{animation:sc-lift calc(var(--sc-enter) * 1.6) cubic-bezier(.3,.6,.2,1) var(--d) both}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .iso-label[data-sc-step]{animation:sc-fade var(--sc-enter) ease-out calc(var(--d) + var(--sc-enter) * 1.2) both}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .sc-drop[data-sc-step]{animation:sc-drop var(--sc-enter) cubic-bezier(.2,.7,.2,1) var(--d) both}
+#谁和主控说话-emqu9n.sc-svg:is([data-sc-motion="trace"],#谁和主控说话-emqu9n [data-sc-motion="loop"]):not(.sc-still) .e-token{display:inline;offset-rotate:0deg;animation:sc-token var(--tok-dur,1800ms) linear calc(var(--sc-settle) + var(--tok-delay,0ms)) infinite both}
+#谁和主控说话-emqu9n.sc-svg[data-sc-motion]:not(.sc-still) .k-change .n-box{animation:sc-pulse 1.6s ease-in-out var(--sc-settle) 3}
+}
+@media print{#谁和主控说话-emqu9n.sc-svg *{animation:none!important}#谁和主控说话-emqu9n .e-token{display:none!important}}
+#谁和主控说话-emqu9n .sc-still .e-token{display:none}
+#谁和主控说话-emqu9n .e-token{fill:var(--sc-accent)}
+#谁和主控说话-emqu9n .ek-link .e-token,#谁和主控说话-emqu9n .e-token.t-link{fill:var(--sc-link)}
+</style><desc id="谁和主控说话-emqu9n-desc">Architecture diagram with 5 elements.</desc><rect class="sc-bg" x="-24" y="-24" width="784" height="235"/><g class="sc-groups"></g><g class="sc-edges"><g class="sc-edge ek-default" data-sc-edge="mcu-p1" data-from="mcu" data-to="p1" data-sc-step="2" style="--step:2"><path class="e-line sc-draw" d="M316,33.5 L147,33.5" pathLength="1"/><path class="e-head m-default" d="M140,33.5 L148,30.3 L148,36.7 Z"/><g class="e-label-g"><rect class="e-label-bg" x="154" y="27.5" width="148" height="12" rx="2"/><text class="e-label" x="228" y="36.1" text-anchor="middle">SPI+PWM · GPIO 6,7,5,4,3,1</text></g></g><g class="sc-edge ek-default" data-sc-edge="mcu-p2" data-from="mcu" data-to="p2" data-sc-step="2" style="--step:2"><path class="e-line sc-draw" d="M309,55 L303.5,55 Q298,55 298,60.5 L298,138 Q298,145 291,145 L133,145" pathLength="1"/><path class="e-head m-default" d="M126,145 L134,141.8 L134,148.2 Z"/><path class="e-head m-default" d="M316,55 L308,58.2 L308,51.8 Z"/><g class="e-label-g"><rect class="e-label-bg" x="164" y="139" width="96" height="12" rx="2"/><text class="e-label" x="212" y="147.6" text-anchor="middle">I2C · GPIO 20,21</text></g></g><g class="sc-edge ek-muted" data-sc-edge="mcu-p3" data-from="mcu" data-to="p3" data-sc-step="2" style="--step:2"><path class="e-line sc-draw" d="M539,33.5 L597,33.5" pathLength="1"/><path class="e-head m-muted" d="M604,33.5 L596,36.7 L596,30.3 Z"/><path class="e-head m-muted" d="M532,33.5 L540,30.3 L540,36.7 Z"/><g class="e-label-g"><rect class="e-label-bg" x="554" y="27.5" width="28" height="12" rx="2"/><text class="e-label" x="568" y="36.1" text-anchor="middle">3.3</text></g></g><g class="sc-edge ek-muted" data-sc-edge="mcu-p4" data-from="mcu" data-to="p4" data-sc-step="2" style="--step:2"><path class="e-line sc-draw" d="M539,55 L579,55 Q586,55 586,62 L586,139.5 Q586,145 591.5,145 L597,145" pathLength="1"/><path class="e-head m-muted" d="M604,145 L596,148.2 L596,141.8 Z"/><path class="e-head m-muted" d="M532,55 L540,51.8 L540,58.2 Z"/><g class="e-label-g"><rect class="e-label-bg" x="539" y="49" width="40" height="12" rx="2"/><text class="e-label" x="559" y="57.6" text-anchor="middle">1 根线</text></g></g></g><circle class="e-token" r="3.2" data-sc-step="3" style="--step:3;offset-path:path('M532,55 L579,55 Q586,55 586,62 L586,138 Q586,145 593,145 L604,145');--tok-dur:1600ms"/><g class="sc-nodes"><g class="sc-node k-focal sh-box" data-sc-node="mcu" data-sc-step="1" style="--step:1" tabindex="0" role="group" aria-label="ESP32-C3 迷你开发板（主控，连 Wi…, 微雪 ESP32-C3-Zero (ESP32-C3FH…"><rect class="n-mask" x="316" y="0" width="216" height="67" rx="6"/><rect class="n-box" x="316" y="0" width="216" height="67" rx="6"/><text class="n-label" x="424" y="24" text-anchor="middle">ESP32-C3 迷你开发板（主控，连</text><text class="n-label" x="424" y="39" text-anchor="middle">Wi…</text><text class="n-sub" x="424" y="54.5" text-anchor="middle">微雪 ESP32-C3-Zero (ESP32-C3FH…</text></g><g class="sc-node k-backend sh-box" data-sc-node="p1" data-sc-step="3" style="--step:3" tabindex="0" role="group" aria-label="2.0 寸 IPS 彩屏, CLK DIN CS DC RST BL"><rect class="n-mask" x="0" y="7.5" width="140" height="52" rx="6"/><rect class="n-box" x="0" y="7.5" width="140" height="52" rx="6"/><text class="n-label" x="70" y="31.5" text-anchor="middle">2.0 寸 IPS 彩屏</text><text class="n-sub" x="70" y="47" text-anchor="middle">CLK DIN CS DC RST BL</text></g><g class="sc-node k-backend sh-box" data-sc-node="p2" data-sc-step="3" style="--step:3" tabindex="0" role="group" aria-label="温湿度传感器, SDA SCL"><rect class="n-mask" x="14" y="119" width="112" height="52" rx="6"/><rect class="n-box" x="14" y="119" width="112" height="52" rx="6"/><text class="n-label" x="70" y="143" text-anchor="middle">温湿度传感器</text><text class="n-sub" x="70" y="158.5" text-anchor="middle">SDA SCL</text></g><g class="sc-node k-muted sh-box" data-sc-node="p3" data-sc-step="3" style="--step:3" tabindex="0" role="group" aria-label="splice_3v3, 引脚表里没有，只有连线"><rect class="n-mask" x="604" y="7.5" width="132" height="52" rx="6"/><rect class="n-box" x="604" y="7.5" width="132" height="52" rx="6"/><text class="n-label" x="670" y="31.5" text-anchor="middle">splice_3v3</text><text class="n-sub" x="670" y="47" text-anchor="middle">引脚表里没有，只有连线</text></g><g class="sc-node k-muted sh-box" data-sc-node="p4" data-sc-step="3" style="--step:3" tabindex="0" role="group" aria-label="splice_gnd, 引脚表里没有，只有连线"><rect class="n-mask" x="604" y="119" width="132" height="52" rx="6"/><rect class="n-box" x="604" y="119" width="132" height="52" rx="6"/><text class="n-label" x="670" y="143" text-anchor="middle">splice_gnd</text><text class="n-sub" x="670" y="158.5" text-anchor="middle">引脚表里没有，只有连线</text></g></g></svg>

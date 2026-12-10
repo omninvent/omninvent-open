@@ -1,0 +1,58 @@
+{
+ "parts": [
+  {
+   "file": "print_band.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_base.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_deck.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 2,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_front.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  },
+  {
+   "file": "print_shell.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": 8.2,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.3
+  },
+  {
+   "file": "print_test_fit.stl",
+   "errors": [],
+   "thin_wall_mm": null,
+   "bridge_mm": null,
+   "knife_edges": 0,
+   "tight_gaps": 0,
+   "overhang_cm2": 0.0
+  }
+ ]
+}

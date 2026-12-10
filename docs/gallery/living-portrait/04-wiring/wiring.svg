@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 990 420" font-family="IBM Plex Sans,PingFang SC,sans-serif" font-size="12">
+<path d="M590,50 C680.0,50 680.0,50 770,50" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>power_adapter.USB-C plug → screen_board.USB (native USB-C port)｜as supplied (identify by tag W1)线｜5 V｜180 毫米</title></path>
+<path d="M590,72 C680.0,72 680.0,124 770,124" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>screen_board.I2C header VCC → i2c_hub.IN +｜as supplied (identify by tag W2a)线｜3.3 V｜150 毫米</title></path>
+<path d="M590,94 C680.0,94 680.0,146 770,146" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>screen_board.I2C header GND → i2c_hub.IN -｜as supplied (identify by tag W2b)线｜0 V (ground)｜150 毫米</title></path>
+<path d="M590,116 C680.0,116 680.0,168 770,168" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>screen_board.I2C header SCL (GPIO9) → i2c_hub.IN C｜as supplied (identify by tag W2c)线｜3.3 V logic｜150 毫米</title></path>
+<path d="M590,138 C680.0,138 680.0,190 770,190" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>screen_board.I2C header SDA (GPIO8) → i2c_hub.IN D｜as supplied (identify by tag W2d)线｜3.3 V logic｜150 毫米</title></path>
+<path d="M220,50 C495.0,50 495.0,212 770,212" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>i2c_hub.OUT1 + → distance_sensor.+｜as supplied (identify by tag W3)线｜3.3 V｜100 毫米</title></path>
+<path d="M220,72 C495.0,72 495.0,234 770,234" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>i2c_hub.OUT1 - → distance_sensor.-｜as supplied (identify by tag W3)线｜0 V (ground)｜100 毫米</title></path>
+<path d="M220,94 C495.0,94 495.0,256 770,256" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>i2c_hub.OUT1 C → distance_sensor.C｜as supplied (identify by tag W3)线｜3.3 V logic｜100 毫米</title></path>
+<path d="M220,116 C495.0,116 495.0,278 770,278" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>i2c_hub.OUT1 D → distance_sensor.D｜as supplied (identify by tag W3)线｜3.3 V logic｜100 毫米</title></path>
+<path d="M220,190 C495.0,190 495.0,300 770,300" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>i2c_hub.OUT2 + → light_sensor.+｜as supplied (identify by tag W4)线｜3.3 V｜100 毫米</title></path>
+<path d="M220,212 C495.0,212 495.0,322 770,322" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>i2c_hub.OUT2 - → light_sensor.-｜as supplied (identify by tag W4)线｜0 V (ground)｜100 毫米</title></path>
+<path d="M220,234 C495.0,234 495.0,344 770,344" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>i2c_hub.OUT2 C → light_sensor.C｜as supplied (identify by tag W4)线｜3.3 V logic｜100 毫米</title></path>
+<path d="M220,256 C495.0,256 495.0,366 770,366" fill="none" stroke="#77736a" stroke-width="2.2" stroke-linecap="round" opacity=".9"><title>i2c_hub.OUT2 D → light_sensor.D｜as supplied (identify by tag W4)线｜3.3 V logic｜100 毫米</title></path>
+<rect x="30" y="20" width="190" height="122" rx="5" fill="#f4f2ec" stroke="#1c1a15"/><text x="40" y="38" font-weight="600">Laser distance sensor (up to 2 m)</text>
+<text x="40" y="54" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">+</text>
+<circle cx="30" cy="50" r="2.5" fill="#1c1a15"/>
+<circle cx="220" cy="50" r="2.5" fill="#1c1a15"/>
+<text x="40" y="76" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">-</text>
+<circle cx="30" cy="72" r="2.5" fill="#1c1a15"/>
+<circle cx="220" cy="72" r="2.5" fill="#1c1a15"/>
+<text x="40" y="98" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">C</text>
+<circle cx="30" cy="94" r="2.5" fill="#1c1a15"/>
+<circle cx="220" cy="94" r="2.5" fill="#1c1a15"/>
+<text x="40" y="120" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">D</text>
+<circle cx="30" cy="116" r="2.5" fill="#1c1a15"/>
+<circle cx="220" cy="116" r="2.5" fill="#1c1a15"/>
+<rect x="30" y="160" width="190" height="122" rx="5" fill="#f4f2ec" stroke="#1c1a15"/><text x="40" y="178" font-weight="600">Ambient light sensor</text>
+<text x="40" y="194" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">+</text>
+<circle cx="30" cy="190" r="2.5" fill="#1c1a15"/>
+<circle cx="220" cy="190" r="2.5" fill="#1c1a15"/>
+<text x="40" y="216" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">-</text>
+<circle cx="30" cy="212" r="2.5" fill="#1c1a15"/>
+<circle cx="220" cy="212" r="2.5" fill="#1c1a15"/>
+<text x="40" y="238" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">C</text>
+<circle cx="30" cy="234" r="2.5" fill="#1c1a15"/>
+<circle cx="220" cy="234" r="2.5" fill="#1c1a15"/>
+<text x="40" y="260" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">D</text>
+<circle cx="30" cy="256" r="2.5" fill="#1c1a15"/>
+<circle cx="220" cy="256" r="2.5" fill="#1c1a15"/>
+<rect x="400" y="20" width="190" height="144" rx="5" fill="#f4f2ec" stroke="#1c1a15"/><text x="410" y="38" font-weight="600">7-inch 800x480 screen with an ESP32-S3 Wi-Fi board built in (no touch)</text>
+<text x="410" y="54" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">USB (native USB-C port)</text>
+<circle cx="400" cy="50" r="2.5" fill="#1c1a15"/>
+<circle cx="590" cy="50" r="2.5" fill="#1c1a15"/>
+<text x="410" y="76" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">I2C header VCC</text>
+<circle cx="400" cy="72" r="2.5" fill="#1c1a15"/>
+<circle cx="590" cy="72" r="2.5" fill="#1c1a15"/>
+<text x="410" y="98" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">I2C header GND</text>
+<circle cx="400" cy="94" r="2.5" fill="#1c1a15"/>
+<circle cx="590" cy="94" r="2.5" fill="#1c1a15"/>
+<text x="410" y="120" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">I2C header SCL (GPIO9)</text>
+<circle cx="400" cy="116" r="2.5" fill="#1c1a15"/>
+<circle cx="590" cy="116" r="2.5" fill="#1c1a15"/>
+<text x="410" y="142" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">I2C header SDA (GPIO8)</text>
+<circle cx="400" cy="138" r="2.5" fill="#1c1a15"/>
+<circle cx="590" cy="138" r="2.5" fill="#1c1a15"/>
+<rect x="770" y="20" width="190" height="56" rx="5" fill="#f4f2ec" stroke="#1c1a15"/><text x="780" y="38" font-weight="600">USB-C wall adapter, 5 V 3 A, US plug, with switch</text>
+<text x="780" y="54" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">USB-C plug</text>
+<circle cx="770" cy="50" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="50" r="2.5" fill="#1c1a15"/>
+<rect x="770" y="94" width="190" height="298" rx="5" fill="#f4f2ec" stroke="#1c1a15"/><text x="780" y="112" font-weight="600">i2c_hub</text>
+<text x="780" y="128" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">IN +</text>
+<circle cx="770" cy="124" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="124" r="2.5" fill="#1c1a15"/>
+<text x="780" y="150" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">IN -</text>
+<circle cx="770" cy="146" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="146" r="2.5" fill="#1c1a15"/>
+<text x="780" y="172" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">IN C</text>
+<circle cx="770" cy="168" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="168" r="2.5" fill="#1c1a15"/>
+<text x="780" y="194" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">IN D</text>
+<circle cx="770" cy="190" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="190" r="2.5" fill="#1c1a15"/>
+<text x="780" y="216" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">OUT1 +</text>
+<circle cx="770" cy="212" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="212" r="2.5" fill="#1c1a15"/>
+<text x="780" y="238" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">OUT1 -</text>
+<circle cx="770" cy="234" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="234" r="2.5" fill="#1c1a15"/>
+<text x="780" y="260" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">OUT1 C</text>
+<circle cx="770" cy="256" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="256" r="2.5" fill="#1c1a15"/>
+<text x="780" y="282" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">OUT1 D</text>
+<circle cx="770" cy="278" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="278" r="2.5" fill="#1c1a15"/>
+<text x="780" y="304" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">OUT2 +</text>
+<circle cx="770" cy="300" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="300" r="2.5" fill="#1c1a15"/>
+<text x="780" y="326" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">OUT2 -</text>
+<circle cx="770" cy="322" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="322" r="2.5" fill="#1c1a15"/>
+<text x="780" y="348" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">OUT2 C</text>
+<circle cx="770" cy="344" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="344" r="2.5" fill="#1c1a15"/>
+<text x="780" y="370" fill="#5d584c" font-family="IBM Plex Mono,Menlo,monospace" font-size="11">OUT2 D</text>
+<circle cx="770" cy="366" r="2.5" fill="#1c1a15"/>
+<circle cx="960" cy="366" r="2.5" fill="#1c1a15"/>
+</svg>

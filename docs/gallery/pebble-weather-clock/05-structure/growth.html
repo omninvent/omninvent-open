@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Assembly sequence replay</title>
+<style>html,body{margin:0;height:100%;background:#1c1a15;color:#ece9e0;font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif}#v{position:fixed;inset:0}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:14px 20px;display:flex;gap:14px;align-items:center;background:linear-gradient(transparent,#1c1a15cc)}
+button{font:500 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;background:#ece9e0;color:#1c1a15;border:0;padding:8px 14px;border-radius:3px;cursor:pointer}
+input{flex:1;accent-color:#2f8f57}#n{font:12px "IBM Plex Mono",ui-monospace,monospace;min-width:5em;text-align:right;color:#b9b4a6}h1{position:fixed;left:20px;top:14px;margin:0;font:500 13px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#b9b4a6}</style>
+<h1>Assembly sequence replay</h1><div id="v"></div><div id="bar"><button id="play">Play</button><input id="s" type="range" min="0" max="5" value="0" step="1" aria-label="Assembly sequence replay"><span id="n"></span></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const FILES=["stages/01.glb", "stages/02.glb", "stages/03.glb", "stages/04.glb", "stages/05.glb", "stages/06.glb"],el=document.getElementById('v'),r=new THREE.WebGLRenderer({antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.setSize(innerWidth,innerHeight);r.toneMapping=THREE.ACESFilmicToneMapping;el.append(r.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0x1c1a15);sc.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),.04).texture;
+const cam=new THREE.PerspectiveCamera(32,innerWidth/innerHeight,.001,100),oc=new OrbitControls(cam,r.domElement);oc.enableDamping=true;oc.autoRotate=true;oc.autoRotateSpeed=.8;
+const models=await Promise.all(FILES.map(f=>new Promise(ok=>new GLTFLoader().load(f,g=>ok(g.scene),undefined,()=>ok(null)))));
+const last=[...models].reverse().find(Boolean);if(last){const b=new THREE.Box3().setFromObject(last),c=b.getCenter(new THREE.Vector3()),z=b.getSize(new THREE.Vector3()).length()||1;oc.target.copy(c);cam.position.copy(c).add(new THREE.Vector3(.9,.55,1.1).multiplyScalar(z*1.5));cam.near=z/100;cam.far=z*40;cam.updateProjectionMatrix()}
+const names=o=>{const s=new Set();o.traverse(x=>{if(x.isMesh)s.add((x.parent&&x.parent.name)||x.name)});return s};let cur=-1,root=null,drops=[],seen=new Set(),playing=true,t=0;
+const s=document.getElementById('s'),n=document.getElementById('n'),pb=document.getElementById('play');
+function show(i,fall){if(!models[i]||i===cur)return;if(root)sc.remove(root);root=models[i];sc.add(root);const now=names(root);drops=[];
+  if(fall){const up=new THREE.Vector3(0,1,0),h=new THREE.Box3().setFromObject(root).getSize(new THREE.Vector3()).length()*.6;root.traverse(x=>{if(x.isMesh){const k=(x.parent&&x.parent.name)||x.name;if(!seen.has(k)){x.userData.home=x.userData.home||x.position.clone();drops.push({o:x,t0:performance.now(),h,up})}}})}
+  root.traverse(x=>{if(x.isMesh&&x.userData.home&&!drops.find(d=>d.o===x))x.position.copy(x.userData.home)});seen=now;cur=i;s.value=i;n.textContent=(i+1)+' / '+FILES.length}
+s.oninput=()=>{playing=false;pb.textContent='Play';show(+s.value,false)};pb.onclick=()=>{playing=!playing;pb.textContent=playing?'Pause':'Play';if(playing&&cur>=FILES.length-1){seen=new Set();cur=-1;t=0}};pb.textContent='Pause';
+addEventListener('resize',()=>{r.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+(function loop(now){if(playing&&now-t>1600&&cur<FILES.length-1){t=now;show(cur+1,true)}else if(playing&&cur>=FILES.length-1&&now-t>4000){playing=false;pb.textContent='Play'}
+  drops=drops.filter(d=>{const u=Math.min(1,(now-d.t0)/900),e=1-(1-u)*(1-u);d.o.position.copy(d.o.userData.home).addScaledVector(d.up,d.h*(1-e));return u<1});oc.update();r.render(sc,cam);requestAnimationFrame(loop)})(performance.now());
+</script></html>

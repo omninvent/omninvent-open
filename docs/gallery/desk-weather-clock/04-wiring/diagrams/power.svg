@@ -1,0 +1,320 @@
+<svg width="962" height="793" style="max-width:100%;height:auto;min-width:740px" class="sc-svg sc-still" id="电从哪来-到哪去-oxb80l" xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 740 610" role="img" aria-labelledby="电从哪来-到哪去-oxb80l-title 电从哪来-到哪去-oxb80l-desc" lang="zh-CN" data-sc-type="architecture" data-sc-slug="电从哪来-到哪去" data-sc-steps="9"><title id="电从哪来-到哪去-oxb80l-title">电从哪来，到哪去</title><style>#电从哪来-到哪去-oxb80l{--sc-paper:#f4f2ec;--sc-paper-2:#e9e7e1;--sc-ink:#1c1a15;--sc-ink-strong:#0e0d0b;--sc-muted:#5d584c;--sc-soft:#8c8a85;--sc-rule:rgba(28,26,21,0.12);--sc-rule-solid:#bcbab4;--sc-accent:#2f8f57;--sc-accent-tint:rgba(47,143,87,0.1);--sc-link:#2f8f57;--sc-node:#faf9f6;--sc-store:rgba(28,26,21,0.05);--sc-external:rgba(28,26,21,0.025);--sc-series-1:#6b8f71;--sc-series-2:#c08a3e;--sc-series-3:#8a6fb0;--sc-series-4:#b5604b;--sc-series-5:#5f7f9e;--sc-ax-shade:#1c1a15;--sc-ax-lift:#ffffff;--sc-ax-screen:#24252b;--sc-ax-dark-edge:rgba(255,255,255,0);--sc-ax-t-o:0;--sc-ax-l-o:0.07;--sc-ax-r-o:0.16;--sc-on-v00:#000000;--sc-on-v01:#000000;--sc-on-v10:#ffffff;--sc-on-v11:#ffffff;--sc-font-serif:'Fraunces', 'Noto Serif', Georgia, serif;--sc-font-sans:'IBM Plex Sans', 'Noto Sans', system-ui, sans-serif;--sc-font-mono:'IBM Plex Mono', ui-monospace, 'SFMono-Regular', monospace;}
+#电从哪来-到哪去-oxb80l.sc-svg{font-family:var(--sc-font-sans);color:var(--sc-ink);direction:ltr}
+#电从哪来-到哪去-oxb80l .sc-mark{opacity:.88;pointer-events:none}
+#电从哪来-到哪去-oxb80l .sc-mark-word{fill:var(--sc-ink)}
+#电从哪来-到哪去-oxb80l .sc-bg{fill:var(--sc-paper)}
+#电从哪来-到哪去-oxb80l .n-mask{fill:var(--sc-paper)}
+#电从哪来-到哪去-oxb80l .n-box{fill:var(--sc-node);stroke:var(--sc-ink);stroke-width:1}
+#电从哪来-到哪去-oxb80l .k-focal .n-box{fill:var(--sc-accent-tint);stroke:var(--sc-accent);stroke-width:1.2}
+#电从哪来-到哪去-oxb80l .k-store .n-box{fill:var(--sc-store);stroke:var(--sc-muted)}
+#电从哪来-到哪去-oxb80l .k-external .n-box{fill:var(--sc-external);stroke:var(--sc-soft)}
+#电从哪来-到哪去-oxb80l .k-input .n-box{fill:var(--sc-external);stroke:var(--sc-soft)}
+#电从哪来-到哪去-oxb80l .k-optional .n-box{fill:transparent;stroke:var(--sc-soft);stroke-dasharray:4 3}
+#电从哪来-到哪去-oxb80l .k-security .n-box{fill:var(--sc-accent-tint);stroke:var(--sc-accent);stroke-opacity:.55;stroke-dasharray:4 4}
+#电从哪来-到哪去-oxb80l .k-muted .n-box{fill:var(--sc-store);stroke:var(--sc-rule-solid)}
+#电从哪来-到哪去-oxb80l .n-label{fill:var(--sc-ink);font-size:12px;font-weight:600}
+#电从哪来-到哪去-oxb80l .n-sub{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9px}
+#电从哪来-到哪去-oxb80l .n-icon{fill:none;stroke:var(--sc-muted);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#电从哪来-到哪去-oxb80l .k-focal .n-icon{stroke:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .n-tag{fill:var(--sc-soft);font-family:var(--sc-font-mono);font-size:7px;letter-spacing:.12em;text-transform:uppercase}
+#电从哪来-到哪去-oxb80l .n-tag-box{fill:none;stroke:var(--sc-rule-solid);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .k-focal .n-tag{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .k-focal .n-tag-box{stroke:var(--sc-accent);stroke-opacity:.5}
+#电从哪来-到哪去-oxb80l .e-line{fill:none;stroke:var(--sc-muted);stroke-width:1.1}
+#电从哪来-到哪去-oxb80l .ek-primary .e-line{stroke:var(--sc-accent);stroke-width:1.4}
+#电从哪来-到哪去-oxb80l .ek-link .e-line{stroke:var(--sc-link);stroke-width:1.2}
+#电从哪来-到哪去-oxb80l .ek-async .e-line,#电从哪来-到哪去-oxb80l .ek-return .e-line{stroke-width:1}
+#电从哪来-到哪去-oxb80l .ek-muted .e-line{stroke:var(--sc-soft);stroke-width:1}
+#电从哪来-到哪去-oxb80l .e-label{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.06em;text-transform:uppercase}
+#电从哪来-到哪去-oxb80l .ek-primary .e-label{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .ek-link .e-label{fill:var(--sc-link)}
+#电从哪来-到哪去-oxb80l .e-label-bg{fill:var(--sc-paper)}
+#电从哪来-到哪去-oxb80l .m-default{fill:var(--sc-muted)}#电从哪来-到哪去-oxb80l .m-primary{fill:var(--sc-accent)}#电从哪来-到哪去-oxb80l .m-link{fill:var(--sc-link)}#电从哪来-到哪去-oxb80l .m-muted{fill:var(--sc-soft)}
+#电从哪来-到哪去-oxb80l .g-box{fill:var(--sc-ink);fill-opacity:.018;stroke:var(--sc-rule);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .g-box.g-dashed{stroke-dasharray:4 4;stroke:var(--sc-soft);stroke-opacity:.6}
+#电从哪来-到哪去-oxb80l .g-label{fill:var(--sc-soft);font-family:var(--sc-font-mono);font-size:7px;letter-spacing:.16em;text-transform:uppercase}
+#电从哪来-到哪去-oxb80l .g-label-bg{fill:var(--sc-paper)}
+#电从哪来-到哪去-oxb80l .lg-rule{stroke:var(--sc-rule);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .lg-title{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.18em}
+#电从哪来-到哪去-oxb80l .lg-text{fill:var(--sc-muted);font-size:9px}
+#电从哪来-到哪去-oxb80l .ax-line{stroke:var(--sc-rule-solid);stroke-width:1}
+#电从哪来-到哪去-oxb80l .ax-grid{stroke:var(--sc-rule);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .ax-text{fill:var(--sc-soft);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.04em}
+#电从哪来-到哪去-oxb80l .ax-label{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+#电从哪来-到哪去-oxb80l .c-cat{fill:var(--sc-muted);font-size:10px}
+#电从哪来-到哪去-oxb80l .c-val{fill:var(--sc-ink);font-family:var(--sc-font-mono);font-size:9px}
+#电从哪来-到哪去-oxb80l .c-bar{fill:var(--sc-muted);fill-opacity:.38}
+#电从哪来-到哪去-oxb80l .c-bar.is-focal{fill:var(--sc-accent);fill-opacity:1}
+#电从哪来-到哪去-oxb80l .c-val.is-focal{fill:var(--sc-accent);font-weight:500}
+#电从哪来-到哪去-oxb80l .s-1{fill:var(--sc-series-1)}#电从哪来-到哪去-oxb80l .s-2{fill:var(--sc-series-2)}#电从哪来-到哪去-oxb80l .s-3{fill:var(--sc-series-3)}#电从哪来-到哪去-oxb80l .s-4{fill:var(--sc-series-4)}#电从哪来-到哪去-oxb80l .s-5{fill:var(--sc-series-5)}
+#电从哪来-到哪去-oxb80l .sk-node{fill:var(--sc-muted)}
+#电从哪来-到哪去-oxb80l .sk-node.is-focal{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .sk-link{fill:var(--sc-muted);fill-opacity:.14}
+#电从哪来-到哪去-oxb80l .sk-link.is-focal{fill:var(--sc-accent);fill-opacity:.28}
+#电从哪来-到哪去-oxb80l .sk-label{fill:var(--sc-ink);font-size:11px;font-weight:500;paint-order:stroke;stroke:var(--sc-paper);stroke-width:3px;stroke-linejoin:round}
+#电从哪来-到哪去-oxb80l .sk-val{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9px;paint-order:stroke;stroke:var(--sc-paper);stroke-width:3px;stroke-linejoin:round}
+#电从哪来-到哪去-oxb80l .q-life{stroke:var(--sc-rule-solid);stroke-width:1;stroke-dasharray:3 4}
+#电从哪来-到哪去-oxb80l .q-frag{fill:none;stroke:var(--sc-soft);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .q-frag-tag{fill:var(--sc-paper-2);stroke:var(--sc-soft);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .q-frag-text{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase}
+#电从哪来-到哪去-oxb80l .q-num{fill:var(--sc-soft);font-family:var(--sc-font-mono);font-size:8px}
+#电从哪来-到哪去-oxb80l .q-note{fill:var(--sc-paper-2);stroke:var(--sc-rule-solid);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .q-note-text{fill:var(--sc-muted);font-size:10px;font-style:italic;font-family:var(--sc-font-serif)}
+#电从哪来-到哪去-oxb80l .n-head{fill:var(--sc-ink);fill-opacity:.035;stroke:none}
+#电从哪来-到哪去-oxb80l .k-focal .n-head{fill:var(--sc-accent);fill-opacity:.08}
+#电从哪来-到哪去-oxb80l .n-rule{stroke:var(--sc-rule-solid);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .n-field{fill:var(--sc-ink);font-size:10px}
+#电从哪来-到哪去-oxb80l .n-field-t{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9px}
+#电从哪来-到哪去-oxb80l .n-key{font-family:var(--sc-font-mono);font-size:7.5px;letter-spacing:.06em;fill:var(--sc-soft)}
+#电从哪来-到哪去-oxb80l .n-key-pk{fill:var(--sc-accent)}#电从哪来-到哪去-oxb80l .n-key-fk{fill:var(--sc-link)}
+#电从哪来-到哪去-oxb80l .sh-start .n-box{fill:var(--sc-ink);stroke:none}
+#电从哪来-到哪去-oxb80l .sh-end .n-box{fill:var(--sc-paper);stroke:var(--sc-ink);stroke-width:1.2}
+#电从哪来-到哪去-oxb80l .n-dot{fill:var(--sc-ink)}
+#电从哪来-到哪去-oxb80l .n-status{stroke:var(--sc-paper);stroke-width:1.5}
+#电从哪来-到哪去-oxb80l .st-ok{fill:var(--sc-series-1)}#电从哪来-到哪去-oxb80l .st-risk{fill:var(--sc-series-2)}#电从哪来-到哪去-oxb80l .st-legacy{fill:var(--sc-series-5)}#电从哪来-到哪去-oxb80l .st-retire{fill:var(--sc-series-4)}
+#电从哪来-到哪去-oxb80l .n-change{fill:var(--sc-accent);font-family:var(--sc-font-mono);font-size:7.5px;letter-spacing:.12em}
+#电从哪来-到哪去-oxb80l .ch-added .n-box{stroke:var(--sc-accent);stroke-width:1.3}
+#电从哪来-到哪去-oxb80l .ch-removed{opacity:.55}#电从哪来-到哪去-oxb80l .ch-removed .n-box{stroke-dasharray:4 3;stroke:var(--sc-soft)}#电从哪来-到哪去-oxb80l .ch-removed .n-label{text-decoration:line-through}
+#电从哪来-到哪去-oxb80l .ch-removed .n-change{fill:var(--sc-soft)}
+#电从哪来-到哪去-oxb80l .ch-changed .n-box{stroke:var(--sc-accent);stroke-dasharray:6 2}
+#电从哪来-到哪去-oxb80l .sc-edge.ch-added .e-line{stroke:var(--sc-accent)}#电从哪来-到哪去-oxb80l .sc-edge.ch-removed .e-line{stroke-dasharray:3 3}
+#电从哪来-到哪去-oxb80l .e-line.dashed{stroke-dasharray:4 3}
+#电从哪来-到哪去-oxb80l .ek-rel .e-line{stroke:var(--sc-muted);stroke-width:1}
+#电从哪来-到哪去-oxb80l .e-glyph.stroke{fill:none;stroke:var(--sc-muted);stroke-width:1}
+#电从哪来-到哪去-oxb80l .e-glyph.hollow{fill:var(--sc-paper);stroke:var(--sc-muted);stroke-width:1}
+#电从哪来-到哪去-oxb80l .e-glyph.filled{fill:var(--sc-muted);stroke:var(--sc-muted);stroke-width:1}
+#电从哪来-到哪去-oxb80l .lane-band{fill:var(--sc-ink);fill-opacity:.022}
+#电从哪来-到哪去-oxb80l .lane-band.alt{fill-opacity:0}
+#电从哪来-到哪去-oxb80l .lane-rule{stroke:var(--sc-rule);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .lane-label{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase}
+#电从哪来-到哪去-oxb80l .loop-center{fill:var(--sc-ink);font-family:var(--sc-font-serif);font-size:20px}
+#电从哪来-到哪去-oxb80l .nest-mask{fill:var(--sc-paper)}
+#电从哪来-到哪去-oxb80l .nest-box{fill:var(--sc-ink);fill-opacity:.025;stroke:var(--sc-rule-solid);stroke-width:.9}
+#电从哪来-到哪去-oxb80l .nest-d0 .nest-box{fill-opacity:.012}#电从哪来-到哪去-oxb80l .nest-d2 .nest-box{fill-opacity:.04}#电从哪来-到哪去-oxb80l .nest-d3 .nest-box{fill-opacity:.055}
+#电从哪来-到哪去-oxb80l .k-focal .nest-box{fill:var(--sc-accent-tint);fill-opacity:1;stroke:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .nest-label{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase}
+#电从哪来-到哪去-oxb80l .chip{fill:var(--sc-paper-2);stroke:var(--sc-rule);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .chip-text{fill:var(--sc-ink);font-size:10px}
+#电从哪来-到哪去-oxb80l .k-focal .chip{fill:var(--sc-paper);stroke:var(--sc-accent);stroke-opacity:.4}
+#电从哪来-到哪去-oxb80l .venn-c{fill:var(--sc-muted);fill-opacity:.07;stroke:var(--sc-muted);stroke-width:1}
+#电从哪来-到哪去-oxb80l .vs-2 .venn-c{fill:var(--sc-series-2);stroke:var(--sc-series-2);fill-opacity:.09}
+#电从哪来-到哪去-oxb80l .vs-3 .venn-c{fill:var(--sc-series-1);stroke:var(--sc-series-1);fill-opacity:.09}
+#电从哪来-到哪去-oxb80l .venn.k-focal .venn-c{fill:var(--sc-accent);stroke:var(--sc-accent);fill-opacity:.09}
+#电从哪来-到哪去-oxb80l .venn-label{fill:var(--sc-ink);font-size:13px;font-weight:600}
+#电从哪来-到哪去-oxb80l .venn-ov{fill:var(--sc-muted);font-family:var(--sc-font-serif);font-style:italic;font-size:13px}
+#电从哪来-到哪去-oxb80l .venn-ov.is-focal{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .fb-spine{stroke-width:1.6}
+#电从哪来-到哪去-oxb80l .fb-tick{stroke:var(--sc-rule-solid);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .fb-cat{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9px;letter-spacing:.14em}
+#电从哪来-到哪去-oxb80l .fb-cat.is-focal{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .fb-cause{fill:var(--sc-ink);font-size:10px}
+#电从哪来-到哪去-oxb80l .kb-col{fill:var(--sc-ink);fill-opacity:.025;stroke:var(--sc-rule);stroke-width:.8;rx:8}
+#电从哪来-到哪去-oxb80l .kb-col.is-over{stroke:var(--sc-accent);stroke-opacity:.6}
+#电从哪来-到哪去-oxb80l .kb-head{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8.5px;letter-spacing:.14em}
+#电从哪来-到哪去-oxb80l .kb-count{fill:var(--sc-soft);font-family:var(--sc-font-mono);font-size:9px}
+#电从哪来-到哪去-oxb80l .kb-count.is-over{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .kb-card{fill:var(--sc-ink);font-size:11px;font-weight:500}
+#电从哪来-到哪去-oxb80l .sm-act{fill:var(--sc-ink)}
+#电从哪来-到哪去-oxb80l .sm-activity.k-focal .sm-act{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .sm-act-text{fill:var(--sc-paper);font-size:11px;font-weight:600}
+#电从哪来-到哪去-oxb80l .q-frame{fill:none;stroke:var(--sc-rule-solid);stroke-width:1}
+#电从哪来-到哪去-oxb80l .q-focal{fill:var(--sc-accent-tint)}
+#电从哪来-到哪去-oxb80l .q-title{fill:var(--sc-soft);font-family:var(--sc-font-mono);font-size:8.5px;letter-spacing:.14em}
+#电从哪来-到哪去-oxb80l .quad.k-focal .q-title,#电从哪来-到哪去-oxb80l .quad.k-focal .q-title-big{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .q-title-big{fill:var(--sc-ink);font-family:var(--sc-font-serif);font-size:19px}
+#电从哪来-到哪去-oxb80l .q-item{fill:var(--sc-muted);font-size:11px}
+#电从哪来-到哪去-oxb80l .q-dot{fill:var(--sc-muted)}
+#电从哪来-到哪去-oxb80l .q-pt.k-focal .q-dot{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .q-pt-label{fill:var(--sc-ink);font-size:10.5px;font-weight:500}
+#电从哪来-到哪去-oxb80l .q-pt.k-focal .q-pt-label{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .mx-col{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.08em}
+#电从哪来-到哪去-oxb80l .mx-row{fill:var(--sc-ink);font-size:11px;font-weight:500}
+#电从哪来-到哪去-oxb80l .mx-band{fill:var(--sc-ink);fill-opacity:.025}
+#电从哪来-到哪去-oxb80l .mx-g.fill{fill:var(--sc-ink)}#电从哪来-到哪去-oxb80l .mx-g.ring{fill:none;stroke:var(--sc-ink);stroke-width:1}
+#电从哪来-到哪去-oxb80l .mx-g.dashed{stroke-dasharray:2 2}#电从哪来-到哪去-oxb80l .mx-g.admin{fill:var(--sc-accent)}#电从哪来-到哪去-oxb80l .mx-g.none{fill:var(--sc-soft)}
+#电从哪来-到哪去-oxb80l .mx-r.k-focal .mx-row{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .tl-axis{stroke:var(--sc-ink);stroke-width:1.2}
+#电从哪来-到哪去-oxb80l .tl-stem{stroke:var(--sc-rule-solid);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .tl-dot{fill:var(--sc-paper);stroke:var(--sc-ink);stroke-width:1.4}
+#电从哪来-到哪去-oxb80l .tl-ev.k-focal .tl-dot{fill:var(--sc-accent);stroke:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .tl-ev.k-focal .tl-label{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .tl-label{font-size:11px}
+#电从哪来-到哪去-oxb80l .tl-when{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9px;letter-spacing:.04em}
+#电从哪来-到哪去-oxb80l .tl-period{fill:var(--sc-ink);fill-opacity:.07}
+#电从哪来-到哪去-oxb80l .tl-period.is-focal{fill:var(--sc-accent);fill-opacity:.16}
+#电从哪来-到哪去-oxb80l .tl-period-text{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8px;letter-spacing:.08em}
+#电从哪来-到哪去-oxb80l .g-task{fill:var(--sc-ink);font-size:11px}
+#电从哪来-到哪去-oxb80l .g-bar{fill:var(--sc-muted);fill-opacity:.45}
+#电从哪来-到哪去-oxb80l .g-bar.is-focal{fill:var(--sc-accent);fill-opacity:1}
+#电从哪来-到哪去-oxb80l .g-bar.is-done{fill-opacity:.2}
+#电从哪来-到哪去-oxb80l .g-done{fill:var(--sc-muted);font-size:10px}
+#电从哪来-到哪去-oxb80l .g-mile{fill:var(--sc-ink)}
+#电从哪来-到哪去-oxb80l .k-focal .g-mile{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .g-today{stroke:var(--sc-accent);stroke-width:1;stroke-dasharray:3 3}
+#电从哪来-到哪去-oxb80l .g-today-text{fill:var(--sc-accent);font-family:var(--sc-font-mono);font-size:7.5px;letter-spacing:.14em}
+#电从哪来-到哪去-oxb80l .jr-band{fill:var(--sc-ink);fill-opacity:.025}#电从哪来-到哪去-oxb80l .jr-band.alt{fill-opacity:0}
+#电从哪来-到哪去-oxb80l .jr-stage{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:8.5px;letter-spacing:.14em}
+#电从哪来-到哪去-oxb80l .jr-curve{stroke:var(--sc-ink);stroke-width:1.6}
+#电从哪来-到哪去-oxb80l .jr-dot{fill:var(--sc-paper);stroke:var(--sc-ink);stroke-width:1.4}
+#电从哪来-到哪去-oxb80l .jr-dot.is-pain,#电从哪来-到哪去-oxb80l .jr-dot.is-focal{fill:var(--sc-accent);stroke:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .jr-step{fill:var(--sc-ink);font-size:10.5px;font-weight:500}
+#电从哪来-到哪去-oxb80l .jr-note{fill:var(--sc-muted);font-family:var(--sc-font-serif);font-style:italic;font-size:11px;paint-order:stroke;stroke:var(--sc-paper);stroke-width:4px;stroke-linejoin:round}
+#电从哪来-到哪去-oxb80l .jr-note.is-pain{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .ln{fill:none;stroke-width:1.6;stroke:var(--sc-muted)}
+#电从哪来-到哪去-oxb80l .ln.is-focal{stroke:var(--sc-accent);stroke-width:2.2}#电从哪来-到哪去-oxb80l .ln.is-muted{stroke:var(--sc-soft);stroke-opacity:.55}
+#电从哪来-到哪去-oxb80l .ln-1{stroke:var(--sc-series-1)}#电从哪来-到哪去-oxb80l .ln-2{stroke:var(--sc-series-2)}#电从哪来-到哪去-oxb80l .ln-3{stroke:var(--sc-series-3)}#电从哪来-到哪去-oxb80l .ln-4{stroke:var(--sc-series-4)}#电从哪来-到哪去-oxb80l .ln-5{stroke:var(--sc-series-5)}
+#电从哪来-到哪去-oxb80l .ln-pt{fill:var(--sc-paper);stroke-width:1.4}
+#电从哪来-到哪去-oxb80l .ln-pt.is-focal{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .ln-label{font-size:10.5px;font-weight:500;fill:var(--sc-muted)}
+#电从哪来-到哪去-oxb80l .is-muted-t{fill:var(--sc-soft)}
+#电从哪来-到哪去-oxb80l .ln-1-t{fill:var(--sc-series-1)}#电从哪来-到哪去-oxb80l .ln-2-t{fill:var(--sc-series-2)}#电从哪来-到哪去-oxb80l .ln-3-t{fill:var(--sc-series-3)}#电从哪来-到哪去-oxb80l .ln-4-t{fill:var(--sc-series-4)}#电从哪来-到哪去-oxb80l .ln-5-t{fill:var(--sc-series-5)}
+#电从哪来-到哪去-oxb80l .ln-area{fill:var(--sc-muted);fill-opacity:.08}#电从哪来-到哪去-oxb80l .ln-area.is-focal{fill:var(--sc-accent);fill-opacity:.1}
+#电从哪来-到哪去-oxb80l .rg-area{fill:var(--sc-muted);fill-opacity:.18}#电从哪来-到哪去-oxb80l .rg-area.is-focal{fill:var(--sc-accent);fill-opacity:.28}
+#电从哪来-到哪去-oxb80l .rg-line{fill:none;stroke:var(--sc-ink);stroke-width:1.1}#电从哪来-到哪去-oxb80l .rg-line.is-focal{stroke:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .st-area{fill-opacity:.55;stroke:var(--sc-paper);stroke-width:1}
+#电从哪来-到哪去-oxb80l .st-area.is-focal{fill:var(--sc-accent);fill-opacity:.75}
+#电从哪来-到哪去-oxb80l .st-label{fill:var(--sc-ink-strong);font-size:10px;font-weight:600}
+#电从哪来-到哪去-oxb80l .is-focal-t{fill:var(--sc-accent)!important}
+#电从哪来-到哪去-oxb80l .sp-dot{fill:var(--sc-muted);fill-opacity:.55;stroke:var(--sc-paper);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .sp-dot.is-bubble{fill-opacity:.25;stroke:var(--sc-muted);stroke-opacity:.7}
+#电从哪来-到哪去-oxb80l .sp-dot.is-focal{fill:var(--sc-accent);fill-opacity:.9;stroke:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .sp-label{fill:var(--sc-ink);font-size:10px;font-weight:500}
+#电从哪来-到哪去-oxb80l .rd-area{fill:var(--sc-muted);fill-opacity:.1}#电从哪来-到哪去-oxb80l .rd-line{fill:none;stroke:var(--sc-muted);stroke-width:1.4}
+#电从哪来-到哪去-oxb80l .rd-area.is-focal{fill:var(--sc-accent);fill-opacity:.16}#电从哪来-到哪去-oxb80l .rd-line.is-focal{stroke:var(--sc-accent);stroke-width:2}
+#电从哪来-到哪去-oxb80l .rd-area.is-muted{fill-opacity:.04}#电从哪来-到哪去-oxb80l .rd-line.is-muted{stroke:var(--sc-soft)}
+#电从哪来-到哪去-oxb80l .rd-area.s-1,#电从哪来-到哪去-oxb80l .rd-area.s-2,#电从哪来-到哪去-oxb80l .rd-area.s-3,#电从哪来-到哪去-oxb80l .rd-area.s-4,#电从哪来-到哪去-oxb80l .rd-area.s-5{fill-opacity:.14}
+#电从哪来-到哪去-oxb80l .rd-line.s-1{stroke:var(--sc-series-1)}#电从哪来-到哪去-oxb80l .rd-line.s-2{stroke:var(--sc-series-2)}#电从哪来-到哪去-oxb80l .rd-line.s-3{stroke:var(--sc-series-3)}#电从哪来-到哪去-oxb80l .rd-line.s-4{stroke:var(--sc-series-4)}#电从哪来-到哪去-oxb80l .rd-line.s-5{stroke:var(--sc-series-5)}
+#电从哪来-到哪去-oxb80l .rd-pt{fill:var(--sc-paper);stroke:var(--sc-muted)}#电从哪来-到哪去-oxb80l .rd-pt.is-focal{stroke:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .rd-key{fill:var(--sc-muted)}#电从哪来-到哪去-oxb80l .rd-key.is-focal{fill:var(--sc-accent)}#电从哪来-到哪去-oxb80l .rd-key.is-muted{fill:var(--sc-soft)}
+#电从哪来-到哪去-oxb80l .rd-ring{fill:none}
+#电从哪来-到哪去-oxb80l .pl-stem{stroke:var(--sc-muted);stroke-width:1.4}#电从哪来-到哪去-oxb80l .pl-stem.is-focal{stroke:var(--sc-accent);stroke-width:2}
+#电从哪来-到哪去-oxb80l .pl-dot{fill:var(--sc-muted)}#电从哪来-到哪去-oxb80l .pl-dot.is-focal{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .wf-bar{fill:var(--sc-muted);fill-opacity:.4}
+#电从哪来-到哪去-oxb80l .wf-up{fill:var(--sc-series-1);fill-opacity:.75}#电从哪来-到哪去-oxb80l .wf-down{fill:var(--sc-series-4);fill-opacity:.75}
+#电从哪来-到哪去-oxb80l .wf-total{fill:var(--sc-ink);fill-opacity:.82}
+#电从哪来-到哪去-oxb80l .wf-bar.is-focal{fill:var(--sc-accent);fill-opacity:1}
+#电从哪来-到哪去-oxb80l .wf-link{stroke:var(--sc-soft);stroke-width:.8;stroke-dasharray:2 2}
+#电从哪来-到哪去-oxb80l .tm-cell{fill:var(--sc-muted);fill-opacity:.16;stroke:var(--sc-paper);stroke-width:1}
+#电从哪来-到哪去-oxb80l .tm-cell.is-focal{fill:var(--sc-accent);fill-opacity:.85}
+#电从哪来-到哪去-oxb80l .tm-sub{fill:var(--sc-paper);fill-opacity:.55}
+#电从哪来-到哪去-oxb80l .tm-label{fill:var(--sc-ink);font-size:11px;font-weight:600}#电从哪来-到哪去-oxb80l .tm-label.is-focal{fill:var(--sc-paper)}
+#电从哪来-到哪去-oxb80l .tm-val{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9px}#电从哪来-到哪去-oxb80l .tm-val.is-focal{fill:var(--sc-paper);fill-opacity:.85}
+#电从哪来-到哪去-oxb80l .tm-sub-label{fill:var(--sc-muted);font-size:9.5px}
+#电从哪来-到哪去-oxb80l .hm-cell.hm-pos{fill:var(--sc-accent)}#电从哪来-到哪去-oxb80l .hm-cell.hm-neg{fill:var(--sc-series-4)}
+#电从哪来-到哪去-oxb80l .hm-val{fill:var(--sc-ink);font-family:var(--sc-font-mono);font-size:8.5px}#电从哪来-到哪去-oxb80l .hm-val.v00{fill:var(--sc-on-v00)}#电从哪来-到哪去-oxb80l .hm-val.v01{fill:var(--sc-on-v01)}#电从哪来-到哪去-oxb80l .hm-val.v10{fill:var(--sc-on-v10)}#电从哪来-到哪去-oxb80l .hm-val.v11{fill:var(--sc-on-v11)}
+#电从哪来-到哪去-oxb80l .db-line{stroke:var(--sc-rule-solid);stroke-width:2.4}#电从哪来-到哪去-oxb80l .db-line.is-focal{stroke:var(--sc-accent);stroke-opacity:.45}
+#电从哪来-到哪去-oxb80l .db-a{fill:var(--sc-paper);stroke:var(--sc-muted);stroke-width:1.4}#电从哪来-到哪去-oxb80l .db-b{fill:var(--sc-muted)}#电从哪来-到哪去-oxb80l .db-b.is-focal{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .mk-seg{fill-opacity:.7;stroke:var(--sc-paper)}
+#电从哪来-到哪去-oxb80l .mk-pct{fill:var(--sc-ink-strong);font-family:var(--sc-font-mono);font-size:8.5px}
+#电从哪来-到哪去-oxb80l .wm-link{stroke:var(--sc-soft)!important;stroke-width:1!important}
+#电从哪来-到哪去-oxb80l .wm-dot{fill:var(--sc-paper);stroke:var(--sc-ink);stroke-width:1.4}#电从哪来-到哪去-oxb80l .wm-dot.is-focal{fill:var(--sc-accent);stroke:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .wm-label{fill:var(--sc-ink);font-size:10.5px;font-weight:500;paint-order:stroke;stroke:var(--sc-paper);stroke-width:3px;stroke-linejoin:round}
+#电从哪来-到哪去-oxb80l .wm-label.is-anchor{font-weight:700;font-size:12px}
+#电从哪来-到哪去-oxb80l .wm-move{stroke:var(--sc-accent);stroke-width:1.2;stroke-dasharray:4 3;fill:none}#电从哪来-到哪去-oxb80l .wm-move-head{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .wm-ghost{fill:none;stroke:var(--sc-accent);stroke-dasharray:2 2}
+#电从哪来-到哪去-oxb80l .wm-inertia{stroke:var(--sc-ink);stroke-width:3}
+#电从哪来-到哪去-oxb80l .callout{fill:var(--sc-muted);font-family:var(--sc-font-serif);font-style:italic;font-size:13px}
+
+#电从哪来-到哪去-oxb80l .iso-base{fill:var(--sc-node)}
+#电从哪来-到哪去-oxb80l .iso-t{fill:var(--sc-ax-lift);fill-opacity:var(--sc-ax-t-o)}
+#电从哪来-到哪去-oxb80l .iso-l{fill:var(--sc-ax-shade);fill-opacity:var(--sc-ax-l-o)}
+#电从哪来-到哪去-oxb80l .iso-r{fill:var(--sc-ax-shade);fill-opacity:var(--sc-ax-r-o)}
+#电从哪来-到哪去-oxb80l .k-focal .iso-t{fill:var(--sc-accent);fill-opacity:.12}
+#电从哪来-到哪去-oxb80l .k-focal .iso-l{fill:var(--sc-accent);fill-opacity:.22}
+#电从哪来-到哪去-oxb80l .k-focal .iso-r{fill:var(--sc-accent);fill-opacity:.34}
+#电从哪来-到哪去-oxb80l .iso-edge{fill:none;stroke:var(--sc-ink);stroke-opacity:.5;stroke-width:.8;stroke-linejoin:round}
+#电从哪来-到哪去-oxb80l .iso-sil{fill:none;stroke:var(--sc-ink);stroke-width:1.2;stroke-linejoin:round}
+#电从哪来-到哪去-oxb80l .k-focal .iso-sil{stroke:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .iso-inset{fill:var(--sc-ink);fill-opacity:.06;stroke:var(--sc-ink);stroke-opacity:.5;stroke-width:.7}
+#电从哪来-到哪去-oxb80l .k-focal .iso-inset{fill:var(--sc-accent);fill-opacity:.16;stroke:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .iso-trace{fill:none;stroke:var(--sc-ink);stroke-opacity:.3;stroke-width:.8;stroke-dasharray:4 3}
+#电从哪来-到哪去-oxb80l .iso-leader{stroke:var(--sc-ink);stroke-opacity:.4;stroke-width:.8}
+#电从哪来-到哪去-oxb80l .iso-dot{fill:var(--sc-ink)}
+#电从哪来-到哪去-oxb80l .k-focal .iso-leader{stroke:var(--sc-accent);stroke-opacity:1}#电从哪来-到哪去-oxb80l .k-focal .iso-dot{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .iso-name{fill:var(--sc-ink);font-size:14px;font-weight:600}
+#电从哪来-到哪去-oxb80l .iso-sub{fill:var(--sc-muted);font-family:var(--sc-font-mono);font-size:9.5px;letter-spacing:.06em}
+#电从哪来-到哪去-oxb80l .k-focal .iso-sub{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .iso-contour{fill:none;stroke:var(--sc-ink);stroke-opacity:.22;stroke-width:.7}
+#电从哪来-到哪去-oxb80l .iso-plate .iso-t{fill-opacity:0}
+#电从哪来-到哪去-oxb80l .iso-mark{fill:var(--sc-ink);fill-opacity:.07}
+#电从哪来-到哪去-oxb80l .iso-floor{fill:var(--sc-ink);fill-opacity:.035}
+#电从哪来-到哪去-oxb80l .k-focal .iso-floor,#电从哪来-到哪去-oxb80l .iso-floor.k-focal{fill:var(--sc-accent);fill-opacity:.1}
+#电从哪来-到哪去-oxb80l .iso-canopy .iso-t{fill:var(--sc-series-1);fill-opacity:.55}
+#电从哪来-到哪去-oxb80l .iso-canopy .iso-l,#电从哪来-到哪去-oxb80l .iso-canopy .iso-r{fill:var(--sc-series-1);fill-opacity:.35}
+#电从哪来-到哪去-oxb80l .iso-tag rect{fill:var(--sc-paper);stroke:var(--sc-rule-solid);stroke-width:.8}
+#电从哪来-到哪去-oxb80l .k-focal.iso-tag rect,#电从哪来-到哪去-oxb80l .k-focal .iso-tag rect{stroke:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .iso-tag .iso-name{font-size:11px}#电从哪来-到哪去-oxb80l .iso-tag .iso-sub{font-size:8px}
+
+#电从哪来-到哪去-oxb80l .it-light .iso-base{fill:var(--sc-node)}
+#电从哪来-到哪去-oxb80l .it-dark .iso-base,#电从哪来-到哪去-oxb80l .it-black .iso-base{fill:var(--sc-ax-screen)}
+#电从哪来-到哪去-oxb80l .it-dark .iso-t,#电从哪来-到哪去-oxb80l .it-black .iso-t{fill:#fff;fill-opacity:.07}
+#电从哪来-到哪去-oxb80l .it-dark .iso-edge,#电从哪来-到哪去-oxb80l .it-black .iso-edge{stroke:#fff;stroke-opacity:.18}
+#电从哪来-到哪去-oxb80l .it-accent .iso-base{fill:var(--sc-node)}#电从哪来-到哪去-oxb80l .it-accent .iso-t,#电从哪来-到哪去-oxb80l .it-accent .iso-l,#电从哪来-到哪去-oxb80l .it-accent .iso-r{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .it-accent .iso-t{fill-opacity:.25}#电从哪来-到哪去-oxb80l .it-accent .iso-l{fill-opacity:.4}#电从哪来-到哪去-oxb80l .it-accent .iso-r{fill-opacity:.55}
+#电从哪来-到哪去-oxb80l .it-accent .iso-sil{stroke:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .it-mid .iso-base{fill:var(--sc-node)}
+#电从哪来-到哪去-oxb80l .it-solid .iso-sil{stroke-width:.9}
+#电从哪来-到哪去-oxb80l path.it-dark{fill:var(--sc-ax-screen)}
+#电从哪来-到哪去-oxb80l path.it-black{fill:#000;fill-opacity:.85}
+#电从哪来-到哪去-oxb80l /* dark panels and solids keep an edge where they sit on dark walls (dark themes) */
+path.it-dark,#电从哪来-到哪去-oxb80l path.it-black{stroke:var(--sc-ax-dark-edge);stroke-width:.7}
+#电从哪来-到哪去-oxb80l .it-dark .iso-sil,#电从哪来-到哪去-oxb80l .it-black .iso-sil{stroke:var(--sc-ink)}
+#电从哪来-到哪去-oxb80l path.it-line.it-stroke-dark{stroke:var(--sc-ax-screen);stroke-opacity:.8}
+#电从哪来-到哪去-oxb80l path.it-light{fill:var(--sc-node);stroke:var(--sc-ink);stroke-opacity:.45;stroke-width:.6}
+#电从哪来-到哪去-oxb80l path.it-accent{fill:var(--sc-accent);fill-opacity:.9}
+#电从哪来-到哪去-oxb80l path.it-mid{fill:var(--sc-ink);fill-opacity:.08}
+#电从哪来-到哪去-oxb80l path.it-cut{fill:var(--sc-ink);fill-opacity:.13;stroke:var(--sc-ink);stroke-opacity:.45;stroke-width:.5}
+#电从哪来-到哪去-oxb80l path.it-line{fill:none;stroke:var(--sc-ink);stroke-opacity:.5;stroke-width:.8;stroke-linecap:round}
+#电从哪来-到哪去-oxb80l path.it-text{fill:none;stroke:var(--sc-ink);stroke-opacity:.35;stroke-width:1.4;stroke-linecap:round}
+#电从哪来-到哪去-oxb80l path.it-line.it-stroke-accent,#电从哪来-到哪去-oxb80l path.it-text.it-stroke-accent{stroke:var(--sc-accent);stroke-opacity:1}
+#电从哪来-到哪去-oxb80l path.it-stroke-light{stroke:#fff;stroke-opacity:.7}
+#电从哪来-到哪去-oxb80l path.it-line.it-stroke-dark{stroke-width:2.2}
+#电从哪来-到哪去-oxb80l path.it-dash{stroke-dasharray:4 3}
+#电从哪来-到哪去-oxb80l path.it-button{fill:var(--sc-node);stroke:var(--sc-ink);stroke-opacity:.6;stroke-width:.8}
+#电从哪来-到哪去-oxb80l path.it-cavity{fill:var(--sc-ink);fill-opacity:.07}
+#电从哪来-到哪去-oxb80l path.it-floor{fill:var(--sc-ink);fill-opacity:.04;stroke:var(--sc-ink);stroke-opacity:.35;stroke-width:.7}
+
+#电从哪来-到哪去-oxb80l .iso-beam-o{fill:none;stroke:var(--sc-ink);stroke-linecap:round}
+#电从哪来-到哪去-oxb80l .iso-beam{fill:none;stroke:var(--sc-node);stroke-linecap:round}
+#电从哪来-到哪去-oxb80l .iso-beam-dark{stroke:var(--sc-ax-screen)}
+#电从哪来-到哪去-oxb80l .iso-beam-accent,#电从哪来-到哪去-oxb80l .k-focal .iso-beam{stroke:var(--sc-accent);stroke-opacity:.55}
+#电从哪来-到哪去-oxb80l .iso-leader{fill:none;stroke:var(--sc-ink);stroke-opacity:.4;stroke-width:.8}
+#电从哪来-到哪去-oxb80l .k-focal .iso-leader{stroke:var(--sc-accent);stroke-opacity:1}
+
+@keyframes sc-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes sc-fade{from{opacity:0}to{opacity:1}}
+@keyframes sc-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sc-grow-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sc-grow-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes sc-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes sc-wipe-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes sc-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes sc-token{from{offset-distance:0%;opacity:0}8%{opacity:1}92%{opacity:1}to{offset-distance:100%;opacity:0}}
+@keyframes sc-pulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.35}}
+@keyframes sc-lift{from{transform:translateY(var(--lift))}to{transform:none}}
+@keyframes sc-drop{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+#电从哪来-到哪去-oxb80l .e-token{display:none}
+@media (prefers-reduced-motion: no-preference){
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) [data-sc-step]{--d:calc(var(--step) * var(--sc-stagger))}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-node[data-sc-step],#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-enter[data-sc-step]{animation:sc-in var(--sc-enter) cubic-bezier(.2,.7,.2,1) var(--d) both}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-edge[data-sc-step]{animation:sc-fade 240ms ease-out var(--d) both}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-edge[data-sc-step] .e-head,#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-edge[data-sc-step] .e-glyph,#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-edge[data-sc-step] .e-label-g{animation:sc-fade 200ms ease-out calc(var(--d) + var(--sc-draw) * .8) both}
+#电从哪来-到哪去-oxb80l.sc-svg:is([data-sc-motion="trace"],#电从哪来-到哪去-oxb80l [data-sc-motion="loop"]):not(.sc-still) .sc-edge[data-sc-step] .e-line.sc-draw{stroke-dasharray:1;animation:sc-draw var(--sc-draw) cubic-bezier(.4,0,.2,1) var(--d) both}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-grow-y[data-sc-step]{transform-box:fill-box;transform-origin:50% 100%;animation:sc-grow-y var(--sc-enter) cubic-bezier(.2,.7,.2,1) var(--d) both}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-grow-x[data-sc-step]{transform-box:fill-box;transform-origin:0 50%;animation:sc-grow-x var(--sc-enter) cubic-bezier(.2,.7,.2,1) var(--d) both}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-wipe[data-sc-step]{animation:sc-wipe var(--sc-draw) cubic-bezier(.4,0,.2,1) var(--d) both}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-wipe-down[data-sc-step]{animation:sc-wipe-down var(--sc-draw) cubic-bezier(.4,0,.2,1) var(--d) both}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-pop[data-sc-step]{transform-box:fill-box;transform-origin:50% 50%;animation:sc-pop var(--sc-enter) cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-fade[data-sc-step]{animation:sc-fade var(--sc-enter) ease-out var(--d) both}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .iso-part[data-sc-step]{animation:none}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .iso-part.sc-lift[data-sc-step]{animation:sc-lift calc(var(--sc-enter) * 1.6) cubic-bezier(.3,.6,.2,1) var(--d) both}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .iso-label[data-sc-step]{animation:sc-fade var(--sc-enter) ease-out calc(var(--d) + var(--sc-enter) * 1.2) both}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .sc-drop[data-sc-step]{animation:sc-drop var(--sc-enter) cubic-bezier(.2,.7,.2,1) var(--d) both}
+#电从哪来-到哪去-oxb80l.sc-svg:is([data-sc-motion="trace"],#电从哪来-到哪去-oxb80l [data-sc-motion="loop"]):not(.sc-still) .e-token{display:inline;offset-rotate:0deg;animation:sc-token var(--tok-dur,1800ms) linear calc(var(--sc-settle) + var(--tok-delay,0ms)) infinite both}
+#电从哪来-到哪去-oxb80l.sc-svg[data-sc-motion]:not(.sc-still) .k-change .n-box{animation:sc-pulse 1.6s ease-in-out var(--sc-settle) 3}
+}
+@media print{#电从哪来-到哪去-oxb80l.sc-svg *{animation:none!important}#电从哪来-到哪去-oxb80l .e-token{display:none!important}}
+#电从哪来-到哪去-oxb80l .sc-still .e-token{display:none}
+#电从哪来-到哪去-oxb80l .e-token{fill:var(--sc-accent)}
+#电从哪来-到哪去-oxb80l .ek-link .e-token,#电从哪来-到哪去-oxb80l .e-token.t-link{fill:var(--sc-link)}
+</style><desc id="电从哪来-到哪去-oxb80l-desc">Architecture diagram with 7 elements.</desc><rect class="sc-bg" x="-24" y="-24" width="740" height="610"/><g class="sc-groups"></g><g class="sc-edges"><g class="sc-edge ek-default" data-sc-edge="n2-n1" data-from="n2" data-to="n1" data-sc-step="4" style="--step:4"><path class="e-line sc-draw" d="M388,168 L388,225" pathLength="1"/><path class="e-head m-default" d="M388,232 L384.8,224 L391.2,224 Z"/></g><g class="sc-edge ek-default" data-sc-edge="n0-n2" data-from="n0" data-to="n2" data-sc-step="2" style="--step:2"><path class="e-line sc-draw" d="M388,52 L388,109" pathLength="1"/><path class="e-head m-default" d="M388,116 L384.8,108 L391.2,108 Z"/></g><g class="sc-edge ek-default" data-sc-edge="n1-n3" data-from="n1" data-to="n3" data-sc-step="6" style="--step:6"><path class="e-line sc-draw" d="M388,299 L388,356" pathLength="1"/><path class="e-head m-default" d="M388,363 L384.8,355 L391.2,355 Z"/></g><g class="sc-edge ek-default" data-sc-edge="n3-n4" data-from="n3" data-to="n4" data-sc-step="8" style="--step:8"><path class="e-line sc-draw" d="M332,389 L241,389 Q234,389 234,396 L234,507 Q234,512.5 228.5,512.5 L223,512.5" pathLength="1"/><path class="e-head m-default" d="M216,512.5 L224,509.3 L224,515.7 Z"/></g><g class="sc-edge ek-default" data-sc-edge="n3-n5" data-from="n3" data-to="n5" data-sc-step="8" style="--step:8"><path class="e-line sc-draw" d="M388,415 L388,479.5" pathLength="1"/><path class="e-head m-default" d="M388,486.5 L384.8,478.5 L391.2,478.5 Z"/></g><g class="sc-edge ek-default" data-sc-edge="n3-n6" data-from="n3" data-to="n6" data-sc-step="8" style="--step:8"><path class="e-line sc-draw" d="M444,389 L619,389 Q626,389 626,396 L626,479.5" pathLength="1"/><path class="e-head m-default" d="M626,486.5 L622.8,478.5 L629.2,478.5 Z"/></g></g><circle class="e-token" r="3.2" data-sc-step="9" style="--step:9;offset-path:path('M388,52 L388,116 L388,168 L388,232 L388,299 L388,363 L444,389 L619,389 Q626,389 626,396 L626,486.5');--tok-dur:3026ms"/><g class="sc-nodes"><g class="sc-node k-input sh-box" data-sc-node="n0" data-sc-step="1" style="--step:1" tabindex="0" role="group" aria-label="USB, 5 V · 最多 500 mA"><rect class="n-mask" x="326" y="0" width="124" height="52" rx="6"/><rect class="n-box" x="326" y="0" width="124" height="52" rx="6"/><text class="n-label" x="388" y="24" text-anchor="middle">USB</text><text class="n-sub" x="388" y="39.5" text-anchor="middle">5 V · 最多 500 mA</text></g><g class="sc-node k-backend sh-box" data-sc-node="n1" data-sc-step="5" style="--step:5" tabindex="0" role="group" aria-label="ESP32-C3 迷你开发板（主控，连 Wi…, 线性稳压 → 3.3 V · 最多 待测"><rect class="n-mask" x="280" y="232" width="216" height="67" rx="6"/><rect class="n-box" x="280" y="232" width="216" height="67" rx="6"/><text class="n-label" x="388" y="256" text-anchor="middle">ESP32-C3 迷你开发板（主控，连</text><text class="n-label" x="388" y="271" text-anchor="middle">Wi…</text><text class="n-sub" x="388" y="286.5" text-anchor="middle">线性稳压 → 3.3 V · 最多 待测</text></g><g class="sc-node k-store sh-box" data-sc-node="n2" data-sc-step="3" style="--step:3" tabindex="0" role="group" aria-label="5 V 这一路, 5v"><rect class="n-mask" x="332" y="116" width="112" height="52" rx="6"/><rect class="n-box" x="332" y="116" width="112" height="52" rx="6"/><text class="n-label" x="388" y="140" text-anchor="middle">5 V 这一路</text><text class="n-sub" x="388" y="155.5" text-anchor="middle">5v</text></g><g class="sc-node k-store sh-box" data-sc-node="n3" data-sc-step="7" style="--step:7" tabindex="0" role="group" aria-label="3.3 V 这一路, 3v3"><rect class="n-mask" x="332" y="363" width="112" height="52" rx="6"/><rect class="n-box" x="332" y="363" width="112" height="52" rx="6"/><text class="n-label" x="388" y="387" text-anchor="middle">3.3 V 这一路</text><text class="n-sub" x="388" y="402.5" text-anchor="middle">3v3</text></g><g class="sc-node k-backend sh-box" data-sc-node="n4" data-sc-step="9" style="--step:9" tabindex="0" role="group" aria-label="ESP32-C3 迷你开发板（主控，连 Wi…, 平均 84 mA · 峰值 335 mA"><rect class="n-mask" x="0" y="479" width="216" height="67" rx="6"/><rect class="n-box" x="0" y="479" width="216" height="67" rx="6"/><text class="n-label" x="108" y="503" text-anchor="middle">ESP32-C3 迷你开发板（主控，连</text><text class="n-label" x="108" y="518" text-anchor="middle">Wi…</text><text class="n-sub" x="108" y="533.5" text-anchor="middle">平均 84 mA · 峰值 335 mA</text></g><g class="sc-node k-backend sh-box" data-sc-node="n5" data-sc-step="9" style="--step:9" tabindex="0" role="group" aria-label="2.0 寸 IPS 彩屏, 平均 待测 · 峰值 46 mA"><rect class="n-mask" x="318" y="486.5" width="140" height="52" rx="6"/><rect class="n-box" x="318" y="486.5" width="140" height="52" rx="6"/><text class="n-label" x="388" y="510.5" text-anchor="middle">2.0 寸 IPS 彩屏</text><text class="n-sub" x="388" y="526" text-anchor="middle">平均 待测 · 峰值 46 mA</text></g><g class="sc-node k-backend sh-box" data-sc-node="n6" data-sc-step="9" style="--step:9" tabindex="0" role="group" aria-label="温湿度传感器, 平均 待测 · 峰值 待测"><rect class="n-mask" x="560" y="486.5" width="132" height="52" rx="6"/><rect class="n-box" x="560" y="486.5" width="132" height="52" rx="6"/><text class="n-label" x="626" y="510.5" text-anchor="middle">温湿度传感器</text><text class="n-sub" x="626" y="526" text-anchor="middle">平均 待测 · 峰值 待测</text></g></g></svg>

@@ -1,0 +1,45 @@
+{
+  "size_mm": [
+    92.0,
+    71.4,
+    35.2
+  ],
+  "printed_parts": [
+    {
+      "name": "print_top",
+      "material": "PLA or PETG, warm white",
+      "volume_cm3": 17.1,
+      "print_pose": "Flat top face down on the bed. The window side faces the bed."
+    },
+    {
+      "name": "print_base",
+      "material": "Translucent white PETG or 'natural' PLA, so the blue glow shows",
+      "volume_cm3": 15.3,
+      "print_pose": "Floor down. The raised back underside needs support underneath."
+    },
+    {
+      "name": "print_bracket",
+      "material": "PLA or PETG, any color",
+      "volume_cm3": 2.9,
+      "print_pose": "Flat plate down, pocket walls up."
+    }
+  ],
+  "fasteners": [
+    {
+      "spec": "M2 x 16 mm pan-head self-tapping screw (closes the shell from the bottom)",
+      "qty": 4
+    },
+    {
+      "spec": "M2 x 6 mm pan-head self-tapping screw (holds the screen bracket)",
+      "qty": 2
+    },
+    {
+      "spec": "Double-sided foam tape, about 1 mm thick (controller and screen back)",
+      "qty": 1
+    }
+  ],
+  "clearance_mm": 0.3,
+  "wall_mm": 2.0,
+  "assumed": "Part thicknesses are assumed: screen 7 mm, LED ring 4 mm, controller 7 mm. USB-C socket assumed centered on the controller's short end. Screen's visible area assumed centered on the module.",
+  "self_check": []
+}

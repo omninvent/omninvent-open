@@ -1,0 +1,32 @@
+{
+ "n_parts": 22,
+ "order": [
+  "print_frame_bottom_short",
+  "print_frame_bottom_long",
+  "print_frame_top_short",
+  "print_frame_top_long",
+  "print_slip_bottom",
+  "print_slip_top",
+  "print_mat_bottom",
+  "print_mat_top",
+  "print_mat_side_1",
+  "print_mat_side_2",
+  "screen_board",
+  "distance_sensor",
+  "print_holder_distance",
+  "light_sensor",
+  "print_holder_light",
+  "i2c_hub",
+  "print_back_tray_bottom",
+  "print_back_tray_top",
+  "felt_bumper_bl",
+  "felt_bumper_br",
+  "felt_bumper_tl",
+  "felt_bumper_tr"
+ ],
+ "checks": 6,
+ "blocked": [],
+ "loose": [],
+ "errors": [],
+ "seconds": 5.0
+}

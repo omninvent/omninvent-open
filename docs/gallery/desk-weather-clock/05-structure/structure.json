@@ -1,0 +1,402 @@
+{
+ "size_mm": [
+  74.0,
+  62.8,
+  52.0
+ ],
+ "front": [
+  0,
+  -1,
+  0
+ ],
+ "screen_area_mm": [
+  40.8,
+  30.6
+ ],
+ "printed_parts": [
+  {
+   "file": "print_shell.stl",
+   "name": "上壳",
+   "material": "PLA 暖白",
+   "support": true,
+   "orientation": "底面敞口朝下（和摆在桌上时一样）；斜坡顶面的里侧要从打印床长支撑"
+  },
+  {
+   "file": "print_base.stl",
+   "name": "底板",
+   "material": "PLA 暖灰",
+   "support": false,
+   "orientation": "贴桌的面朝下"
+  },
+  {
+   "file": "print_bezel.stl",
+   "name": "黑色屏框",
+   "material": "PLA 黑",
+   "support": false,
+   "orientation": "正面朝下"
+  },
+  {
+   "file": "print_mcu_clip.stl",
+   "name": "主控压片",
+   "material": "PLA 暖灰",
+   "support": false,
+   "orientation": "大平面朝下"
+  },
+  {
+   "file": "print_test_fit.stl",
+   "name": "试配件（第一盘先打它）",
+   "material": "PLA 任意色",
+   "support": false,
+   "orientation": "大平面朝下",
+   "not_in_assembly": true
+  }
+ ],
+ "fasteners": [
+  {
+   "spec": "M2.5×8 沉头自攻螺丝",
+   "qty": 4,
+   "into": "塑料（上壳的螺丝柱）",
+   "at": [
+    [
+     -32.5,
+     13.0,
+     1.5
+    ],
+    [
+     32.5,
+     13.0,
+     1.5
+    ],
+    [
+     -32.0,
+     50.0,
+     1.5
+    ],
+    [
+     32.0,
+     50.0,
+     1.5
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "after": "print_shell"
+  },
+  {
+   "spec": "M2×5 盘头自攻螺丝",
+   "qty": 4,
+   "into": "塑料（上壳里屏的固定片）",
+   "at": [
+    [
+     -26.5,
+     9.09,
+     13.06
+    ],
+    [
+     -26.5,
+     20.33,
+     40.87
+    ],
+    [
+     26.5,
+     9.09,
+     13.06
+    ],
+    [
+     26.5,
+     20.33,
+     40.87
+    ]
+   ],
+   "from": [
+    0,
+    -0.9272,
+    0.3746
+   ],
+   "after": "display"
+  },
+  {
+   "spec": "M2.5×6 盘头自攻螺丝",
+   "qty": 1,
+   "into": "塑料（底板的螺丝柱）",
+   "at": [
+    [
+     -14.0,
+     33.0,
+     10.1
+    ]
+   ],
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "after": "print_mcu_clip"
+  },
+  {
+   "spec": "双面泡棉胶 约 60×3 毫米",
+   "qty": 2,
+   "into": "屏框背面贴进屏框槽"
+  },
+  {
+   "spec": "背胶硅胶脚垫 直径 8 厚 1.5",
+   "qty": 4,
+   "into": "底板底面"
+  }
+ ],
+ "assembly_order": [
+  {
+   "name": "print_base",
+   "label": "底板",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "平放在桌上，止口朝上",
+   "hold": {
+    "type": "base"
+   },
+   "held_by": "放在桌上"
+  },
+  {
+   "name": "mcu",
+   "label": "主控板",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "放之前 14 根线全部焊好，屏和传感器都接上",
+   "hold": {
+    "type": "captured"
+   },
+   "held_by": "底板上的垫块、前挡、两侧挡，上面是压片，后面是上壳背墙"
+  },
+  {
+   "name": "mcu_usb",
+   "label": "主控板上的 USB-C 口",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "焊在主控板上",
+   "hold": {
+    "type": "part_of",
+    "of": "mcu"
+   },
+   "held_by": "主控板的一部分"
+  },
+  {
+   "name": "print_mcu_clip",
+   "label": "主控压片",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "拧上以后主控板不再晃",
+   "hold": {
+    "type": "screw"
+   },
+   "held_by": "一颗 M2.5×6 自攻螺丝"
+  },
+  {
+   "name": "th_sensor",
+   "label": "温湿度传感器",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "芯片一面朝背面通风槽",
+   "hold": {
+    "type": "captured"
+   },
+   "held_by": "底板上的卡槽和挡块，上面是上壳背墙上的挡片"
+  },
+  {
+   "name": "print_shell",
+   "label": "上壳",
+   "from": [
+    0,
+    0,
+    1
+   ],
+   "note": "扣上以后主控和传感器封在里面；屏的线先从屏的开口穿出来",
+   "hold": {
+    "type": "screw"
+   },
+   "held_by": "底面四颗 M2.5×8 沉头自攻螺丝"
+  },
+  {
+   "name": "display_conn",
+   "label": "屏背面的排线插座",
+   "from": [
+    0,
+    -0.9272,
+    0.3746
+   ],
+   "note": "和屏是一体的，跟着屏一起从正面进去",
+   "hold": {
+    "type": "part_of",
+    "of": "display"
+   },
+   "held_by": "屏的一部分"
+  },
+  {
+   "name": "display",
+   "label": "2 寸彩屏",
+   "from": [
+    0,
+    -0.9272,
+    0.3746
+   ],
+   "note": "从正面开口放进去，排线先插好",
+   "hold": {
+    "type": "screw"
+   },
+   "held_by": "四颗 M2×5 自攻螺丝拧进上壳里的固定片"
+  },
+  {
+   "name": "print_bezel",
+   "label": "黑色屏框",
+   "from": [
+    0,
+    -0.9272,
+    0.3746
+   ],
+   "note": "盖住屏的螺丝，正面只露屏",
+   "hold": {
+    "type": "tape"
+   },
+   "held_by": "背面两条双面泡棉胶"
+  },
+  {
+   "name": "foot_fr",
+   "label": "脚垫",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "最后贴",
+   "hold": {
+    "type": "tape"
+   },
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "foot_fl",
+   "label": "脚垫",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "最后贴",
+   "hold": {
+    "type": "tape"
+   },
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "foot_br",
+   "label": "脚垫",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "最后贴",
+   "hold": {
+    "type": "tape"
+   },
+   "held_by": "自带背胶"
+  },
+  {
+   "name": "foot_bl",
+   "label": "脚垫",
+   "from": [
+    0,
+    0,
+    -1
+   ],
+   "note": "最后贴",
+   "hold": {
+    "type": "tape"
+   },
+   "held_by": "自带背胶"
+  }
+ ],
+ "openings": [
+  {
+   "kind": "display",
+   "part": "display",
+   "at": [
+    0.0,
+    12.48,
+    27.86
+   ],
+   "dir": [
+    0,
+    -0.9272,
+    0.3746
+   ],
+   "size_mm": [
+    40.8,
+    30.6
+   ],
+   "wide": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "kind": "usb_c",
+   "part": "mcu_usb",
+   "at": [
+    -14.0,
+    62.0,
+    9.63
+   ],
+   "dir": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "kind": "sensor",
+   "part": "th_sensor",
+   "at": [
+    21.5,
+    60.25,
+    10.8
+   ],
+   "dir": [
+    0,
+    1,
+    0
+   ],
+   "size_mm": [
+    1.2,
+    3.0
+   ],
+   "wide": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "part_names": {
+  "splice_3v3": "mcu",
+  "splice_gnd": "mcu"
+ }
+}

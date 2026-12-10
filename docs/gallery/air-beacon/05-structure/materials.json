@@ -1,0 +1,17 @@
+{
+ "print_shell": {"kind": "plastic", "color": [0.93, 0.92, 0.89]},
+ "print_front": {"kind": "plastic", "color": [0.13, 0.13, 0.14]},
+ "print_deck": {"kind": "plastic", "color": [0.96, 0.96, 0.95]},
+ "print_band": {"kind": "glass", "color": [0.95, 0.97, 1.0]},
+ "print_base": {"kind": "plastic", "color": [0.80, 0.80, 0.78]},
+ "oled_13_sh1106": {"kind": "screen", "color": [0.02, 0.02, 0.02]},
+ "ws2812_ring12": {"kind": "led", "color": [0.25, 0.85, 0.4]},
+ "esp32_c3_zero": {"kind": "pcb", "color": [0.08, 0.08, 0.1]},
+ "stcc4_dfr": {"kind": "pcb", "color": [0.1, 0.35, 0.2]},
+ "light_dfr0026": {"kind": "pcb", "color": [0.1, 0.35, 0.2]},
+ "pwr_split": {"kind": "pcb", "color": [0.6, 0.45, 0.25]},
+ "foot_pad_1": {"kind": "rubber", "color": [0.15, 0.15, 0.15]},
+ "foot_pad_2": {"kind": "rubber", "color": [0.15, 0.15, 0.15]},
+ "foot_pad_3": {"kind": "rubber", "color": [0.15, 0.15, 0.15]},
+ "foot_pad_4": {"kind": "rubber", "color": [0.15, 0.15, 0.15]}
+}

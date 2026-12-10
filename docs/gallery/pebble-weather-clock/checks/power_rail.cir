@@ -1,0 +1,14 @@
+* 供电在最费电的瞬间掉多少
+Vsrc src 0 DC 5.0
+Rout src n1 0.1
+Rwire n1 load 0.05
+Cbulk load nc 1000u IC=4.9772
+Resr nc 0 0.05
+Iload load 0 PULSE(0.152 0.447 10m 1m 1m 60m 200m)
+.tran 0.1m 120m UIC
+.control
+run
+meas tran vmin MIN v(load)
+meas tran vidle FIND v(load) AT=9m
+.endc
+.end

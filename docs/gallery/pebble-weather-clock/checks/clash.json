@@ -1,0 +1,16 @@
+{
+ "n_solids": 6,
+ "pairs_tested": 11,
+ "clashes": [],
+ "broken": [
+  {
+   "i": 1,
+   "size": [
+    92.0,
+    71.4,
+    26.0
+   ]
+  }
+ ],
+ "seconds": 5.2
+}

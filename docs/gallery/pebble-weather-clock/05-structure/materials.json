@@ -1,0 +1,50 @@
+{
+  "print_base": {
+    "kind": "glass",
+    "color": [
+      0.9,
+      0.94,
+      1.0
+    ]
+  },
+  "print_top": {
+    "kind": "plastic",
+    "color": [
+      0.93,
+      0.92,
+      0.89
+    ]
+  },
+  "print_bracket": {
+    "kind": "plastic",
+    "color": [
+      0.2,
+      0.2,
+      0.22
+    ]
+  },
+  "lcd_154_st7789": {
+    "kind": "screen",
+    "color": [
+      0.02,
+      0.02,
+      0.03
+    ]
+  },
+  "ws2812_ring12": {
+    "kind": "led",
+    "color": [
+      0.25,
+      0.45,
+      1.0
+    ]
+  },
+  "esp32_c3_zero": {
+    "kind": "pcb",
+    "color": [
+      0.1,
+      0.2,
+      0.45
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+ "known_g": [
+  29,
+  52
+ ],
+ "unknown_parts": [
+  "display",
+  "mcu",
+  "th_sensor",
+  "foot_fr",
+  "foot_fl",
+  "foot_br",
+  "foot_bl"
+ ],
+ "limit_g": 200,
+ "parts": [
+  {
+   "part": "print_shell",
+   "g": [
+    19.3,
+    35.0
+   ],
+   "how": "printed"
+  },
+  {
+   "part": "print_base",
+   "g": [
+    7.9,
+    14.4
+   ],
+   "how": "printed"
+  },
+  {
+   "part": "print_mcu_clip",
+   "g": [
+    0.3,
+    0.6
+   ],
+   "how": "printed"
+  },
+  {
+   "part": "print_bezel",
+   "g": [
+    1.0,
+    1.8
+   ],
+   "how": "printed"
+  }
+ ],
+ "status": "unknown",
+ "scope": "打印件：模型体积乘材料密度，再按实心的 55% 到 100% 给一个范围（里面是稀疏填充，实际多重看切片设置）。买来的零件：用清单里登记的重量，没登记的列为不知道，不当成 0。螺丝、线、胶没有算。",
+ "_meta": {
+  "inputs": {
+   "05-structure/assembly.step": "a4f3d4eb69fa9326",
+   "05-structure/structure.json": "6bd7f5ef25d7d9dc",
+   "05-structure/materials.json": "c0809b762aee9674",
+   "04-wiring/interface.json": "109a788b509a13e2",
+   "02-plan/plan.json": "4fe60f582e06c79c",
+   "01-need/need.json": "06c2f6f28e5a80d8"
+  },
+  "rules": 2,
+  "at": "2026-12-09 22:04:37"
+ }
+}

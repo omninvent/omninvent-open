@@ -1,0 +1,183 @@
+{
+ "similar": [
+  {
+   "name": "Divoom Tiivoo-2 歌词音箱",
+   "how": "成品蓝牙音箱，正面像素屏滚动歌词。歌词靠手机上的 Divoom App 推过去，不是音箱自己查。",
+   "price": "约 89.99–99.99 美元（Divoom 官网，国外价，没查到国内价）",
+   "url": "https://divoom.com/products/divoom-tiivoo-2-photo-album-lyrics-speaker"
+  },
+  {
+   "name": "esp32-xiaofeng 开源蓝牙歌词音箱",
+   "how": "一颗乐鑫 ESP32-S31 芯片加 800×480 触摸屏，经典蓝牙收歌，屏上显示封面和最多 5 行滚动歌词。歌词从哪来、怎么对时间，页面没写。说明里写了 8MB 外挂内存是必须的。",
+   "price": "开源。作者说用淘宝乐鑫官方开发板加两个喇叭，没写价格（unknown）",
+   "url": "https://github.com/han0519/esp32-xiaofeng"
+  },
+  {
+   "name": "京东在售的透明悬浮歌词蓝牙音箱",
+   "how": "10.4 寸屏，透明外观，蓝牙放歌显示歌词。怎么拿到歌词没查到。",
+   "price": "unknown（搜索结果里没有价格）",
+   "url": "https://www.jd.com/tupian/65260923a43d9bedb24.html"
+  }
+ ],
+ "hard_part": {
+  "question": "歌词要“唱到哪句走到哪句”：谁来收歌、谁去网上查歌词、谁来驱动屏幕？",
+  "options": [
+   {
+    "name": "一颗经典 ESP32 全包（配 2 寸屏）",
+    "pros": "最便宜，零件钱约 263 元，刚好进上限；线最少。",
+    "cons": "这颗芯片内存小，要同时跑蓝牙音频、Wi-Fi、加密联网、屏幕和中文字库，很紧。蓝牙和 Wi-Fi 共用一根天线，查歌词那几秒可能卡音。屏只有 2 寸，一屏四五行字。调试风险最大。"
+   },
+   {
+    "name": "两块板分工：经典 ESP32 管声音，ESP32-S3 屏幕一体板管歌词和灯",
+    "pros": "各干各的，不抢内存也不抢天线。屏幕板自带 3.5 寸触摸屏和 8MB 外挂内存，中文字库和滚动动画都放得下。两块板之间一根串口线传歌名和进度。最稳。",
+    "cons": "贵，零件钱约 319 元，超上限 53 元。两块板各写一套程序。"
+   },
+   {
+    "name": "一颗带外挂内存的经典 ESP32（WROVER）加外接屏",
+    "pros": "一颗芯片，内存比方案一多很多，可能比方案二便宜。",
+    "cons": "天线还是共用，卡音风险还在。国内免登录页面上没看到它的价格（unknown），没法算钱。"
+   }
+  ],
+  "chosen": "两块板分工：经典 ESP32 管声音，ESP32-S3 屏幕一体板管歌词和灯"
+ },
+ "lyric_sync": "歌名、歌手和播放进度从蓝牙的遥控协议（AVRCP）里读。歌词去网上查带时间的版本（LRC 格式，每句前标着第几秒唱）。手机发进度就按进度走；不发就从切歌那一刻自己计时，暂停时跟着停。歌词网站初选 LRCLIB（免费、带时间），中文歌收得全不全没验证。",
+ "route": "A",
+ "route_reason": "把最占地方的几样摆一起：屏幕板约 92×61 毫米（参考同尺寸的 3.5 寸屏模块；一体板自己的尺寸页面只有图，unknown），两节 18650 各 18×18×65，喇叭 70×30×16，最长的一边不到 100 毫米。盒子上限 200×120×150，空间很宽，开发板加模块装得下，不用画电路板。两块开发板和功放的尺寸库里是 unknown，第 3 步要拿厂家图纸再核。",
+ "parts": [
+  {
+   "id": "esp32_wroom32_devkit",
+   "name": "经典 ESP32 开发板（带经典蓝牙）",
+   "model": "斑梨 ESP32-WROOM-32-Development-Board (ESP-32S)",
+   "qty": 1,
+   "price_cny": 30,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "library",
+   "url": "https://www.spotpear.cn/index/product/detail/id/792.html",
+   "role": "蓝牙那一头：接收手机的歌（经典蓝牙音频），读歌名、歌手和播放进度，把声音送给功放"
+  },
+  {
+   "id": "jc3248w535",
+   "name": "带 3.5 寸触摸屏的 ESP32-S3 一体板",
+   "model": "Guition JC3248W535 (ESP32-S3, 480x320 电容触摸, 16M Flash 8M PSRAM)",
+   "qty": 1,
+   "price_cny": 109,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "library",
+   "url": "https://www.spotpear.cn/shop/ESP32-S3-3.5-inch-LCD-Captive-TouchScreen-Display-480x320-Tablet-MP3-Video-Weather-Clock.html",
+   "role": "屏幕那一头：3.5 寸触摸屏和第二颗芯片在一块板上。连 Wi-Fi 查歌词、滚动显示、点屏幕开关灯、控制彩灯"
+  },
+  {
+   "id": "max98357a",
+   "name": "数字功放小板（I2S 进，直接推喇叭）",
+   "model": "DFRobot MAX98357 I2S功放模块 (MAX98357A)",
+   "qty": 1,
+   "price_cny": 30,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "library",
+   "url": "https://www.dfrobot.com.cn/goods-3573.html",
+   "role": "功放：把数字声音变成能推喇叭的电"
+  },
+  {
+   "id": "speaker_8ohm_3w",
+   "name": "8Ω 3W 长条喇叭",
+   "model": "DFRobot 无源音箱小喇叭 8Ω3W",
+   "qty": 1,
+   "price_cny": 15,
+   "dims_mm": [
+    70,
+    30,
+    16
+   ],
+   "dims_source": "library",
+   "url": "https://www.dfrobot.com.cn/goods-1311.html",
+   "role": "喇叭"
+  },
+  {
+   "id": "cell_18650",
+   "name": "18650 锂电池",
+   "model": "DFRobot 18650可充电式锂电池 3.7V 2500mAh",
+   "qty": 2,
+   "price_cny": 30,
+   "dims_mm": [
+    18,
+    18,
+    65
+   ],
+   "dims_source": "library",
+   "url": "https://www.dfrobot.com.cn/goods-2845.html",
+   "role": "电池：两节并联，约 5000mAh"
+  },
+  {
+   "id": "charge_boost_5v2a",
+   "name": "充电+升压到 5V 一体小板（充电宝方案）",
+   "model": "DFRobot DC-DC 充放电一体模块 5V2A",
+   "qty": 1,
+   "price_cny": 20,
+   "dims_mm": [
+    25,
+    16,
+    null
+   ],
+   "dims_source": "library",
+   "url": "https://www.dfrobot.com.cn/goods-3616.html",
+   "role": "USB-C 充电、电池保护、升到 5V 给全机供电"
+  },
+  {
+   "id": "ws2812_ring12",
+   "name": "12 颗彩灯圆环",
+   "model": "DFRobot WS2812-12 RGB LED Ring",
+   "qty": 1,
+   "price_cny": 35,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "library",
+   "url": "https://www.dfrobot.com.cn/goods-3470.html",
+   "role": "氛围灯：12 颗彩灯一圈，跟着音乐变"
+  },
+  {
+   "id": "misc",
+   "name": "辅料",
+   "model": "两个单节 18650 电池座、电源拨动开关、杜邦线和排线、螺丝铜柱、热缩管",
+   "qty": 1,
+   "price_cny": 20,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "unknown",
+   "url": "https://so.szlcsc.com/global.html?k=18650%E7%94%B5%E6%B1%A0%E5%BA%A7",
+   "role": "估的，没逐个查价。依据：这些小件国内零售多为几毛到几元一个，按 20 元一包估。单节电池座库里没有免登录价格，也算在这里。链接是立创商城搜“18650电池座”的结果页，不是某一个具体商品；其余小件在同一网站按名字搜即可。"
+  }
+ ],
+ "bom_total_cny": 319,
+ "bom_note": "外壳（透明亚克力切割和粘接）的钱没算在里面，价格 unknown，做外壳那一步再算，算上只会更超。库里都是品牌店零售价，不含运费。",
+ "within_cap": false,
+ "over_cap_options": [
+  "换成方案一（一颗 ESP32 + 2 寸屏）：零件钱约 263 元，进上限。代价是屏变小，一屏只放四五行；芯片内存很紧，查歌词时可能卡音，样机调不通的风险最大。",
+  "电池从两节减到一节：省 30 元，到 289 元，还是超。代价是续航大约砍一半，粗估只剩 3 小时左右（第 3 步细算）。",
+  "把品牌店零件换成淘宝无牌模块：同样的板子常便宜不少，可能降到上限内。代价是质量参差、资料少，价格尺寸要逐个重查，这一步没查到免登录能看的价格。也可以把功放换成 8.5 元的模拟功放，省 21.5 元，但音质明显变差。"
+ ],
+ "verdict": "有条件能做",
+ "conditions": [
+  "零件钱约 319 元，超上限 266 元，要用户决定接受超出还是砍东西。",
+  "歌词能不能一句一句对上，要看手机音乐 App 有没有通过蓝牙发播放进度；不发就靠盒子自己计时，拖进度条后会对不上。",
+  "中文歌词网上能不能查到，要样机实测；冷门歌、纯音乐不保证。",
+  "6 小时续航按两节 18650 粗估，第 3 步算电时要确认。"
+ ]
+}

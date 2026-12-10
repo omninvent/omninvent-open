@@ -1,0 +1,15 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"C1","1000uF 6.3V+ 灯环稳压","CP_Elec_10x12.5",66.000000,-13.000000,90.000000,top
+"C2","100nF U1 电源脚","C_0805_2012Metric",47.500000,-12.700000,0.000000,top
+"C3","100nF FireBeetle VCC 脚","C_0805_2012Metric",24.000000,-9.500000,0.000000,top
+"C4","100uF 10V 电源入口","CP_Elec_6.3x7.7",64.500000,-27.500000,90.000000,top
+"J1","FireBeetle 左排 18 脚（RST 端靠 USB）","PinSocket_1x18_P2.54mm_Vertical",13.000000,-27.860000,90.000000,top
+"J2","FireBeetle 右排 14 脚（VCC 端靠 USB）","PinSocket_1x14_P2.54mm_Vertical",23.160000,-5.000000,90.000000,top
+"J3","按键 XH-2","JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal",24.500000,-36.300000,0.000000,top
+"J4","屏幕板 XH-4","JST_XH_S4B-XH-A_1x04_P2.50mm_Horizontal",10.500000,-36.300000,0.000000,top
+"J5","灯环 XH-3","JST_XH_S3B-XH-A_1x03_P2.50mm_Horizontal",36.000000,-36.300000,0.000000,top
+"J6","5V 电源进 XH-2（来自电源开关）","JST_XH_S2B-XH-A_1x02_P2.50mm_Horizontal",76.300000,-15.000000,90.000000,top
+"J7","功放 XH-5","JST_XH_S5B-XH-A_1x05_P2.50mm_Horizontal",76.300000,-39.000000,90.000000,top
+"R1","330R 灯环数据串联","R_0805_2012Metric",32.000000,-20.000000,0.000000,top
+"TP1","测试排针 2x6","PinHeader_2x06_P2.54mm_Vertical",50.000000,-41.500000,90.000000,top
+"U1","74AHCT125 电平转换","SOIC-14_3.9x8.7mm_P1.27mm",40.000000,-16.500000,0.000000,top

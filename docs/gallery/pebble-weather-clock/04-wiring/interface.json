@@ -1,0 +1,229 @@
+{
+  "mcu": {
+    "part_id": "esp32_c3_zero",
+    "model": "Waveshare ESP32-C3-Zero (ESP32-C3FH4)"
+  },
+  "pins": [
+    {
+      "gpio": 4,
+      "dir": "out",
+      "to_part": "lcd_154_st7789",
+      "to_pin": "CLK",
+      "signal": "SPI clock",
+      "note": "Screen data clock."
+    },
+    {
+      "gpio": 6,
+      "dir": "out",
+      "to_part": "lcd_154_st7789",
+      "to_pin": "DIN",
+      "signal": "SPI data (MOSI)",
+      "note": "Picture data to the screen. The screen never talks back, so no MISO wire."
+    },
+    {
+      "gpio": 7,
+      "dir": "out",
+      "to_part": "lcd_154_st7789",
+      "to_pin": "CS",
+      "signal": "Screen select",
+      "note": "Low = the screen listens."
+    },
+    {
+      "gpio": 5,
+      "dir": "out",
+      "to_part": "lcd_154_st7789",
+      "to_pin": "DC",
+      "signal": "Data / command",
+      "note": "Tells the screen if the next bytes are pixels or a command. GPIO5 is the C3's only ADC2 pin; fine here because it is used as a plain digital output."
+    },
+    {
+      "gpio": 3,
+      "dir": "out",
+      "to_part": "lcd_154_st7789",
+      "to_pin": "RST",
+      "signal": "Screen reset",
+      "note": "Lets the software restart the screen."
+    },
+    {
+      "gpio": 1,
+      "dir": "out",
+      "to_part": "lcd_154_st7789",
+      "to_pin": "BL",
+      "signal": "Backlight dimming (PWM)",
+      "note": "Lets the software dim the screen at night and saves power."
+    },
+    {
+      "gpio": 0,
+      "dir": "out",
+      "to_part": "ws2812_ring12",
+      "to_pin": "DIN",
+      "signal": "LED ring data",
+      "note": "One wire carries color for all 12 LEDs. Goes through a 330 ohm resistor (see extras)."
+    }
+  ],
+  "wires": [
+    {
+      "from": "esp32_c3_zero.3V3",
+      "to": "lcd_154_st7789.VCC",
+      "color": "orange",
+      "length_mm": 80,
+      "voltage": "3.3 V"
+    },
+    {
+      "from": "esp32_c3_zero.GND",
+      "to": "lcd_154_st7789.GND",
+      "color": "black",
+      "length_mm": 80,
+      "voltage": "0 V"
+    },
+    {
+      "from": "esp32_c3_zero.GPIO4",
+      "to": "lcd_154_st7789.CLK",
+      "color": "yellow",
+      "length_mm": 80,
+      "voltage": "3.3 V logic"
+    },
+    {
+      "from": "esp32_c3_zero.GPIO6",
+      "to": "lcd_154_st7789.DIN",
+      "color": "blue",
+      "length_mm": 80,
+      "voltage": "3.3 V logic"
+    },
+    {
+      "from": "esp32_c3_zero.GPIO7",
+      "to": "lcd_154_st7789.CS",
+      "color": "green",
+      "length_mm": 80,
+      "voltage": "3.3 V logic"
+    },
+    {
+      "from": "esp32_c3_zero.GPIO5",
+      "to": "lcd_154_st7789.DC",
+      "color": "white",
+      "length_mm": 80,
+      "voltage": "3.3 V logic"
+    },
+    {
+      "from": "esp32_c3_zero.GPIO3",
+      "to": "lcd_154_st7789.RST",
+      "color": "gray",
+      "length_mm": 80,
+      "voltage": "3.3 V logic"
+    },
+    {
+      "from": "esp32_c3_zero.GPIO1",
+      "to": "lcd_154_st7789.BL",
+      "color": "purple",
+      "length_mm": 80,
+      "voltage": "3.3 V logic"
+    },
+    {
+      "from": "esp32_c3_zero.5V",
+      "to": "diode_1n4007.A",
+      "color": "red",
+      "length_mm": 60,
+      "voltage": "5 V"
+    },
+    {
+      "from": "diode_1n4007.K",
+      "to": "ws2812_ring12.VCC",
+      "color": "red",
+      "length_mm": 40,
+      "voltage": "about 4.2 V"
+    },
+    {
+      "from": "esp32_c3_zero.GND",
+      "to": "ws2812_ring12.GND",
+      "color": "black",
+      "length_mm": 100,
+      "voltage": "0 V"
+    },
+    {
+      "from": "esp32_c3_zero.GPIO0",
+      "to": "res_330.1",
+      "color": "brown",
+      "length_mm": 60,
+      "voltage": "3.3 V logic"
+    },
+    {
+      "from": "res_330.2",
+      "to": "ws2812_ring12.DIN",
+      "color": "brown",
+      "length_mm": 40,
+      "voltage": "3.3 V logic"
+    },
+    {
+      "from": "cap_100uf.+",
+      "to": "ws2812_ring12.VCC",
+      "color": "red",
+      "length_mm": 10,
+      "voltage": "about 4.2 V"
+    },
+    {
+      "from": "cap_100uf.-",
+      "to": "ws2812_ring12.GND",
+      "color": "black",
+      "length_mm": 10,
+      "voltage": "0 V"
+    }
+  ],
+  "extras": [
+    {
+      "what": "1N4007 diode in the LED ring's 5 V wire (part id diode_1n4007). Price unknown, not in our parts library; usually sold in bags for a few yuan.",
+      "why": "The ring runs on 5 V but gets its data signal at 3.3 V. LED chips of this type want the data signal at 70% of their supply (3.5 V at 5 V), so 3.3 V is on the edge and can cause random flicker. The diode drops the ring's supply to about 4.2 V, so 3.3 V is enough again. Cheaper and easier to solder than a level-shifter chip."
+    },
+    {
+      "what": "330 ohm resistor in series with the ring's data wire (part id res_330). Price unknown, not in our parts library.",
+      "why": "Protects the first LED's input and stops ringing on the data wire. Standard practice for this LED type."
+    },
+    {
+      "what": "100 uF, 10 V capacitor across the ring's power pins (part id cap_100uf). Price unknown, not in our parts library.",
+      "why": "Smooths the sudden current jumps when the LEDs switch on. The ring may already have small capacitors on board; we could not check."
+    },
+    {
+      "what": "No pull-up resistors needed.",
+      "why": "No buttons or inputs. Every used pin is an output."
+    }
+  ],
+  "power": {
+    "items": [
+      {
+        "part_id": "esp32_c3_zero",
+        "avg_ma": 50,
+        "peak_ma": 335,
+        "source": "Peak 335 mA: Espressif ESP32-C3 datasheet v2.5, Table 5-7 (Wi-Fi sending, 802.11b at 21 dBm, measured at 3.3 V). Average 50 mA is our estimate: datasheet says 28 mA with the CPU running and Wi-Fi asleep (Table 5-8), plus short Wi-Fi wake-ups to stay connected and fetch weather. Board extras (power LED, regulator loss) unknown. Measure on the real board."
+      },
+      {
+        "part_id": "lcd_154_st7789",
+        "avg_ma": 30,
+        "peak_ma": 40,
+        "source": "Estimate only. Waveshare's page with the screen's current could not be read. A single small backlight LED is usually 20-40 mA. Measure on the real board."
+      },
+      {
+        "part_id": "ws2812_ring12",
+        "avg_ma": 72,
+        "peak_ma": 72,
+        "source": "Estimate. Worst case = rain glow on all day. 12 LEDs, blue only, software capped to 25% brightness: 12 x 20 mA x 0.25 = 60 mA, plus about 1 mA per LED chip just for being powered (12 mA). The 20 mA per color and 1 mA idle are typical WS2812-type figures from memory; the DFRobot page leaves max current blank. Uncapped full blue would be about 252 mA."
+      }
+    ],
+    "battery_mah": 0,
+    "runtime_h": null,
+    "required_h": null,
+    "total_avg_ma": 152,
+    "total_peak_ma": 447,
+    "input_voltage_v": 5.0,
+    "total_avg_w": 0.76,
+    "total_peak_w": 2.24,
+    "limit_w": 2.5,
+    "note": "No battery: the clock runs only from USB-C, so there is no runtime to compute. The check that matters is the 2.5 W limit from step 1. All currents are taken at the 5 V input (the board's 3.3 V regulator passes current through about 1:1). Average about 152 mA = 0.76 W. Worst moment about 447 mA = 2.24 W: under the 2.5 W limit and under a 1 A charger, but only if the software caps the ring at 25% brightness. Without the cap the worst moment is about 639 mA = 3.2 W, over the limit. The screen and controller (about 375 mA peak) both feed from the board's own 3.3 V regulator, whose current rating we could not check."
+  },
+  "pin_rules_note": "This board is an ESP32-C3, not the classic ESP32, so the classic rules (GPIO 6-11, 34-39) do not apply. C3 rules used here, from the Espressif ESP32-C3 datasheet v2.5 section 3: GPIO2, GPIO8 and GPIO9 are boot-mode pins, avoided. In-package flash pins are not brought out on this chip. GPIO18/19 are the USB-C data lines (used for programming), avoided. GPIO20/21 are the debug serial port, avoided. GPIO10 is, per Waveshare's board info as we remember it, wired to the board's own tiny RGB LED, avoided; GPIO9 is the BOOT button. We could not open Waveshare's pin page (it blocked us), so check the board's printed pin labels before soldering.",
+  "unverified": [
+    "ESP32-C3-Zero pin labels and which GPIOs reach the edge pads (Waveshare wiki returned 403).",
+    "Screen header labels VCC/GND/DIN/CLK/CS/DC/RST/BL (Waveshare wiki returned 403; these are Waveshare's usual labels).",
+    "LED ring pad labels (DFRobot page not read); we call them VCC, GND, DIN.",
+    "Screen and ring currents (estimates).",
+    "Wire lengths assume the step 3 tilted-stone layout: controller behind the screen, ring at the base."
+  ]
+}

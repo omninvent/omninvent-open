@@ -1,0 +1,113 @@
+{
+  "similar": [
+    {
+      "name": "小智 AI 聊天机器人（开源项目 xiaozhi-esp32）",
+      "how": "ESP32-S3 主控 + 麦克风 + 功放喇叭 + 小屏，连 Wi-Fi 把声音传到网上的大模型服务，再把回答念出来；屏上显示表情。代码公开，支持 100 多种现成开发板，其中就有本方案用的微雪 1.46 寸和 1.85C 圆屏板。",
+      "price": "软件免费；硬件用现成板子，常见一百多元起。默认服务器个人注册可免费用，长期费用以服务方为准。",
+      "url": "https://github.com/78/xiaozhi-esp32"
+    },
+    {
+      "name": "乐鑫 EchoEar 喵伴",
+      "how": "乐鑫官方的 AI 聊天小摆件开发套件：ESP32-S3，1.85 寸圆形触摸屏，麦克风阵列，国内版接豆包大模型，带一个舵机做“脖子”。外形和本产品最像。",
+      "price": "国内零售价没查到；海外分销商 DigiKey 美国站约 39 美元（仅作参考，不代表国内价）。",
+      "url": "https://www.cnx-software.com/2025/09/26/espressif-echoear-esp32-s3-voice-controlled-ai-chatbot-with-circular-touchscreen-and-mic-array/"
+    },
+    {
+      "name": "微雪 ESP32-S3-Touch-LCD-1.85C-BOX 圆屏 AI 音箱盒",
+      "how": "一块 1.85 寸 360×360 圆屏开发板，板上带音频芯片、双麦克风、功放，装进成品小盒子，配 4Ω 5W 喇叭，刷小智固件就能聊天。没有灯环、不是蛋形。",
+      "price": "斑梨商城标价 ¥179.9（页面三个版本共用一个价格，没写清对应哪个版本）。",
+      "url": "https://www.spotpear.cn/shop/ESP32-S3-N16R8-AI-DeepSeek-XiaoZhi-XiaGe-Qwen-DouBao-1.85-inch-Round-LCD.html"
+    }
+  ],
+  "hard_part": {
+    "question": "正面圆屏的表情要流畅好看（用户最看重），同时还得能收音、出声、联网，而且零件钱只有约 234 元。圆屏用哪种方案？",
+    "options": [
+      {
+        "name": "微雪 1.46 寸圆屏一体板（ESP32-S3，412×412，板上带麦克风和功放）",
+        "pros": "一块板解决主控、屏幕、麦克风、功放，几乎不用接线；412×412 像素在这个尺寸里很细腻；屏幕用四线高速接口（QSPI），表情动画容易做流畅；开源聊天固件已有这块板的现成配置；¥138，整机能压在上限内。",
+        "cons": "屏幕显示区约 37 毫米，放在 110 毫米宽的蛋上偏小；板子外形尺寸、功放功率、能不能空出一个脚接灯环，页面文字都没写，到货要量、要查。",
+        "url": "https://www.spotpear.cn/shop/ESP32-S3R8-1.46-inch-Round-LCD-Display-GC9A01-Gyro-QMI8658-Sensor-MIC-Micro-SD-Speaker-LVGL-HMI-Arduino-Python.html",
+        "image": "https://cdn.static.spotpear.cn/uploads/picture/product/esp32/ESP32-S3-LCD-1.46/ESP32-S3-LCD-1.46-01-CN.jpg"
+      },
+      {
+        "name": "微雪 1.85C 寸圆屏一体板（ESP32-S3，360×360，双麦克风，音频编解码，功放）",
+        "pros": "屏幕更大（约 47 毫米），在蛋形正面更显眼；新版双麦克风，几米外收音更好；开源固件有现成配置；官方资料写了板子 55×55 毫米（非 C 版）。",
+        "cons": "¥179.9，比 1.46 贵约 42 元，整机零件钱约 270 元，超过 234 元上限；灯环内径 49 毫米，能不能套在屏外圈要到货量。",
+        "url": "https://www.spotpear.cn/shop/ESP32-S3-N16R8-AI-DeepSeek-XiaoZhi-XiaGe-Qwen-DouBao-1.85-inch-Round-LCD.html",
+        "image": "https://cdn.static.spotpear.cn/uploads/picture/product/esp32/ESP32-S3-Touch-LCD-1.85C/ESP32-S3-Touch-LCD-1.85C-01.jpg"
+      },
+      {
+        "name": "分开买：ESP32-S3 开发板 + 1.54 寸方形彩屏（外壳挖圆孔遮成圆形）+ 功放模块 + 麦克风模块",
+        "pros": "每样都能单独换；零件都在核对过的库里，价格确定。",
+        "cons": "四样加起来约 ¥147，比一体板还贵；方屏遮成圆只剩 240×240 的一部分，四角浪费、表情没有圆屏好看；要接十几根线，样机更容易出接触问题。",
+        "url": "https://www.waveshare.net/shop/1.54inch-LCD-Module.htm",
+        "image": null
+      }
+    ],
+    "chosen": "微雪 1.46 寸圆屏一体板（ESP32-S3，412×412，板上带麦克风和功放）"
+  },
+  "route": "A",
+  "route_reason": "一体圆屏板（1.85 版资料写 55×55 毫米，1.46 版更小但尺寸未写）、灯环外径 70 毫米、最大件喇叭 70×30×16 毫米，不带电池。蛋壳宽深 110、高 150 毫米，减去 3 毫米壁厚后内部约 104 毫米宽：上半部放灯环和屏幕板，下半部横放喇叭，都放得下，不需要画电路板。",
+  "parts": [
+    {
+      "id": "main_board",
+      "name": "1.46 寸圆屏 ESP32-S3 一体开发板（主控+屏幕+麦克风+功放）",
+      "model": "微雪 ESP32-S3-Touch-LCD-1.46（412×412，SPD2010 驱动，PCM5101 音频解码）",
+      "qty": 1,
+      "price_cny": 138,
+      "dims_mm": [null, null, null],
+      "dims_source": "unknown",
+      "url": "https://www.spotpear.cn/shop/ESP32-S3R8-1.46-inch-Round-LCD-Display-GC9A01-Gyro-QMI8658-Sensor-MIC-Micro-SD-Speaker-LVGL-HMI-Arduino-Python.html",
+      "image": "https://cdn.static.spotpear.cn/uploads/picture/product/esp32/ESP32-S3-LCD-1.46/ESP32-S3-LCD-1.46-01-CN.jpg",
+      "role": "大脑和脸：联网聊天、显示表情、收音、推喇叭。页面有 1.46/1.46B/1.46C 三个版本共用 ¥138 一个价，没写清对应哪个；尺寸只在图片里，到货要量。"
+    },
+    {
+      "id": "led_ring",
+      "name": "16 颗灯的彩色灯环",
+      "model": "DFRobot WS2812-16 RGB LED Ring (DFR0888-16)",
+      "qty": 1,
+      "price_cny": 45,
+      "dims_mm": [70, 70, null],
+      "dims_source": "datasheet",
+      "url": "https://www.dfrobot.com.cn/goods-3471.html",
+      "image": "https://ws.dfrobot.com.cn/FkEiUCNLu1Ds5nJNTIKGX_sh3GYc?imageView2/1/w/486/h/486",
+      "role": "围在圆屏外圈，说话时跟着声音大小跳。厂家页写外径 7.0 厘米、内径 4.9 厘米，厚度没写；最大电流 100mA 以内。"
+    },
+    {
+      "id": "speaker",
+      "name": "8Ω 3W 腔体喇叭",
+      "model": "DFRobot 无源音箱小喇叭 8Ω3W",
+      "qty": 1,
+      "price_cny": 15,
+      "dims_mm": [70, 30, 16],
+      "dims_source": "library",
+      "url": "https://www.dfrobot.com.cn/goods-1311.html",
+      "image": "https://ws.dfrobot.com.cn/FqHPt9G12CaCtAWLQto94mDpFZgU?imageView2/1/w/486/h/486",
+      "role": "装在下部织物出声带后面，让客厅几米外能听清。板上功放能出多大功率没写，到货试音量。"
+    },
+    {
+      "id": "misc",
+      "name": "辅料（估）",
+      "model": "硅胶线和杜邦线约 5 元、M2/M2.5 螺丝铜柱约 5 元、喇叭网布或织物约 5 元、灯环前的半透明导光片约 3 元、3D 打印耗材约 150 克按每克约 0.08 元算约 12 元",
+      "qty": 1,
+      "price_cny": 30,
+      "dims_mm": [null, null, null],
+      "dims_source": "unknown",
+      "url": "https://www.dfrobot.com.cn/goods-944.html",
+      "image": "https://ws.dfrobot.com.cn/FoXU5IsX4c6e8MRxdtcEDWN03e5b?imageView2/1/w/486/h/486",
+      "role": "接线、固定、出声带面料、外壳材料。这一行是按常见小批量零售价估的，没有逐项查价；USB-C 线和 5V 充电头按用户家里已有算，没计入。链接是其中杜邦线那一项的商品页（DFRobot 公母头跳线 21cm×30 根，页面价 ¥6.50，比估的 5 元多 1.5 元）；螺丝铜柱、网布、导光片、耗材没有逐项给链接。"
+    }
+  ],
+  "bom_total_cny": 228,
+  "within_cap": true,
+  "over_cap_options": [],
+  "verdict": "有条件能做",
+  "conditions": [
+    "零件钱 228 元，离 234 元上限只差 6 元；辅料是估的，实际买贵一点就会超。",
+    "一体板页面三个版本共用 ¥138 一个价，下单时要确认买到的是带触摸、带麦克风的 ESP32-S3-Touch-LCD-1.46 版本和实际价格。",
+    "一体板要能空出一个引脚接灯环；页面没写清，到货查引脚图。没有空脚的话，灯环的做法要另想。",
+    "板上功放功率没写；如果推 3W 喇叭声音不够大，可能要加一块功放模块（库里 MAX98357A 约 30 元），那样就会超上限。",
+    "联网聊天服务（换角色、性格）的月费不在零件钱里，后面要单独算。",
+    "到货要量：一体板长宽厚、灯环厚度、屏幕玻璃外径（决定灯环能不能套在外面）。"
+  ]
+}

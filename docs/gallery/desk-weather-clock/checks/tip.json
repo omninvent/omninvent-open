@@ -1,0 +1,32 @@
+{
+ "cg_mm": [
+  -0.5,
+  33.9,
+  19.6
+ ],
+ "margin_mm": 19.9,
+ "angle_deg": 45.4,
+ "status": "pass",
+ "excludes": [
+  "display",
+  "mcu",
+  "th_sensor",
+  "foot_fr",
+  "foot_fl",
+  "foot_br",
+  "foot_bl"
+ ],
+ "scope": "把已知重量的零件当作质量均匀的实体算重心；最低处 0.5 毫米以内的点围成的范围当作脚。只算静止放在水平桌面上的情况，不含线的拉力和按按钮的力。不知道重量的零件没有算进去。",
+ "_meta": {
+  "inputs": {
+   "05-structure/assembly.step": "a4f3d4eb69fa9326",
+   "05-structure/structure.json": "6bd7f5ef25d7d9dc",
+   "05-structure/materials.json": "c0809b762aee9674",
+   "04-wiring/interface.json": "109a788b509a13e2",
+   "02-plan/plan.json": "4fe60f582e06c79c",
+   "01-need/need.json": "06c2f6f28e5a80d8"
+  },
+  "rules": 2,
+  "at": "2026-12-09 22:04:37"
+ }
+}

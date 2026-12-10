@@ -1,0 +1,186 @@
+{
+  "similar": [
+    {
+      "name": "Time Timer MOD（60 分钟视觉计时器）",
+      "how": "装电池，转盘定时间，一块红色扇面随时间变小，到点响铃。没有屏幕，也没有灯。",
+      "price": "各渠道差很多：搜索结果里约 19.95 到 54.59 美元，商品页工作台没能打开核实",
+      "url": "https://www.staples.com/product_2659037"
+    },
+    {
+      "name": "时间小方（翻转式番茄定时器）",
+      "how": "一个小方块，翻到哪一面就按那一面的时间倒计时，到点响。没有旋钮和灯圈。",
+      "price": "约 164 元（少数派文章里的参考价，文章较早，现价不确定）",
+      "url": "https://sspai.com/post/84564"
+    },
+    {
+      "name": "Adafruit NeoPixel 番茄钟（开源教程）",
+      "how": "小开发板 + 16 颗彩灯圆环 + 旋钮 + 压电蜂鸣器 + 锂电池，3D 打印外壳；亮着的每颗灯代表 10 分钟，时间到灯逐个熄、蜂鸣器响。和我们最像，但没有屏幕。",
+      "price": "开源，不卖成品；页面没写零件价",
+      "url": "https://learn.adafruit.com/a-neopixel-pomodoro-timer"
+    },
+    {
+      "name": "Focus Wheel（Konrad Wohlfahrt 的个人作品）",
+      "how": "ESP32-C3 + 彩灯圆环 + 旋钮 + 小 OLED 屏 + 蜂鸣器，后来的版本加了电池。零件思路和我们几乎一样。",
+      "price": "unknown（只查到报道，没查到售卖页；有没有开源也没核实）",
+      "url": "https://www.hackster.io/news/konrad-wohlfahrt-redesigns-the-focus-wheel-for-standalone-button-free-operation-b425fcf090e9"
+    }
+  ],
+  "hard_part": {
+    "question": "一圈灯怎么做，才能透过磨砂外壳柔和发光、一格一格熄灭？",
+    "options": [
+      {
+        "name": "现成 12 灯圆环模块，平放在顶盖下面，套住旋钮",
+        "pros": "买来就能用，一根信号线控制；灯距均匀，透过磨砂是一个完整光环；内孔 26 毫米正好让旋钮穿过；不用焊灯珠。",
+        "cons": "35 元，是零件里最贵的之一；只有 12 格，每格 = 设定时间 ÷ 12。",
+        "url": "https://www.dfrobot.com.cn/goods-3470.html",
+        "image": "https://ws.dfrobot.com.cn/FmCCrvi8R8DogIZUVbi-eleyb3Lq?imageView2/1/w/486/h/486"
+      },
+      {
+        "name": "剪一段彩灯灯带，贴在外壳侧壁内侧绕一圈",
+        "pros": "光圈更大，整个侧面一圈都会亮；格数 12 到 16 颗随意。",
+        "cons": "1 米一卷也是 35 元，只用 20 多厘米，其余浪费；灯带首尾接头处不好看；灯离外壳太近，容易看到一个个亮点，要加厚磨砂层。",
+        "url": "https://www.spotpear.cn/index/product/detail/id/1167.html",
+        "image": null
+      },
+      {
+        "name": "12 颗直插 5 毫米可寻址灯珠，自己焊成一圈",
+        "pros": "灯珠本身很便宜，圈多大都行，能省下大部分灯环的钱。",
+        "cons": "要焊几十个点，接错一颗后面全不亮；灯珠朝向难对齐，光不如模块均匀；人民币价格工作台没查到（只看到国外站的美元价）。",
+        "url": "https://www.lcsc.com/product-detail/C190565.html",
+        "image": null
+      }
+    ],
+    "chosen": "现成 12 灯圆环模块，平放在顶盖下面，套住旋钮"
+  },
+  "route": "A",
+  "route_reason": "最大的几样：灯环直径 47 毫米，屏 40.5×37.5 毫米，主控 23.5×18 毫米，喇叭 35×20×3.5 毫米。灯环和旋钮叠在顶部，屏贴正面，主控和喇叭放在后面和底部，放进 90×90×75 毫米还有很多余量，不用画电路板。",
+  "parts": [
+    {
+      "id": "esp32_c3_zero",
+      "name": "ESP32-C3 迷你开发板（主控）",
+      "model": "微雪 ESP32-C3-Zero (ESP32-C3FH4)",
+      "qty": 1,
+      "price_cny": 19.19,
+      "dims_mm": [
+        23.5,
+        18,
+        null
+      ],
+      "dims_source": "library",
+      "url": "https://www.waveshare.net/shop/ESP32-C3-Zero.htm",
+      "image": "https://www.waveshare.net/photo/development-board/ESP32-C3-Zero/ESP32-C3-Zero-1.jpg",
+      "role": "大脑：读旋钮、算时间、点灯、出声。板上自带 USB-C，直接当整机电源口。厚度到货要量。"
+    },
+    {
+      "id": "oled_13_sh1106",
+      "name": "1.3 寸黑白屏",
+      "model": "微雪 1.3inch OLED (B) SH1106 128x64",
+      "qty": 1,
+      "price_cny": 37.37,
+      "dims_mm": [
+        40.5,
+        37.5,
+        null
+      ],
+      "dims_source": "library",
+      "url": "https://www.waveshare.net/shop/1.3inch-OLED-B.htm",
+      "image": "https://www.waveshare.net/photo/LCD/1.3inch-OLED-B/1.3inch-OLED-B-1.jpg",
+      "role": "正面显示剩余分钟，两位大数字。比 0.96 寸大，还便宜 2 元。厚度到货要量。"
+    },
+    {
+      "id": "ws2812_ring12",
+      "name": "12 颗彩灯圆环",
+      "model": "DFRobot WS2812-12 RGB LED Ring",
+      "qty": 1,
+      "price_cny": 35,
+      "dims_mm": [
+        47,
+        47,
+        null
+      ],
+      "dims_source": "library",
+      "url": "https://www.dfrobot.com.cn/goods-3470.html",
+      "image": "https://ws.dfrobot.com.cn/FmCCrvi8R8DogIZUVbi-eleyb3Lq?imageView2/1/w/486/h/486",
+      "role": "一圈灯，套在旋钮外面，贴着磨砂顶盖发光，到时间一颗颗熄。内径 26 毫米，旋钮正好从中间穿过。页面写最大电流不到 100 毫安。厚度到货要量。"
+    },
+    {
+      "id": "ec11_alps",
+      "name": "旋钮编码器（能按下、转起来一格一格有手感）",
+      "model": "ALPS EC11E18244A5（立创编号 C255515）",
+      "qty": 1,
+      "price_cny": 7.36,
+      "dims_mm": [
+        11,
+        null,
+        null
+      ],
+      "dims_source": "datasheet",
+      "url": "https://item.szlcsc.com/249470.html",
+      "image": "https://alimg.szlcsc.com/upload/public/product/source/20230109/F8B52E9CA1706E1EFF40E89E32BF2436.jpg",
+      "role": "顶上旋钮：转一格加减一分钟，按下开始或暂停。原厂件，一圈 36 格，手感比无牌件稳。厂家只写了“11 毫米规格、轴长 20 毫米”，长宽高到货要量。价格是搜索结果里显示的参考价，立创页面的价格要用浏览器才显示，工作台没直接看到。"
+    },
+    {
+      "id": "speaker_8ohm_1w",
+      "name": "8Ω 1W 超薄小喇叭",
+      "model": "DFRobot 超薄侧发声腔体小喇叭 8Ω1W",
+      "qty": 1,
+      "price_cny": 12,
+      "dims_mm": [
+        35,
+        20,
+        3.5
+      ],
+      "dims_source": "library",
+      "url": "https://www.dfrobot.com.cn/goods-3226.html",
+      "image": "https://ws.dfrobot.com.cn/FugSMk7LY9fLfCDavI7KedlcN6Qd?imageView2/1/w/486/h/486",
+      "role": "到点响一声。用一个小三极管推动，放柔和的低音调，比蜂鸣器的“嘀”声柔和。库里记录库存不多。"
+    },
+    {
+      "id": "aux_electronics",
+      "name": "辅料（电子）",
+      "model": "细导线、S8050 三极管、几颗电阻、热缩管、M2 螺丝螺母、4 个硅胶防滑脚垫",
+      "qty": 1,
+      "price_cny": 10,
+      "dims_mm": [
+        null,
+        null,
+        null
+      ],
+      "dims_source": "unknown",
+      "url": "https://www.lcsc.com/product-detail/C2762211.html",
+      "image": "https://assets.lcsc.com/images/lcsc/900x900/20260526_Jingdao-Microelectronics-S8050_C2762211_front.jpg",
+      "role": "估算，没逐项查价：导线约 3 元、三极管和电阻约 1 元、M2 螺丝一小包约 2 元、防滑脚垫约 3 元、热缩管约 1 元。 链接是这一行里的 S8050 三极管（立创商城，SOT-23 封装），其余小件在同类商城或电子市场随手能买，没有逐个给链接。"
+    },
+    {
+      "id": "aux_shell",
+      "name": "辅料（外壳打印料）",
+      "model": "白色或半透明 PLA/PETG 打印料，约 100 克",
+      "qty": 1,
+      "price_cny": 8,
+      "dims_mm": [
+        null,
+        null,
+        null
+      ],
+      "dims_source": "unknown",
+      "url": "https://cn.element14.com/multicomp/mc002554/3d-printer-filament-pla-1-75mm/dp/2845501",
+      "image": null,
+      "role": "磨砂外壳和旋钮帽都用 3D 打印。估算：按一卷 1 公斤约 80 元粗估，没查具体商品页；没有打印机要找打印服务，另外算钱。 链接是一个能用人民币买的 1.75mm PLA 1 公斤商品页（分销商，工作台没能打开核对，价格明显高于网店常见价）；8 元仍是粗估。"
+    }
+  ],
+  "bom_total_cny": 128.92,
+  "within_cap": false,
+  "over_cap_options": [
+    "灯环和屏改买淘宝无牌模块：每样可能便宜十几到二十几元，有机会接近 92 元；但工作台看不到免登录价格，没法核实，质量和尺寸也参差，到货要量。",
+    "灯环改成 12 颗直插灯珠自己焊（上面的做法三）：大约省下 30 元左右的灯环钱，接近上限；代价是要焊几十个点，光圈不如模块均匀，灯珠的人民币价没查到。",
+    "去掉正面的屏，只用灯圈表示剩余时间：省 37 元，约 92 元，刚好压线；但“正面小屏显示剩余分钟”是必需功能，砍了就看不到准确分钟数。",
+    "喇叭换成无源蜂鸣器：只省 6 元左右，单靠它不够；声音更像“嘀”，和“不刺耳”冲突。"
+  ],
+  "verdict": "有条件能做",
+  "conditions": [
+    "零件钱约 128.92 元，超过上限 92 元，要你决定加预算，还是按上面的办法砍。",
+    "主控、屏、灯环的厚度，旋钮编码器的长宽高，厂家资料里没写，到货要量了再画外壳。",
+    "要有 3D 打印机或找打印服务，做磨砂外壳和旋钮帽。",
+    "灯环亮度要在程序里调低，光才柔和，USB 电流也小。"
+  ]
+}

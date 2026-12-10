@@ -1,0 +1,138 @@
+{
+ "similar": [
+  {
+   "name": "GeekMagic SmallTV-Ultra（成品小屏天气钟）",
+   "how": "一个小方盒，正面 1.1 寸彩屏，连 Wi-Fi 显示时间、天气。没有温湿度传感器，测不了屋里的温湿度。",
+   "price": "约 7.77 美元（Notebookcheck 2026-06-04 文章里写的海外网店价，国内价没查到）",
+   "url": "https://www.notebookcheck.net/This-smart-display-with-WiFi-costs-just-8.1315631.0.html"
+  },
+  {
+   "name": "ESPTimeCast（开源）",
+   "how": "Wemos D1 Mini（ESP8266）或 S2 Mini（ESP32）开发板，加一条 8×32 的 LED 点阵屏，显示时间和天气，3D 打印外壳。点阵屏一次只能显示一样东西，要轮播。",
+   "price": "开源自己做，没有标价",
+   "url": "https://github.com/gotnull/ESPTimeCast"
+  },
+  {
+   "name": "ESP32 Weather Clock（Instructables 上的开源教程）",
+   "how": "ESP32 开发板加小彩屏，固件改自 ThingPulse 的开源天气钟，带 3D 打印外壳。",
+   "price": "开源自己做，没有标价",
+   "url": "https://www.instructables.com/Weather-Clock-Arduino-ESP32"
+  }
+ ],
+ "hard_part": {
+  "question": "用什么屏，才能在 116 元零件钱以内，让坐在书桌前的人一眼同时看清时间、天气、室内温度和湿度？",
+  "options": [
+   {
+    "name": "2.0 寸 IPS 彩屏（240×320，ST7789）",
+    "pros": "彩色，天气能用图标；显示区 40.8×30.6 毫米，时间数字能做到一厘米多高；IPS 斜着看也不发灰，适合斜坡外形；53 元。",
+    "cons": "背光一直亮，夜里可能偏亮（软件可以调暗）；显示区不大，四样信息要排紧。",
+    "url": "https://www.spotpear.cn/index/product/detail/id/516.html",
+    "image": "https://cdn.static.spotpear.cn/uploads/picture/product/lcd/lcd/2inch-lcd-module/2inch-lcd-module-01.jpg"
+   },
+   {
+    "name": "1.3 寸黑白 OLED（128×64，SH1106）",
+    "pros": "便宜（37.37 元），黑底白字对比度高。",
+    "cons": "太小，四样信息挤在一起，坐着一眼看不清；分辨率低，天气图标很粗。不满足“屏幕清楚”。",
+    "url": "https://www.waveshare.net/shop/1.3inch-OLED-B.htm",
+    "image": null
+   },
+   {
+    "name": "2.13 寸墨水屏（带驱动板，250×122）",
+    "pros": "像纸一样不发光，好看、安静。",
+    "cons": "78.78 元，加上主控和传感器就超过 116 元上限；刷新慢、会闪一下；没有背光，晚上看不见。",
+    "url": "https://www.waveshare.net/shop/2.13inch-e-Paper-HAT.htm",
+    "image": null
+   }
+  ],
+  "chosen": "2.0 寸 IPS 彩屏（240×320，ST7789）"
+ },
+ "route": "A",
+ "route_reason": "主控板 23.5×18 毫米，屏 58×35 毫米，传感器 22×13.5 毫米，厚度厂家都没写全（到货要量），这类小板一般只有几毫米。三样里最大的一边是 58 毫米，远小于 100×100×60 毫米的外形上限，也不带电池。现成开发板和模块就装得下，不用画电路板。",
+ "parts": [
+  {
+   "id": "mcu",
+   "library_id": "esp32_c3_zero",
+   "name": "ESP32-C3 迷你开发板（主控，连 Wi-Fi）",
+   "model": "微雪 ESP32-C3-Zero (ESP32-C3FH4)",
+   "qty": 1,
+   "price_cny": 19.19,
+   "dims_mm": [
+    23.5,
+    18,
+    null
+   ],
+   "dims_source": "datasheet",
+   "weight_g": null,
+   "weight_source": null,
+   "url": "https://www.waveshare.net/shop/ESP32-C3-Zero.htm",
+   "image": "https://www.waveshare.net/photo/development-board/ESP32-C3-Zero/ESP32-C3-Zero-1.jpg",
+   "role": "连 Wi-Fi 对时、拉天气、读传感器、驱动屏幕。板上自带 USB-C 口，整机就从这个口供电。"
+  },
+  {
+   "id": "display",
+   "library_id": "lcd_20_st7789",
+   "name": "2.0 寸 IPS 彩屏",
+   "model": "2inch LCD Module ST7789 240x320 IPS",
+   "qty": 1,
+   "price_cny": 53,
+   "dims_mm": [
+    58,
+    35,
+    null
+   ],
+   "dims_source": "datasheet",
+   "weight_g": null,
+   "weight_source": null,
+   "url": "https://www.spotpear.cn/index/product/detail/id/516.html",
+   "image": "https://cdn.static.spotpear.cn/uploads/picture/product/lcd/lcd/2inch-lcd-module/2inch-lcd-module-01.jpg",
+   "role": "正面唯一露出来的东西，显示时间、天气、室内温湿度。四个安装孔孔距 53×30 毫米，外壳里做柱子固定。"
+  },
+  {
+   "id": "th_sensor",
+   "name": "温湿度传感器",
+   "model": "DFRobot Fermion: AHT20 温湿度传感器 (SEN0527)",
+   "qty": 1,
+   "price_cny": 35,
+   "dims_mm": [
+    22,
+    13.5,
+    null
+   ],
+   "dims_source": "listing",
+   "weight_g": null,
+   "weight_source": null,
+   "url": "https://www.dfrobot.com.cn/goods-3559.html",
+   "image": "https://ws.dfrobot.com.cn/FjrHAUicoaal0UNkQ2YqgTtwz0D6?imageView2/1/w/486/h/486",
+   "role": "测屋里的温度和湿度（I2C 接口）。库里的 SHT30 要 49 元，换成这个省 14 元。不在零件库里，价格和尺寸是这次从 DFRobot 中文商品页抄的。"
+  },
+  {
+   "id": "misc",
+   "name": "辅料（估）",
+   "model": "连接线约 1 米、M2/M2.5 小螺丝约 8 颗、热缩管、外壳打印料约 60 克 PLA",
+   "qty": 1,
+   "price_cny": 8,
+   "dims_mm": [
+    null,
+    null,
+    null
+   ],
+   "dims_source": "unknown",
+   "weight_g": null,
+   "weight_source": null,
+   "url": "https://so.szlcsc.com/global.html?k=%E6%9D%9C%E9%82%A6%E7%BA%BF",
+   "image": null,
+   "role": "链接是立创商城里搜“杜邦线”的结果页，供买线时用；价格不是从这个页面抄的。估的数，没逐项查价：线和螺丝按散装几元一包估，PLA 按每公斤几十元、外壳约 60 克估。USB-C 线和 5V 充电头用用户手边的，不算在内。"
+  }
+ ],
+ "bom_total_cny": 115.19,
+ "within_cap": true,
+ "over_cap_options": [],
+ "verdict": "有条件能做",
+ "conditions": [
+  "零件钱 115.19 元，离 116 元上限只差 0.81 元，还没算运费。任何一样涨价或辅料估少了就会超。",
+  "主控板的 19.19 元是零件库记的微雪页面价，这次工作台打开页面没看到数字，下单前要再核一次。",
+  "温湿度传感器要和主控、屏幕背光隔开，外壳上给它单独开通风孔。主控工作时会发热，挨在一起测出来的室温会偏高。",
+  "天气用不需要注册钥匙的免费天气接口（比如 Open-Meteo），省得用户自己去注册。",
+  "三样零件的厚度和重量厂家都没写，到货要量，结构那一步才能定外壳高度和整机重量。"
+ ]
+}

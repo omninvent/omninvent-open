@@ -1,0 +1,16 @@
+{
+ "status": "unknown",
+ "scope": "平均耗电全部变成热，从外表面自然散掉，算整机外壳比室温高多少。这是整体的平均值：芯片、稳压器这些局部热点比它高得多，没有算。超过 15 度算偏热。",
+ "_meta": {
+  "inputs": {
+   "05-structure/assembly.step": "a4f3d4eb69fa9326",
+   "05-structure/structure.json": "6bd7f5ef25d7d9dc",
+   "05-structure/materials.json": "c0809b762aee9674",
+   "04-wiring/interface.json": "109a788b509a13e2",
+   "02-plan/plan.json": "4fe60f582e06c79c",
+   "01-need/need.json": "06c2f6f28e5a80d8"
+  },
+  "rules": 2,
+  "at": "2026-12-09 22:04:37"
+ }
+}

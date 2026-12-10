@@ -1,0 +1,126 @@
+{
+ "parts": [
+  {
+   "file": "print_band.stl",
+   "overhang_cm2": 2.6,
+   "size_mm": [
+    101.5,
+    101.5,
+    35.0
+   ],
+   "bed_cm2": 6.6,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 172,
+   "warning": ""
+  },
+  {
+   "file": "print_base.stl",
+   "overhang_cm2": 1.4,
+   "size_mm": [
+    85.0,
+    85.0,
+    50.7
+   ],
+   "bed_cm2": 38.49,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 200,
+   "warning": ""
+  },
+  {
+   "file": "print_button.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    16.8,
+    16.8,
+    5.0
+   ],
+   "bed_cm2": 2.22,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 4,
+   "warning": ""
+  },
+  {
+   "file": "print_button_holder.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    33.0,
+    19.0,
+    1.5
+   ],
+   "bed_cm2": 3.48,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 4,
+   "warning": ""
+  },
+  {
+   "file": "print_face_frame.stl",
+   "overhang_cm2": 0.1,
+   "size_mm": [
+    83.5,
+    83.5,
+    6.2
+   ],
+   "bed_cm2": 40.4,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 61,
+   "warning": ""
+  },
+  {
+   "file": "print_face_panel.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    83.5,
+    83.5,
+    2.0
+   ],
+   "bed_cm2": 41.67,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 51,
+   "warning": ""
+  },
+  {
+   "file": "print_test_fit.stl",
+   "overhang_cm2": 0.3,
+   "size_mm": [
+    56.0,
+    22.0,
+    10.0
+   ],
+   "bed_cm2": 11.96,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 28,
+   "warning": ""
+  },
+  {
+   "file": "print_top_shell.stl",
+   "overhang_cm2": 45.0,
+   "size_mm": [
+    104.0,
+    103.4,
+    94.5
+   ],
+   "bed_cm2": 12.71,
+   "z_min": 0.0,
+   "tippy": false,
+   "sliced": true,
+   "minutes": 258,
+   "warning": ""
+  }
+ ],
+ "total_hours": 13.0,
+ "all_sliced": true
+}

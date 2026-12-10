@@ -1,0 +1,17 @@
+{
+ "booted": true,
+ "selftest_lines": [
+  "[SELFTEST] 开始：歌词光盒 声音板",
+  "[SELFTEST] 主控芯片: OK ESP32-D0WDQ6 版本0，空闲内存 325KB",
+  "[SELFTEST] 屏幕板连接: FAIL 1000ms 内没收到回应（屏幕板没上电、没烧程序，或黄橙两根线接反）",
+  "[SELFTEST] 功放: FAIL 声音数据发不出去，发了 0/1024 字节",
+  "[SELFTEST] 彩灯环: FAIL 模拟器里跳过",
+  "[SELFTEST] 汇总: 通过 1 项，失败 3 项"
+ ],
+ "ok": 1,
+ "fail": 3,
+ "panic": false,
+ "resets": 0,
+ "seconds": 25,
+ "error": null
+}

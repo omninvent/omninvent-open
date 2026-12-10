@@ -1,0 +1,64 @@
+{
+ "1": {
+  "passed": true,
+  "at": "2026-12-10 11:11:21",
+  "rules": 2,
+  "inputs": {
+   "brief.md": "2d711642b726b044"
+  },
+  "outputs": {
+   "01-need/need.json": "2091412fce65e4c2",
+   "01-need/lesson.md": "2d711642b726b044",
+   "01-need/need.md": "2d711642b726b044"
+  }
+ },
+ "2": {
+  "passed": true,
+  "at": "2026-12-10 11:11:21",
+  "rules": 2,
+  "inputs": {
+   "01-need/need.json": "2091412fce65e4c2"
+  },
+  "outputs": {
+   "02-plan/plan.json": "5a93eb2e4641a343",
+   "02-plan/lesson.md": "2d711642b726b044",
+   "02-plan/plan.md": "2d711642b726b044"
+  }
+ },
+ "4": {
+  "passed": true,
+  "at": "2026-12-10 11:11:21",
+  "rules": 2,
+  "inputs": {
+   "01-need/need.json": "2091412fce65e4c2",
+   "02-plan/plan.json": "5a93eb2e4641a343"
+  },
+  "outputs": {
+   "04-wiring/interface.json": "aefe86d17d91a298",
+   "04-wiring/lesson.md": "2d711642b726b044",
+   "04-wiring/wiring.md": "2d711642b726b044"
+  }
+ },
+ "7": {
+  "passed": true,
+  "at": "2026-12-10 11:11:21",
+  "rules": 2,
+  "inputs": {
+   "01-need/need.json": "2091412fce65e4c2",
+   "02-plan/plan.json": "5a93eb2e4641a343",
+   "04-wiring/interface.json": "aefe86d17d91a298",
+   "05-structure/structure.json": null,
+   "05-structure/assembly.step": null,
+   "06-firmware/include/pins.h": null,
+   "06-firmware/src/main.cpp": null
+  },
+  "outputs": {
+   "07-deliver/check.json": "fe1d9af8566b34a7",
+   "07-deliver/bom.csv": "a1c1d57ba86233b2",
+   "07-deliver/assembly.md": "2d711642b726b044",
+   "07-deliver/bringup.md": "238b83bca331bc5c",
+   "07-deliver/lesson.md": "2d711642b726b044",
+   "07-deliver/unverified.md": "2d711642b726b044"
+  }
+ }
+}

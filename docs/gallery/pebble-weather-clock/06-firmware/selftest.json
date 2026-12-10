@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "name": "Controller chip",
+      "how": "Asks the chip what model it is.",
+      "expect": "OK, ESP32-C3. Screen row 1 green."
+    },
+    {
+      "name": "Program memory",
+      "how": "Reads the size of the built-in flash memory.",
+      "expect": "OK, 4 MB. Screen row 2 green."
+    },
+    {
+      "name": "Working memory",
+      "how": "Checks how much RAM is free after start-up.",
+      "expect": "OK, at least 100 KB free. Screen row 3 green."
+    },
+    {
+      "name": "Screen",
+      "how": "Starts the screen and flashes red, green, blue, white. The screen has no wire to answer back, so this line always says OK. You have to look.",
+      "expect": "You see all four colors fill the whole screen, with no dead lines or wrong colors. Then rows start turning green."
+    },
+    {
+      "name": "Screen backlight",
+      "how": "Dims the screen light down and back up.",
+      "expect": "OK, and you see the screen fade dark and come back. Screen row 5 green."
+    },
+    {
+      "name": "LED ring",
+      "how": "Sends red, green, blue, then the rain blue to all 12 lights, half a second each, at the capped brightness. Then the rain blue breathes once (dim, bright, dim over 4 seconds) and the lights turn off.",
+      "expect": "OK, and you see all 12 lights change together, then one slow, smooth blue breath with no flicker. If some stay dark or show the wrong color, check the data wire and the 330 ohm resistor."
+    },
+    {
+      "name": "Wi-Fi radio",
+      "how": "Scans for nearby Wi-Fi networks, waiting at most 10 seconds.",
+      "expect": "OK with at least one network found. FAIL with zero networks usually means you're far from any router, not that the board is broken."
+    },
+    {
+      "name": "Clock logic",
+      "how": "Runs the rain-glow rule, the breathing glow, the time text, and the brightness cap on the chip itself.",
+      "expect": "OK. The same rules are tested on a computer with 8 automatic tests."
+    }
+  ]
+}

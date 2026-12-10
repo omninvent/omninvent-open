@@ -1,0 +1,71 @@
+{
+ "status": "unknown",
+ "conditional": true,
+ "errors": [],
+ "unknowns": [
+  "负载 display 的平均电流不知道。怎么量：到货把屏单独接 3.3 伏，背光全亮、全屏白色，用万用表串在 VCC 线上读电流。",
+  "负载 th_sensor 的平均电流不知道。怎么量：到货把传感器单独接 3.3 伏，万用表打到毫安档串在 VCC 线上，程序每秒读一次时看最大读数。",
+  "负载 th_sensor 的峰值电流不知道。怎么量：到货把传感器单独接 3.3 伏，万用表打到毫安档串在 VCC 线上，程序每秒读一次时看最大读数。",
+  "转换器 ldo 最多能输出多少电流不知道（i_out_max_ma 是 null），带不带得动没法判断",
+  "线性稳压 ldo 的压差（dropout_v）不知道，输入电压够不够没法判断"
+ ],
+ "warnings": [],
+ "structure_errors": [],
+ "rails": [
+  {
+   "id": "5v",
+   "v_nom": 5.0,
+   "from": "usb",
+   "loads": [],
+   "avg_ma": null,
+   "peak_ma": null,
+   "v_min_needed": null,
+   "peak_ms": null
+  },
+  {
+   "id": "3v3",
+   "v_nom": 3.3,
+   "from": "ldo",
+   "loads": [
+    "mcu",
+    "display",
+    "th_sensor"
+   ],
+   "avg_ma": null,
+   "peak_ma": null,
+   "v_min_needed": null,
+   "peak_ms": 10
+  }
+ ],
+ "sources": [
+  {
+   "id": "usb",
+   "kind": "usb",
+   "v_nom": 5.0,
+   "avg_ma": null,
+   "peak_ma": null,
+   "i_max_ma": 500
+  }
+ ],
+ "converters": [
+  {
+   "id": "ldo",
+   "kind": "ldo",
+   "out_avg_ma": null,
+   "out_peak_ma": null,
+   "i_out_max_ma": null
+  }
+ ],
+ "runtime_h": null,
+ "assumptions": [
+  "峰值按同一路上所有零件同时达到各自的最大电流相加，是偏保守的算法"
+ ],
+ "scope": "纸面预算：按接线表里写的电流、电压、效率算。没算启动冲击、线上的压降、温度和电池老化；零件的真实电流要到货后量。通过只说明这些数自己不矛盾，不代表实物可靠。",
+ "_meta": {
+  "inputs": {
+   "04-wiring/interface.json": "109a788b509a13e2"
+  },
+  "rules": 2,
+  "at": "2026-12-09 21:48:27"
+ }
+}

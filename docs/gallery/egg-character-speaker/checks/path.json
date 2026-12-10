@@ -1,0 +1,27 @@
+{
+ "n_parts": 17,
+ "order": [
+  "print_base",
+  "misc_foot_1",
+  "misc_foot_2",
+  "misc_foot_3",
+  "misc_foot_4",
+  "misc_usb_jack",
+  "print_band",
+  "speaker",
+  "print_button_holder",
+  "misc_tact_switch",
+  "print_button",
+  "print_top_shell",
+  "main_board",
+  "main_board_screen",
+  "print_face_frame",
+  "led_ring",
+  "print_face_panel"
+ ],
+ "checks": 35,
+ "blocked": [],
+ "loose": [],
+ "errors": [],
+ "seconds": 33.4
+}

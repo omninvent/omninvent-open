@@ -1,0 +1,26 @@
+{
+  "concepts": [
+    {
+      "id": "a",
+      "name": "Classic Gilt",
+      "size_mm": [240, 49.8, 300],
+      "note": "Old-master frame: dark walnut-look body, gold outer bead and gold edge at the picture, ivory mat, 46 mm wide moulding with a raised ridge and a sunken cove, mitred corners. The screen shows through an 85 x 153 mm mat window; its glass sits 0.4 mm behind the mat, 2 mm below the mat face, like a real matted print. Both sensors hide in the bottom rail's hollow. The distance sensor looks out through a 6 mm hole in the cove, and the light sensor through a 3 mm clear light pipe. Pieces: the frame prints as a top half and a bottom half (each 240 x 150 x 50 mm, fits a 256 mm bed), joined by screws through blocks inside the side rails. The join line is filled, sanded and painted so the front shows no seam. Then come the mat, a board cradle with 4 posts, and a back panel. Print the frame halves back-side down. The rails are hollow and open at the back, with a 35 mm wide opening, so the supports inside pull out and a screwdriver reaches the join screws. The mat and back panel print flat. The cradle is a ring around the screen board. The mat goes in first, then the board in its cradle, then the back panel. The halves can't be swapped: the bottom half has the sensor holes and cable notch, and the top half has the keyhole hanger. The power switch is on the adapter cable and the setup pinhole is on the back panel, so both can be reached with the frame closed. Screws, vents and the label recess are all on the back.",
+      "fits": true
+    },
+    {
+      "id": "b",
+      "name": "Gallery Shadow Box",
+      "size_mm": [240, 46, 300],
+      "note": "Modern box frame like a digital art frame: matte charcoal flat-faced 30 mm moulding with 3 mm rounded outer edges. A thin brass edge lines the picture opening, and the off-white mat sits 20 mm deep, so the portrait looks set back in a shadow box. The rail is too slim for the sensors, so they sit behind the mat below the screen, and their 6 mm and 3 mm holes are in the mat. Pieces and printing are the same as A: two frame halves joined in the side rails, back-side down. The hollow opening is 19 mm wide, which is narrower, so supports are harder to pull out. Then the mat, cradle with posts, and back panel. Same assembly order and the same reachable switch and setup pinhole as A. Risk: only about 4.5 mm is left behind the board for its cable plug if the board turns out to be 15 mm thick. Its thickness is not known yet.",
+      "fits": true
+    },
+    {
+      "id": "c",
+      "name": "Victorian Oval",
+      "size_mm": [240, 49.7, 300],
+      "note": "The farther-out direction: an all-antique-gold sloped moulding, 46 mm wide, with a dark green velvet-look mat and an oval window about 84 x 150 mm. The oval hides the screen's corners, so it reads like an old cameo portrait. The sensors sit in the bottom rail like A, and the pieces, printing, assembly order and reachable controls are the same as A. Trade-off: the oval crops the corners of every clip, so clips must keep the face in the middle.",
+      "fits": true
+    }
+  ],
+  "chosen": "a"
+}

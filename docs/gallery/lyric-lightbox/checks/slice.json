@@ -1,0 +1,66 @@
+{
+ "parts": [
+  {
+   "file": "print_base.stl",
+   "overhang_cm2": 5.5,
+   "size_mm": [
+    116.0,
+    84.0,
+    40.0
+   ],
+   "sliced": true,
+   "minutes": 504,
+   "warning": ""
+  },
+  {
+   "file": "print_deck.stl",
+   "overhang_cm2": 0.2,
+   "size_mm": [
+    111.5,
+    79.5,
+    9.0
+   ],
+   "sliced": true,
+   "minutes": 179,
+   "warning": ""
+  },
+  {
+   "file": "print_frame.stl",
+   "overhang_cm2": 1.3,
+   "size_mm": [
+    104.6,
+    39.0,
+    69.3
+   ],
+   "sliced": true,
+   "minutes": 230,
+   "warning": ""
+  },
+  {
+   "file": "print_ring_mount.stl",
+   "overhang_cm2": 29.5,
+   "size_mm": [
+    62.0,
+    62.0,
+    19.7
+   ],
+   "sliced": true,
+   "minutes": 51,
+   "warning": "It seems object print_ring_mount.stl has floating cantilever. Please re-orient the object or enable support generation."
+  },
+  {
+   "file": "print_top_bar.stl",
+   "overhang_cm2": 0.0,
+   "size_mm": [
+    56.0,
+    25.0,
+    3.0
+   ],
+   "sliced": true,
+   "minutes": 24,
+   "warning": ""
+  }
+ ],
+ "total_hours": 16.5,
+ "all_sliced": true
+}
