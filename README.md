@@ -41,7 +41,7 @@ Then say: "Use the omninvent-starter skill. I want a desk clock that shows the t
 
 Both examples above are in [`starter/examples/`](starter/examples/) with all their output files. The [Starter page](https://omninvent.github.io/omninvent-open/starter/) walks through a session.
 
-Starter is the open, lightweight path. The showcase below was produced by Omninvent's full system — coming soon.
+Starter is the open, lightweight path. The showcase below was produced by Omninvent's full system — coming soon. To hear when it lands, and to get new benchmark results as they come out, watch this repo (Watch → Custom → Releases).
 
 ## Showcase
 

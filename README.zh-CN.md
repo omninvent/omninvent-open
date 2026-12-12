@@ -41,7 +41,7 @@ pip install build123d
 
 上面两个例子都在 [`starter/examples/`](starter/examples/) 里，产出的文件一个不少。[Starter 页面](https://omninvent.github.io/omninvent-open/starter/)里有一次完整的使用过程。
 
-Starter 是公开的轻量版。下面那些作品出自 Omninvent 的完整系统，完整系统很快就来。
+Starter 是公开的轻量版。下面那些作品出自 Omninvent 的完整系统，完整系统很快就来。想在它上线时知道，也想看到新的评测结果，可以关注这个仓库（Watch → Custom → Releases）。
 
 ## 作品
 
