@@ -1,11 +1,56 @@
 {
  "status": "pass",
  "conditional": false,
+ "errors": [],
+ "unknowns": [],
+ "warnings": [],
+ "structure_errors": [],
+ "rails": [
+  {
+   "id": "5v",
+   "v_nom": 5.0,
+   "from": "boost",
+   "loads": [
+    "mcu",
+    "ring"
+   ],
+   "avg_ma": 100,
+   "peak_ma": 500,
+   "v_min_needed": null,
+   "peak_ms": null
+  }
+ ],
+ "sources": [
+  {
+   "id": "bat",
+   "kind": "battery",
+   "v_nom": 3.7,
+   "avg_ma": 159.0,
+   "peak_ma": 891.3,
+   "i_max_ma": 2000,
+   "runtime_h": 5.3
+  }
+ ],
+ "converters": [
+  {
+   "id": "boost",
+   "kind": "boost",
+   "out_avg_ma": 100,
+   "out_peak_ma": 500,
+   "i_out_max_ma": 2000
+  }
+ ],
+ "runtime_h": 5.3,
+ "assumptions": [
+  "电池 bat 的标称容量按 85% 能用出来算；转换器的损耗已经按效率折进电池端的电流里",
+  "峰值按同一路上所有零件同时达到各自的最大电流相加，是偏保守的算法"
+ ],
+ "scope": "纸面预算：按接线表里写的电流、电压、效率算。没算启动冲击、线上的压降、温度和电池老化；零件的真实电流要到货后量。通过只说明这些数自己不矛盾，不代表实物可靠。",
  "_meta": {
   "inputs": {
-   "04-wiring/interface.json": "aaa029fd7d17e476"
+   "04-wiring/interface.json": "809930d0c384e81c"
   },
   "rules": 2,
-  "at": "2026-12-10 11:11:21"
+  "at": "2026-12-15 15:26:40"
  }
 }
