@@ -63,7 +63,7 @@ A case with no prediction counts as "not faulty". A warning does not count as a 
 
 Report both rates, each with its count, overall and for the six dimensions. Always give both. A checker that flags everything scores 100% on catch rate and 100% on false alarms.
 
-State whether you count over the 150 published fault cases or over all 161. The 11 faults listed in `not_yet_expressible.md` have no folder. Counting over 161 treats them as not caught.
+State whether you count over the 160 published fault cases or over all 171. The 11 faults listed in `not_yet_expressible.md` have no folder. Counting over 171 treats them as not caught.
 
 State what the checker is: a program, a model, or a model with tools, and its version.
 

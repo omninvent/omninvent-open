@@ -4,7 +4,7 @@
 <p align="center">从一个想法，到一台完整的智能设备：设计过，仿真过，验证过。</p>
 
 <p align="center">
-<img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-2f8f57?style=flat"> <img alt="Devices: 9" src="https://img.shields.io/badge/Devices-9-1c1a15?style=flat"> <img alt="Benchmark: 199 cases" src="https://img.shields.io/badge/Benchmark-199_cases-1c1a15?style=flat"> <img alt="Faults caught: 129/161" src="https://img.shields.io/badge/Faults_caught-129%2F161-2f8f57?style=flat"> <img alt="Starter: Claude Code | Codex | Cursor" src="https://img.shields.io/badge/Starter-Claude_Code_%7C_Codex_%7C_Cursor-6d675a?style=flat"> <img alt="Languages: EN | 中文" src="https://img.shields.io/badge/Languages-EN_%7C_中文-6d675a?style=flat"> <img alt="PRs: welcome" src="https://img.shields.io/badge/PRs-welcome-2f8f57?style=flat">
+<img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-2f8f57?style=flat"> <img alt="Devices: 9" src="https://img.shields.io/badge/Devices-9-1c1a15?style=flat"> <img alt="Benchmark: 213 cases" src="https://img.shields.io/badge/Benchmark-213_cases-1c1a15?style=flat"> <img alt="Faults caught: 134/171" src="https://img.shields.io/badge/Faults_caught-134%2F171-2f8f57?style=flat"> <img alt="Starter: Claude Code | Codex | Cursor" src="https://img.shields.io/badge/Starter-Claude_Code_%7C_Codex_%7C_Cursor-6d675a?style=flat"> <img alt="Languages: EN | 中文" src="https://img.shields.io/badge/Languages-EN_%7C_中文-6d675a?style=flat"> <img alt="PRs: welcome" src="https://img.shields.io/badge/PRs-welcome-2f8f57?style=flat">
 <!-- after publishing: <img alt="Stars" src="https://img.shields.io/github/stars/OWNER/omninvent-open?style=flat"> -->
 </p>
 
@@ -15,9 +15,9 @@
 
 <p align="center"><a href="README.md">English</a> · <a href="https://omninvent.github.io/omninvent-open/">网站</a> · <a href="https://omninvent.github.io/omninvent-open/starter/">Starter</a> · <a href="https://omninvent.github.io/omninvent-open/report.html">评测报告</a></p>
 
-Omninvent Open 是一个开源的 AI 硬件设计工具包。用一句话描述一台小型智能设备，编程助手就会给出接线、零件清单和能直接打印的外壳。仓库里有一个今天就能用的入门技能，九台从头到尾设计完、文件全部公开的设备，还有一套基准：测 AI 系统能不能在设备做出来之前抓到工程错误。我们自己的检查在 161 个故意埋下的错误里抓到 129 个，在 49 个正确设计里只误拦 1 个。
+Omninvent Open 是一个开源的 AI 硬件设计工具包。用一句话描述一台小型智能设备，编程助手就会给出接线、零件清单和能直接打印的外壳。仓库里有一个今天就能用的入门技能，九台从头到尾设计完、文件全部公开的设备，还有一套基准：测 AI 系统能不能在设备做出来之前抓到工程错误。我们自己的检查在 171 个故意埋下的错误里抓到 134 个，在 53 个正确设计里只误拦 2 个。
 
-> **2026 年 12 月 15 日：我们用基准测了 GPT-6.3 Astra。** 150 个故意埋下的工程错误，它抓到 **135 个**（90%）；49 个我们标为正确的设计，它把 **21 个**判成有错。我们自己的检查：150 个里抓到 129 个，49 个里判错 1 个。[完整结果、每一条回答和原始提示词](benchmark/results/2026-12-15-gpt-6.3-astra-codex/) · [说明页](https://omninvent.github.io/omninvent-open/can-gpt-6-3-astra-catch-hardware-design-mistakes/)
+> **我们用基准测了 GPT-6.3 Astra（2026 年 12 月 15 日）。** 160 个故意埋下的工程错误，它抓到 **143 个**，其中 37 个结构装配类的错全部抓到。53 个标为正确的设计，它把 **17 个**判成有错。我们的确定性检查：160 个里抓到 134 个，53 个里判错 2 个。[每一条回答和原始提示词](benchmark/results/2026-12-15-gpt-6.3-astra-codex/) · [说明页](https://omninvent.github.io/omninvent-open/can-gpt-6-3-astra-catch-hardware-design-mistakes/)
 
 以前做一台硬件产品，要一个团队忙好几个月。我们做了一套系统来干这些工程活。你说想要什么设备，它来定外形、选零件算价钱、接线、算供电、画出能直接打印的外壳、写固件和装配说明。每一步都要先过工程检查，才能往下走。
 
@@ -120,7 +120,7 @@ Starter 是公开的轻量版。下面那些作品出自 Omninvent 的完整系�
 
 **第一个端到端的智能设备 AI 工程基准：从需求到固件。**
 
-| 6 | 20 | 161 | 49 | 199 |
+| 6 | 20 | 171 | 53 | 213 |
 |:-:|:-:|:-:|:-:|:-:|
 | 个打分维度 | 道公开题，另有一组封着没公开 | 个埋下的错 | 个没错的对照 | 个案例文件夹 |
 
@@ -136,16 +136,16 @@ Starter 是公开的轻量版。下面那些作品出自 Omninvent 的完整系�
 
 <p align="center"><img src="docs/assets/bench/coverage.png" alt="覆盖图：一个方块一个案例，按维度分" width="100%"></p>
 
-**成绩表。** “抓到”的分母是 150 个公开的有错案例，“判为有错的对照”的分母是 49 个我们标为正确的设计。基准第 1 版，199 个案例。
+**成绩表。** 基准 1.1 版，213 个案例。“抓到”的分母是 160 个公开的有错案例，“判为有错的对照”的分母是 53 个标为正确的设计。
 
 | 系统 | 日期 | 抓到的错 | 判为有错的对照 |
 |---|---|---|---|
-| GPT-6.3 Astra（Codex 内，中档推理，可用工具） | 2026-12-15 | 135 / 150（90%） | 21 / 49（43%） |
-| Omninvent 验证系统（参考成绩，不在这个仓库里） | 2026-12-10 | 129 / 150（86%） | 1 / 49（2%） |
+| GPT-6.3 Astra（Codex 内，中档推理，可用工具） | 2026-12-15 | 143 / 160（89%） | 17 / 53（32%） |
+| Omninvent 验证系统（确定性检查，不在这个仓库里） | 2026-12-15 | 134 / 160（84%） | 2 / 53（4%） |
 
-Astra 抓到的错比我们多，判为有错的对照也多得多。引用这组数字之前有三点要知道：题目是我们出的，我们的检查是和题目一起做出来的，所以我们这一行有主场优势；我们的检查程序不公开，能复现的只有 Astra 这一行；初步看下来，21 个被它判错的对照里至少有 3 个它说得有道理，因为对照只改了一个环节，设计的其余部分没有跟着改。21 个我们会逐个复核并公布结论。只跑了一遍，中档推理。[每一条回答和原始提示词](benchmark/results/2026-12-15-gpt-6.3-astra-codex/)。
+Astra 抓到的错更多，结构装配类一个没漏。确定性检查很少把没问题的设计打回去。会读的审查员和会量的检查程序，干的是两种活。[每一条回答、原始提示词和这组数字怎么读](benchmark/results/2026-12-15-gpt-6.3-astra-codex/)。[每一条回答和原始提示词](benchmark/results/2026-12-15-gpt-6.3-astra-codex/)。
 
-**参考成绩。** Omninvent 自己的验证系统（不在这个仓库里）在 161 个错里拦住 129 个，在 49 个没错的设计里误拦 1 个。
+**参考成绩。** Omninvent 自己的验证系统（不在这个仓库里）在 171 个错里拦住 134 个，在 53 个没错的设计里误拦 2 个。下面两张图是基准第 1 版的。
 
 <p align="center"><img src="docs/assets/radar.png" alt="分维度的参考成绩" width="70%"></p>
 <p align="center"><img src="docs/assets/bench/families.png" alt="分错误类别的参考成绩" width="100%"></p>
@@ -180,10 +180,10 @@ Omninvent Open 会一步步往前走。现在有的，和接下来要来的：
 
 - [x] 入门技能：接线、零件清单、能打印的外壳、三维预览
 - [x] 九台从头到尾设计完的设备，文件全部公开
-- [x] 基准：210 个设计，161 个埋了错，附参考结果
+- [x] 基准：224 个设计，171 个埋了错，附参考结果
 - [x] GPT-6.3 Astra 在基准上的成绩
 - [ ] 更多 AI 系统在基准上的成绩
-- [ ] 基准里补更多装配用例：配合、间隙、螺丝
+- [x] 基准里补更多装配用例：配合、间隙、螺丝（14 个案例由 [Matthew Edmond](https://github.com/medmond78) 贡献）
 - [ ] 固件：为设备写好程序，在模拟芯片上开机运行
 - [ ] 电源检查：最费电的那一瞬间够不够
 - [ ] 打印检查：每个零件打印前先切片
@@ -196,7 +196,7 @@ Omninvent Open 会一步步往前走。现在有的，和接下来要来的：
 ## 常见问题
 
 **有没有 AI 硬件设计的评测基准？**
-有。这个仓库里的[基准](#基准)测的是：AI 系统能不能在设备做出来之前抓到工程错误。一共 210 个设计，其中 161 个各埋了一个错，比如稳压芯片超载、螺丝比要拧进去的壁还长；另外 49 个看着怪，其实是对的。我们自己的检查抓到 161 个里的 129 个，49 个正确设计里只误拦 1 个。给你自己的系统打分，每个用例写一行就行。
+有。这个仓库里的[基准](#基准)测的是：AI 系统能不能在设备做出来之前抓到工程错误。一共 224 个设计，其中 171 个各埋了一个错，比如稳压芯片超载、螺丝比要拧进去的壁还长；另外 53 个看着怪，其实是对的。我们自己的检查抓到 171 个里的 134 个，53 个正确设计里只误拦 2 个。GPT-6.3 Astra（2026 年 12 月 15 日测）在公开的 160 个里抓到 143 个，把 53 个里的 17 个判成有错。给你自己的系统打分，每个用例写一行就行。
 
 **AI 能给 ESP32 项目出接线图和零件清单吗？**
 能。装上[入门技能](#starter现在就能用)，用一句话描述设备，编程助手会写出接线表和接线图、带数量的零件清单，以及 STEP 和 STL 格式的外壳。[`starter/examples/`](starter/examples/) 里的两个例子就是这样出来的，所有输出文件都在。

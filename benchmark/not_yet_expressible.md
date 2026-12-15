@@ -1,6 +1,6 @@
 # Not yet expressible
 
-Eleven of the 161 seeded faults have no case folder.
+Eleven of the 171 seeded faults have no case folder.
 
 ## The design format has no field for it
 

@@ -4,7 +4,7 @@
 <p align="center">From one idea to a complete intelligent device — designed, simulated, verified.</p>
 
 <p align="center">
-<img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-2f8f57?style=flat"> <img alt="Devices: 9" src="https://img.shields.io/badge/Devices-9-1c1a15?style=flat"> <img alt="Benchmark: 199 cases" src="https://img.shields.io/badge/Benchmark-199_cases-1c1a15?style=flat"> <img alt="Faults caught: 129/161" src="https://img.shields.io/badge/Faults_caught-129%2F161-2f8f57?style=flat"> <img alt="Starter: Claude Code | Codex | Cursor" src="https://img.shields.io/badge/Starter-Claude_Code_%7C_Codex_%7C_Cursor-6d675a?style=flat"> <img alt="Languages: EN | 中文" src="https://img.shields.io/badge/Languages-EN_%7C_中文-6d675a?style=flat"> <img alt="PRs: welcome" src="https://img.shields.io/badge/PRs-welcome-2f8f57?style=flat">
+<img alt="License: Apache-2.0" src="https://img.shields.io/badge/License-Apache--2.0-2f8f57?style=flat"> <img alt="Devices: 9" src="https://img.shields.io/badge/Devices-9-1c1a15?style=flat"> <img alt="Benchmark: 213 cases" src="https://img.shields.io/badge/Benchmark-213_cases-1c1a15?style=flat"> <img alt="Faults caught: 134/171" src="https://img.shields.io/badge/Faults_caught-134%2F171-2f8f57?style=flat"> <img alt="Starter: Claude Code | Codex | Cursor" src="https://img.shields.io/badge/Starter-Claude_Code_%7C_Codex_%7C_Cursor-6d675a?style=flat"> <img alt="Languages: EN | 中文" src="https://img.shields.io/badge/Languages-EN_%7C_中文-6d675a?style=flat"> <img alt="PRs: welcome" src="https://img.shields.io/badge/PRs-welcome-2f8f57?style=flat">
 <!-- after publishing: <img alt="Stars" src="https://img.shields.io/github/stars/OWNER/omninvent-open?style=flat"> -->
 </p>
 
@@ -15,9 +15,9 @@
 
 <p align="center"><a href="README.zh-CN.md">中文</a> · <a href="https://omninvent.github.io/omninvent-open/">Site</a> · <a href="https://omninvent.github.io/omninvent-open/starter/">Starter</a> · <a href="https://omninvent.github.io/omninvent-open/report.html">Evaluation report</a></p>
 
-Omninvent Open is an open-source toolkit for AI hardware design. Describe a small smart device in one sentence, and a coding agent produces the wiring, the parts list and a printable enclosure. It contains a starter skill you can use today, nine devices designed end to end with every file open, and Bench, a benchmark that tests whether an AI system catches engineering mistakes before a device is built. Our own checks catch 129 of the 161 planted faults and wrongly block 1 of 49 sound designs.
+Omninvent Open is an open-source toolkit for AI hardware design. Describe a small smart device in one sentence, and a coding agent produces the wiring, the parts list and a printable enclosure. It contains a starter skill you can use today, nine devices designed end to end with every file open, and Bench, a benchmark that tests whether an AI system catches engineering mistakes before a device is built. Our own checks catch 134 of the 171 planted faults and wrongly block 2 of 53 sound designs.
 
-> **15 December 2026: we ran GPT-6.3 Astra on Bench.** It caught **135 of 150** planted engineering mistakes (90%). It also flagged **21 of the 49** designs our labels mark as correct. Our own checks: 129 of 150, and 1 of 49. [Full result, every answer and the exact prompt](benchmark/results/2026-12-15-gpt-6.3-astra-codex/) · [Write-up](https://omninvent.github.io/omninvent-open/can-gpt-6-3-astra-catch-hardware-design-mistakes/)
+> **We ran GPT-6.3 Astra on Bench (15 December 2026).** It caught **143 of 160** planted engineering mistakes, including all 37 mechanical ones. It also flagged **17 of the 53** designs labelled correct. Our deterministic checks: 134 of 160, and 2 of 53. [Every answer and the exact prompt](benchmark/results/2026-12-15-gpt-6.3-astra-codex/) · [Write-up](https://omninvent.github.io/omninvent-open/can-gpt-6-3-astra-catch-hardware-design-mistakes/)
 
 A hardware product used to need a team and several months. We built a system that does the engineering. You describe the device. It designs the form, picks and prices the parts, wires them, sizes the power, models an enclosure you can print, and writes the firmware and the build guide. Each step has to pass engineering checks before the next one starts.
 
@@ -120,7 +120,7 @@ Each folder has the requirement, the priced parts, three form studies, the wirin
 
 **The first end-to-end benchmark for AI engineering of intelligent devices, from requirement to firmware.**
 
-| 6 | 20 | 161 | 49 | 199 |
+| 6 | 20 | 171 | 53 | 213 |
 |:-:|:-:|:-:|:-:|:-:|
 | scored dimensions | public tasks, plus a sealed held-out set | seeded faults | correct controls | case folders |
 
@@ -136,19 +136,21 @@ It follows a device through every stage of its design and asks one question at e
 
 <p align="center"><img src="docs/assets/bench/coverage.png" alt="Coverage grid: one tile per case, by dimension" width="100%"></p>
 
-**Results.** Caught is out of the 150 published fault cases. Flagged is out of the 49 designs our labels mark as correct. Bench v1, 199 cases.
+**Results.** Bench v1.1, 213 cases. Caught is out of the 160 published fault cases. Flagged is out of the 53 designs labelled correct.
 
 | System | Date | Faults caught | Controls flagged |
 |---|---|---|---|
-| GPT-6.3 Astra, in Codex, medium reasoning, with tools | 2026-12-15 | 135 / 150 (90%) | 21 / 49 (43%) |
-| Omninvent verification stack (reference, not in this repo) | 2026-12-10 | 129 / 150 (86%) | 1 / 49 (2%) |
+| GPT-6.3 Astra, in Codex, medium reasoning, with tools | 2026-12-15 | 143 / 160 (89%) | 17 / 53 (32%) |
+| Omninvent verification stack (deterministic checks, not in this repo) | 2026-12-15 | 134 / 160 (84%) | 2 / 53 (4%) |
 
-Astra finds more of the mistakes than we do. It also flags far more of the controls. Three things to know before quoting this: we wrote the cases and built our checks alongside them, so our row has a home advantage; our checking program is not public, so only the Astra row can be reproduced; and on a first read, Astra's objection to at least three of the 21 flagged controls is fair, because the control changes one stage and the rest of the design no longer matches it. We are reviewing all 21 and will publish the outcome. One run, medium reasoning. [Every answer and the exact prompt](benchmark/results/2026-12-15-gpt-6.3-astra-codex/).
+Astra finds more of the mistakes, and every mechanical one. Deterministic checks rarely send back a sound design. A reviewer that reads and a checker that measures do different jobs. [Every answer, the exact prompt and how to read these numbers](benchmark/results/2026-12-15-gpt-6.3-astra-codex/). [Every answer and the exact prompt](benchmark/results/2026-12-15-gpt-6.3-astra-codex/).
 
-**Reference result.** Omninvent's verification stack, which is not in this repo, catches 129 of the 161 faults and blocks 1 of the 49 correct designs.
+**Reference result.** Omninvent's verification stack, which is not in this repo, catches 134 of the 171 faults and blocks 2 of the 53 correct designs. The two charts below show Bench v1.
 
 <p align="center"><img src="docs/assets/radar.png" alt="Reference result by dimension" width="70%"></p>
 <p align="center"><img src="docs/assets/bench/families.png" alt="Reference result by fault family" width="100%"></p>
+
+**Contributors.** The 14 fit, clearance and screw cases were contributed by [Matthew Edmond](https://github.com/medmond78).
 
 **Submit a result.** Write one line per case, score it, and open an issue with the table.
 
@@ -180,10 +182,10 @@ Omninvent Open grows in steps. What is here today, and what is coming next:
 
 - [x] Starter skill: wiring, parts list, printable enclosure, 3D preview
 - [x] Nine devices designed end to end, every file open
-- [x] Bench: 210 designs, 161 planted mistakes, reference result
+- [x] Bench: 224 designs, 171 planted mistakes, reference result
 - [x] Bench result for GPT-6.3 Astra
 - [ ] Bench results for more AI systems
-- [ ] More assembly cases on Bench: fit, clearance, screws
+- [x] More assembly cases on Bench: fit, clearance, screws (14 cases contributed by [Matthew Edmond](https://github.com/medmond78))
 - [ ] Firmware: written for the device and booted on a simulated chip
 - [ ] Power check at the moment of peak draw
 - [ ] Print check: every part sliced before you print
@@ -196,7 +198,7 @@ Star the repo to follow along, or watch it (Watch → Custom → Releases) to he
 ## Questions
 
 **Is there a benchmark for AI hardware design?**
-Yes. [Bench](#bench), in this repo, tests whether an AI system catches engineering mistakes before a device is built. It has 210 designs. 161 have one planted mistake, such as an overloaded regulator or a screw longer than the wall it goes into. The other 49 are correct designs that look odd. Our own checks catch 129 of the 161 and wrongly block 1 of the 49. Scoring your own system takes one line per case.
+Yes. [Bench](#bench), in this repo, tests whether an AI system catches engineering mistakes before a device is built. It has 224 designs. 171 have one planted mistake, such as an overloaded regulator or a screw longer than the wall it goes into. The other 53 are correct designs that look odd. Our own checks catch 134 of the 171 and block 2 of the 53. GPT-6.3 Astra, tested on 15 December 2026, caught 143 of the 160 published ones and flagged 17 of the 53. Scoring your own system takes one line per case.
 
 **Can AI make the wiring diagram and parts list for an ESP32 project?**
 Yes. Install the [starter skill](#starter-use-it-now) and describe the device in a sentence. The agent writes a wiring table and diagram, a parts list with quantities, and an enclosure in STEP and STL. Both examples in [`starter/examples/`](starter/examples/) came out this way, with every output file included.

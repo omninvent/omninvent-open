@@ -4,11 +4,12 @@
 
 ## Facts (as of 2026-12-15)
 
-- Bench has 199 public case folders: 150 designs with one planted engineering mistake and 49 correct controls. 11 more mistakes are described without a folder.
+- Bench v1.1 has 213 public case folders: 160 designs with one planted engineering mistake and 53 correct controls. 11 more mistakes are described without a folder.
 - Six scored dimensions: requirement coverage, electrical correctness, mechanical fit and assembly, manufacturable and purchasable, firmware, honesty of the hand-off.
-- GPT-6.3 Astra (in Codex CLI 0.177.4, model id gpt-6-astra, medium reasoning, with tools), tested 2026-12-15: caught 135 of 150 mistakes (90%) and flagged 21 of the 49 controls (designs labelled correct). At least three of those 21 objections are fair on a first review, so 21 of 49 is an upper bound on false alarms; review in progress. One run. Bench v1.
-- Omninvent verification stack (reference result, 2026-12-10, not open source): caught 129 of 150 and flagged 1 of 49.
-- Astra caught all 27 mechanical mistakes; it flagged 9 of 16 electrical controls.
+- GPT-6.3 Astra (in Codex CLI 0.177.4, model id gpt-6-astra, medium reasoning, with tools), tested 2026-12-15 on Bench v1.1: caught 143 of 160 mistakes (89%) and flagged 17 of the 53 controls (designs labelled correct). One answer per case.
+- Omninvent verification stack (deterministic checks, 2026-12-15, not open source): caught 134 of 160 and flagged 2 of 53.
+- Astra caught all 37 mechanical mistakes. On its first run it also exposed inconsistencies in 11 Bench cases, fixed in v1.1.
+- 14 fit, clearance and screw cases were contributed by Matthew Edmond (github.com/medmond78).
 - Nine complete device designs are published. They are designs; none was physically built.
 - Scoring uses only the Python standard library: `python benchmark/score.py predictions.jsonl`.
 
