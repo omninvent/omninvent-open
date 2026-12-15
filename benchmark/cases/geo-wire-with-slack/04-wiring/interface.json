@@ -1,1 +1,1 @@
-{"wires": [{"id": "W1", "from": "sensor.VCC", "to": "screen.FPC", "length_mm": 250}], "pins": []}
+{"wires": [{"id": "W1", "from": "board.J1", "to": "sensor.VCC", "length_mm": 60}, {"id": "W2", "from": "board.J2", "to": "screen.FPC", "length_mm": 250, "note": "屏贴在盖子上，线留长，装的时候盖子平放在盒子旁边就能先把线接好，再盖上"}], "pins": []}

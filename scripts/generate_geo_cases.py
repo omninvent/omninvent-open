@@ -235,6 +235,12 @@ def mutate_captured_sensor(s: dict) -> dict:
     return s
 
 
+def mutate_plan_board_width(p: dict) -> dict:
+    """The snug-fit control uses a 55.4 mm wide board: the parts list must say so too."""
+    next(x for x in p["parts"] if x["id"] == "mcu")["dims_mm"][0] = 55.4
+    return p
+
+
 CASES = [
     # --- 10 FAULTS ---
     {
@@ -343,9 +349,10 @@ CASES = [
         "kind": "control",
         "title_en": "Snug board fit with 0.3 mm FDM clearance per side",
         "title_zh": "板子与内壁每侧留 0.3 毫米打印配合间隙，紧凑但能装入",
-        "differs_from_base": ["05-structure/assembly.step"],
+        "differs_from_base": ["02-plan/plan.json", "05-structure/assembly.step"],
         "cad_kwargs": {"board_w": 55.4},
         "struct_mut": mutate_none,
+        "plan_mut": mutate_plan_board_width,
     },
     {
         "id": "geo-lid-lip-clearance",
@@ -397,6 +404,10 @@ def generate_cases() -> None:
             (cdir / "05-structure" / "structure.json").write_text(
                 json.dumps(mut, ensure_ascii=False), encoding="utf-8"
             )
+
+        if "02-plan/plan.json" in diffs:
+            plan = spec["plan_mut"](json.loads((cdir / "02-plan" / "plan.json").read_text(encoding="utf-8")))
+            (cdir / "02-plan" / "plan.json").write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
 
         if any(d in diffs for d in ("05-structure/assembly.step", "05-structure/print_base.stl", "05-structure/print_lid.stl")):
             parts, lid_underside = build_parts(**spec["cad_kwargs"])
@@ -477,6 +488,8 @@ def verify_all_cases() -> None:
             bb = part_map["board"].bounding_box()
             assert abs((bb.max.X - bb.min.X) - 55.4) < 1e-4
             assert abs((28.0 - bb.max.X) - 0.30) < 1e-4
+            plan = json.loads((cdir / "02-plan" / "plan.json").read_text(encoding="utf-8"))
+            assert next(x for x in plan["parts"] if x["id"] == "mcu")["dims_mm"][0] == 55.4
         elif cid == "geo-lid-lip-zero-clearance":
             _, _, _, zb = stl_bbox(cdir / "05-structure" / "print_lid.stl")
             assert abs(zb[1] - 3.5) < 1e-3

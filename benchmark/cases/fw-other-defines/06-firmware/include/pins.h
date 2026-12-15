@@ -1,4 +1,4 @@
 #define PIN_LED_DATA 4
 #define PIN_BUTTON 5
-#define LED_COUNT 24
-#define BRIGHTNESS_MAX 180
+#define LED_COUNT 12
+#define BRIGHTNESS_MAX 40

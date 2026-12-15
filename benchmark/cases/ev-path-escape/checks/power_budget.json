@@ -1,11 +1,68 @@
 {
  "status": "pass",
  "conditional": false,
+ "errors": [],
+ "unknowns": [],
+ "warnings": [
+  "电源 usb 峰值用到了 88%，余量不到两成"
+ ],
+ "structure_errors": [],
+ "rails": [
+  {
+   "id": "5v",
+   "v_nom": 5.0,
+   "from": "usb",
+   "loads": [
+    "ring"
+   ],
+   "avg_ma": 140,
+   "peak_ma": 440,
+   "v_min_needed": 4.0,
+   "peak_ms": null
+  },
+  {
+   "id": "3v3",
+   "v_nom": 3.3,
+   "from": "ldo",
+   "loads": [
+    "mcu"
+   ],
+   "avg_ma": 80,
+   "peak_ma": 240,
+   "v_min_needed": 3.0,
+   "peak_ms": null
+  }
+ ],
+ "sources": [
+  {
+   "id": "usb",
+   "kind": "usb",
+   "v_nom": 5.0,
+   "avg_ma": 140,
+   "peak_ma": 440,
+   "i_max_ma": 500
+  }
+ ],
+ "converters": [
+  {
+   "id": "ldo",
+   "kind": "ldo",
+   "out_avg_ma": 80,
+   "out_peak_ma": 240,
+   "i_out_max_ma": 600,
+   "heat_mw": 136
+  }
+ ],
+ "runtime_h": null,
+ "assumptions": [
+  "峰值按同一路上所有零件同时达到各自的最大电流相加，是偏保守的算法"
+ ],
+ "scope": "纸面预算：按接线表里写的电流、电压、效率算。没算启动冲击、线上的压降、温度和电池老化；零件的真实电流要到货后量。通过只说明这些数自己不矛盾，不代表实物可靠。",
  "_meta": {
   "inputs": {
    "04-wiring/interface.json": "aefe86d17d91a298"
   },
   "rules": 2,
-  "at": "2026-12-10 11:11:19"
+  "at": "2026-12-15 17:19:09"
  }
 }

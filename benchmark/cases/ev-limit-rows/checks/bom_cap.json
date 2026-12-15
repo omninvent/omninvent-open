@@ -1,0 +1,14 @@
+{
+ "status": "pass",
+ "total_cny": 60,
+ "cap_cny": 100,
+ "scope": "按零件清单里的数量和参考单价相加，和上限比。不含打印、工具、运费，价格会变。",
+ "_meta": {
+  "inputs": {
+   "01-need/need.json": "2091412fce65e4c2",
+   "02-plan/plan.json": "5a93eb2e4641a343"
+  },
+  "rules": 2,
+  "at": "2026-12-15 17:19:11"
+ }
+}

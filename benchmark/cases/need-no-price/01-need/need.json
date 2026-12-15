@@ -1,1 +1,1 @@
-{"name": "灯", "audience": "成年人", "must_haves": ["会亮", "能调亮度", "插 USB 用"], "price_cap_cny": null, "bom_cap_cny": 100, "size_limit_mm": [100, 100, 80]}
+{"name": "灯", "audience": "成年人", "must_haves": ["会亮", "能调亮度", "插 USB 用"], "price_cap_cny": null, "bom_cap_cny": 100, "size_limit_mm": [100, 100, 80], "price_note": "用户还没定售价。零件钱上限 100 元是用户直接给的，不是按售价除以 3 算出来的"}

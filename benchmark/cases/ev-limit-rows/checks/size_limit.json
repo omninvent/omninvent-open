@@ -1,0 +1,22 @@
+{
+ "status": "pass",
+ "size_mm": [
+  64,
+  56,
+  32
+ ],
+ "limit_mm": [
+  100,
+  100,
+  80
+ ],
+ "scope": "拿结构那一步写的成品外形尺寸和需求里的上限比。尺寸是模型上的，不是量实物。",
+ "_meta": {
+  "inputs": {
+   "01-need/need.json": "2091412fce65e4c2",
+   "05-structure/structure.json": "94d2b61e3b8a3e6e"
+  },
+  "rules": 2,
+  "at": "2026-12-15 17:19:11"
+ }
+}

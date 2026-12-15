@@ -1,1 +1,1 @@
-{"wires": [{"id": "W1", "from": "board.J1", "to": "misc.按键", "length_mm": 60}], "pins": []}
+{"wires": [{"id": "W1", "from": "board.J1", "to": "misc.VCC", "length_mm": 60}, {"id": "W2", "from": "board.J2", "to": "screen.FPC", "length_mm": 80}], "pins": []}

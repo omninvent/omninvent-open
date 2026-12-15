@@ -6,6 +6,6 @@
  },
  "host_test": {
   "exit_code": 0,
-  "output": "5 test cases: 1 skipped, 4 succeeded"
+  "output": "test/test_core/test_core.cpp:11:test_button_hold_time:IGNORE: The 20 ms button sampling runs on the board's clock (delay); the host has no such clock. Checked by hand at bring-up.\n5 test cases: 1 skipped, 4 succeeded"
  }
 }
