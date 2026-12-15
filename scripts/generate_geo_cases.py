@@ -214,13 +214,16 @@ def mutate_heatset_insert(s: dict) -> dict:
     s["fasteners"] = [
         {"spec": "M2 热熔铜螺母（外径 3.2，长 3）", "qty": 2},
         {
-            "spec": "M2×6 盘头机螺丝（拧进铜螺母）",
+            "spec": "M2×5 盘头机螺丝（拧进铜螺母）",
             "qty": 2,
             "at": [[-20, 0, -7.4], [20, 0, -7.4]],
             "from": [0, 0, 1],
             "after": "board",
         },
     ]
+    for part in s["assembly_order"]:
+        if part.get("held_by") == "两颗 M2 自攻螺丝":
+            part["held_by"] = "两颗 M2 机螺丝，拧进热熔铜螺母"
     return s
 
 
