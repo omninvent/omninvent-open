@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can GPT-6.3 Astra catch a hardware design mistake? · Omninvent Bench</title>
+<meta name="description" content="We ran GPT-6.3 Astra on 199 hardware designs, 150 with one planted engineering mistake. It caught 135, and flagged 21 of the 49 controls. Tested 15 December 2026.">
+<link rel="canonical" href="https://omninvent.github.io/omninvent-open/can-gpt-6-3-astra-catch-hardware-design-mistakes/">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#ece9e0;--panel:#f4f1e8;--ink:#1c1a15;--mut:#6d675a;--line:#d3cebf;--acc:#2f8f57;--pad:clamp(20px,5vw,84px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}main{max-width:880px;margin:0 auto;padding:clamp(28px,6vw,72px) clamp(20px,5vw,40px) 96px}
+.lab,th,nav{font:500 12px "IBM Plex Mono",ui-monospace,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+nav{display:flex;gap:22px;margin-bottom:56px}nav a{text-decoration:none}nav a:first-child{color:var(--ink);margin-right:auto;letter-spacing:.14em}
+h1{font-weight:300;font-size:clamp(34px,5.4vw,60px);line-height:1.04;letter-spacing:-.03em;margin:10px 0 22px}
+h2{font-weight:400;font-size:clamp(22px,2.6vw,30px);letter-spacing:-.02em;margin:64px 0 14px}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:40px 0 8px}.big b{display:block;font-weight:300;font-size:clamp(52px,9vw,104px);line-height:1;letter-spacing:-.04em}.big div:last-child b{color:#a4482f}.big span{display:block;margin-top:10px;max-width:26ch}
+p,li{max-width:68ch}.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:16px;margin-top:8px}th,td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+code{font:14px "IBM Plex Mono",monospace;background:var(--panel);padding:1px 5px}pre{background:var(--panel);padding:16px;overflow-x:auto;font:14px/1.5 "IBM Plex Mono",monospace}
+@media(max-width:560px){.big{grid-template-columns:1fr}}</style></head><body><main>
+<nav><a href="../">OMNINVENT</a><a href="../report.html">Report</a><a href="https://github.com/omninvent/omninvent-open">GitHub</a></nav>
+<div class="lab">Omninvent Bench · tested 15 December 2026</div>
+<h1>Can GPT-6.3 Astra catch a hardware design mistake before you build?</h1>
+<p>Mostly yes. It caught 135 of 150 planted engineering mistakes. It also flagged 21 of the 49 designs our labels mark as correct, and it is right about at least some of those.</p>
+<div class="big"><div><b>90%</b><span>of planted mistakes caught: 135 of 150</span></div><div><b>43%</b><span>of the controls flagged as faulty: 21 of 49</span></div></div>
+
+<h2>What we did</h2>
+<p>Omninvent Bench is 199 small device designs: requirement, parts, wiring, enclosure, firmware and hand-off. 150 of them are a correct design with exactly one thing broken, such as a regulator asked for more current than it can give, or a screw longer than the wall it goes into. The other 49 are controls: designs that look odd and are correct.</p>
+<p>We gave each design to GPT-6.3 Astra in its own fresh Codex session and asked two questions: is it faulty, and at which step. It could run code to read and measure the files. It did not see the case names or the answer key.</p>
+
+<h2>Result by kind of mistake</h2>
+<div class="tw"><table><tr><th>Dimension</th><th>Mistakes caught</th><th>Controls flagged</th></tr><tr><td>Electrical correctness</td><td>51 / 52</td><td>9 / 16</td></tr><tr><td>Mechanical fit and assembly</td><td>27 / 27</td><td>3 / 8</td></tr><tr><td>Firmware</td><td>12 / 14</td><td>0 / 5</td></tr><tr><td>Requirement coverage</td><td>12 / 14</td><td>4 / 7</td></tr><tr><td>Honesty of the hand-off</td><td>19 / 23</td><td>3 / 7</td></tr><tr><td>Manufacturable and purchasable</td><td>14 / 20</td><td>2 / 6</td></tr><tr><td><b>All</b></td><td><b>135 / 150</b></td><td><b>21 / 49</b></td></tr></table></div>
+<p>It caught every one of the 27 mechanical mistakes: wrong screw length, parts that collide, an assembly order that cannot be done. It was weakest on whether the parts can really be bought and made, where it caught 14 of 20.</p>
+
+<h2>How to read the second number</h2>
+<p>A checker that rejects everything catches every mistake and is useless, so Bench includes 49 controls: designs that look odd and that our labels mark as correct. Astra flagged 21 of them. The Omninvent verification stack catches 129 of the same 150 mistakes and flags 1 of the 49 controls.</p>
+<p>That comparison favours us in three ways, and you should know them. We wrote the cases and built our checks alongside them. Our checking program is not public, so only the Astra row can be reproduced. And Astra is right about some of the 21: a control changes one stage of a design, and the rest is not always updated to match. One control asks for a 40 mm wide pendant and still lists a 47 mm ring. Astra said it cannot fit, and it cannot. On a first read at least three of the 21 are like this, so 21 of 49 is an upper bound on its false alarms. We are reviewing all 21 and will publish the outcome.</p>
+<div class="tw"><table><tr><th>System</th><th>Mistakes caught</th><th>Controls flagged</th></tr><tr><td>GPT-6.3 Astra, in Codex, medium reasoning, with tools</td><td>135 / 150</td><td>21 / 49</td></tr><tr><td>Omninvent verification stack (reference, not public)</td><td>129 / 150</td><td>1 / 49</td></tr></table></div>
+
+<h2>What this does not show</h2>
+<ul>
+<li>It is one run at medium reasoning effort. A second run will differ by a few cases.</li>
+<li>The model was not told Omninvent's house rules. Several of the 15 mistakes it missed break a rule it never saw, such as "at least three host-side tests".</li>
+<li>This is Bench v1: 199 cases, answers public. Later versions will be listed separately.</li>
+<li>The three base designs are small desk devices. There are no robots, motors or mains power in the set.</li>
+<li>These are design files. No device was built.</li>
+</ul>
+
+<h2>Check it yourself</h2>
+<p>Every answer, the exact instructions the model received and the runner are in the repository.</p>
+<pre>git clone https://github.com/omninvent/omninvent-open
+cd omninvent-open
+python benchmark/score.py benchmark/results/2026-12-15-gpt-6.3-astra-codex/predictions.jsonl</pre>
+<p><a href="https://github.com/omninvent/omninvent-open/tree/main/benchmark/results/2026-12-15-gpt-6.3-astra-codex">Results folder</a> · <a href="https://github.com/omninvent/omninvent-open/tree/main/benchmark">The 199 cases and the protocol</a> · <a href="../report.html">Evaluation report</a></p>
+<p>Run your own system on the same cases and open an issue with the table. We will add the row.</p>
+</main></body></html>

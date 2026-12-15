@@ -17,6 +17,8 @@
 
 Omninvent Open is an open-source toolkit for AI hardware design. Describe a small smart device in one sentence, and a coding agent produces the wiring, the parts list and a printable enclosure. It contains a starter skill you can use today, nine devices designed end to end with every file open, and Bench, a benchmark that tests whether an AI system catches engineering mistakes before a device is built. Our own checks catch 129 of the 161 planted faults and wrongly block 1 of 49 sound designs.
 
+> **15 December 2026: we ran GPT-6.3 Astra on Bench.** It caught **135 of 150** planted engineering mistakes (90%). It also flagged **21 of the 49** designs our labels mark as correct. Our own checks: 129 of 150, and 1 of 49. [Full result, every answer and the exact prompt](benchmark/results/2026-12-15-gpt-6.3-astra-codex/) · [Write-up](https://omninvent.github.io/omninvent-open/can-gpt-6-3-astra-catch-hardware-design-mistakes/)
+
 A hardware product used to need a team and several months. We built a system that does the engineering. You describe the device. It designs the form, picks and prices the parts, wires them, sizes the power, models an enclosure you can print, and writes the firmware and the build guide. Each step has to pass engineering checks before the next one starts.
 
 ## Starter: use it now
@@ -134,6 +136,15 @@ It follows a device through every stage of its design and asks one question at e
 
 <p align="center"><img src="docs/assets/bench/coverage.png" alt="Coverage grid: one tile per case, by dimension" width="100%"></p>
 
+**Results.** Caught is out of the 150 published fault cases. Flagged is out of the 49 designs our labels mark as correct. Bench v1, 199 cases.
+
+| System | Date | Faults caught | Controls flagged |
+|---|---|---|---|
+| GPT-6.3 Astra, in Codex, medium reasoning, with tools | 2026-12-15 | 135 / 150 (90%) | 21 / 49 (43%) |
+| Omninvent verification stack (reference, not in this repo) | 2026-12-10 | 129 / 150 (86%) | 1 / 49 (2%) |
+
+Astra finds more of the mistakes than we do. It also flags far more of the controls. Three things to know before quoting this: we wrote the cases and built our checks alongside them, so our row has a home advantage; our checking program is not public, so only the Astra row can be reproduced; and on a first read, Astra's objection to at least three of the 21 flagged controls is fair, because the control changes one stage and the rest of the design no longer matches it. We are reviewing all 21 and will publish the outcome. One run, medium reasoning. [Every answer and the exact prompt](benchmark/results/2026-12-15-gpt-6.3-astra-codex/).
+
 **Reference result.** Omninvent's verification stack, which is not in this repo, catches 129 of the 161 faults and blocks 1 of the 49 correct designs.
 
 <p align="center"><img src="docs/assets/radar.png" alt="Reference result by dimension" width="70%"></p>
@@ -170,7 +181,8 @@ Omninvent Open grows in steps. What is here today, and what is coming next:
 - [x] Starter skill: wiring, parts list, printable enclosure, 3D preview
 - [x] Nine devices designed end to end, every file open
 - [x] Bench: 210 designs, 161 planted mistakes, reference result
-- [ ] Bench results for other AI systems
+- [x] Bench result for GPT-6.3 Astra
+- [ ] Bench results for more AI systems
 - [ ] More assembly cases on Bench: fit, clearance, screws
 - [ ] Firmware: written for the device and booted on a simulated chip
 - [ ] Power check at the moment of peak draw

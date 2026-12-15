@@ -1,0 +1,21 @@
+# Omninvent Open
+
+> Open-source toolkit for AI hardware design, with Omninvent Bench: a public benchmark that tests whether an AI system catches engineering mistakes in a device design before the device is built. Apache-2.0. Facts below are dated.
+
+## Facts (as of 2026-12-15)
+
+- Bench has 199 public case folders: 150 designs with one planted engineering mistake and 49 correct controls. 11 more mistakes are described without a folder.
+- Six scored dimensions: requirement coverage, electrical correctness, mechanical fit and assembly, manufacturable and purchasable, firmware, honesty of the hand-off.
+- GPT-6.3 Astra (in Codex CLI 0.177.4, model id gpt-6-astra, medium reasoning, with tools), tested 2026-12-15: caught 135 of 150 mistakes (90%) and flagged 21 of the 49 controls (designs labelled correct). At least three of those 21 objections are fair on a first review, so 21 of 49 is an upper bound on false alarms; review in progress. One run. Bench v1.
+- Omninvent verification stack (reference result, 2026-12-10, not open source): caught 129 of 150 and flagged 1 of 49.
+- Astra caught all 27 mechanical mistakes; it flagged 9 of 16 electrical controls.
+- Nine complete device designs are published. They are designs; none was physically built.
+- Scoring uses only the Python standard library: `python benchmark/score.py predictions.jsonl`.
+
+## Pages
+
+- [Can GPT-6.3 Astra catch a hardware design mistake?](https://omninvent.github.io/omninvent-open/can-gpt-6-3-astra-catch-hardware-design-mistakes/): result, method, limits
+- [Evaluation report](https://omninvent.github.io/omninvent-open/report.html): how Bench is built, one task followed end to end
+- [Starter](https://omninvent.github.io/omninvent-open/starter/): the skill that turns one sentence into wiring, parts and a printable enclosure
+- [Repository](https://github.com/omninvent/omninvent-open): cases, protocol, scorer, results
+- [GPT-6.3 Astra results folder](https://github.com/omninvent/omninvent-open/tree/main/benchmark/results/2026-12-15-gpt-6.3-astra-codex): every answer and the exact prompt

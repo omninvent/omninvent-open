@@ -27,6 +27,15 @@ python score.py example_predictions.jsonl
 
 The script uses only the Python standard library. Replace the example file with your own predictions.
 
+## Results
+
+| System | Date | Faults caught (of 150) | Controls flagged (of 49) | Details |
+|---|---|---|---|---|
+| GPT-6.3 Astra, in Codex, medium reasoning, with tools | 2026-12-15 | 135 | 21 | [results/2026-12-15-gpt-6.3-astra-codex](results/2026-12-15-gpt-6.3-astra-codex/) |
+| Omninvent verification stack (reference) | 2026-12-10 | 129 | 1 | below |
+
+To add a row, run your system, score it, and open an issue with the table and your `predictions.jsonl`.
+
 ## Reference result
 
 Omninvent's verification stack (not included in this repo): **129 of 161 seeded faults caught, 1 false alarm in 49 controls.**
