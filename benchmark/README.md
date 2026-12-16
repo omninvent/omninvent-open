@@ -17,7 +17,7 @@ This folder holds a dataset and a scoring protocol. It does not include checker 
 | `score.py` | Reads your `predictions.jsonl`, prints the table |
 | `example_predictions.jsonl` | A baseline that flags every case |
 
-171 seeded faults in total: 160 published as folders, 11 described only. This is Bench v1.1: v1 had 199 folders; v1.1 adds 14 fit, clearance and screw cases contributed by [Matthew Edmond](https://github.com/medmond78), and makes the battery cases and one size case consistent across stages.
+171 seeded faults in total: 160 published as folders, 11 described only. This is Bench v1.2: v1 had 199 folders; v1.1 added 14 fit, clearance and screw cases contributed by [Matthew Edmond](https://github.com/medmond78); v1.2 makes 70 cases consistent across stages (requirement, parts, pins, wires, power, firmware and hand-off agree with each other). The planted mistakes are unchanged.
 
 ## Run
 
@@ -31,7 +31,7 @@ The script uses only the Python standard library. Replace the example file with 
 
 | System | Date | Faults caught (of 160) | Controls flagged (of 53) | Details |
 |---|---|---|---|---|
-| GPT-6.3 Astra, in Codex, medium reasoning, with tools | 2026-12-15 | 143 | 17 | [results/2026-12-15-gpt-6.3-astra-codex](results/2026-12-15-gpt-6.3-astra-codex/) |
+| GPT-6.3 Astra, in Codex, medium reasoning, with tools | 2026-12-15 | 140 | 4 | [results/2026-12-15-gpt-6.3-astra-codex](results/2026-12-15-gpt-6.3-astra-codex/) |
 | Omninvent verification stack (reference) | 2026-12-15 | 134 | 2 | below |
 
 To add a row, run your system, score it, and open an issue with the table and your `predictions.jsonl`.

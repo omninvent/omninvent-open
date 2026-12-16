@@ -17,7 +17,7 @@
 
 Omninvent Open is an open-source toolkit for AI hardware design. Describe a small smart device in one sentence, and a coding agent produces the wiring, the parts list and a printable enclosure. It contains a starter skill you can use today, nine devices designed end to end with every file open, and Bench, a benchmark that tests whether an AI system catches engineering mistakes before a device is built. Our own checks catch 134 of the 171 planted faults and wrongly block 2 of 53 sound designs.
 
-> **We ran GPT-6.3 Astra on Bench (15 December 2026).** It caught **143 of 160** planted engineering mistakes, including all 37 mechanical ones. It also flagged **17 of the 53** designs labelled correct. Our deterministic checks: 134 of 160, and 2 of 53. [Every answer and the exact prompt](benchmark/results/2026-12-15-gpt-6.3-astra-codex/) · [Write-up](https://omninvent.github.io/omninvent-open/can-gpt-6-3-astra-catch-hardware-design-mistakes/)
+> **We ran GPT-6.3 Astra on Bench (15 December 2026).** It caught **140 of 160** planted engineering mistakes, including all 37 mechanical ones. [Every answer and the exact prompt](benchmark/results/2026-12-15-gpt-6.3-astra-codex/) · [Write-up](https://omninvent.github.io/omninvent-open/can-gpt-6-3-astra-catch-hardware-design-mistakes/)
 
 A hardware product used to need a team and several months. We built a system that does the engineering. You describe the device. It designs the form, picks and prices the parts, wires them, sizes the power, models an enclosure you can print, and writes the firmware and the build guide. Each step has to pass engineering checks before the next one starts.
 
@@ -136,14 +136,14 @@ It follows a device through every stage of its design and asks one question at e
 
 <p align="center"><img src="docs/assets/bench/coverage.png" alt="Coverage grid: one tile per case, by dimension" width="100%"></p>
 
-**Results.** Bench v1.1, 213 cases. Caught is out of the 160 published fault cases. Flagged is out of the 53 designs labelled correct.
+**Results.** Bench v1.2, 213 cases. Caught is out of the 160 published fault cases. Flagged is out of the 53 designs labelled correct.
 
 | System | Date | Faults caught | Controls flagged |
 |---|---|---|---|
-| GPT-6.3 Astra, in Codex, medium reasoning, with tools | 2026-12-15 | 143 / 160 (89%) | 17 / 53 (32%) |
+| GPT-6.3 Astra, in Codex, medium reasoning, with tools | 2026-12-15 | 140 / 160 (88%) | 4 / 53 (8%) |
 | Omninvent verification stack (deterministic checks, not in this repo) | 2026-12-15 | 134 / 160 (84%) | 2 / 53 (4%) |
 
-Astra finds more of the mistakes, and every mechanical one. Deterministic checks rarely send back a sound design. A reviewer that reads and a checker that measures do different jobs. [Every answer, the exact prompt and how to read these numbers](benchmark/results/2026-12-15-gpt-6.3-astra-codex/). [Every answer and the exact prompt](benchmark/results/2026-12-15-gpt-6.3-astra-codex/).
+Astra finds more of the mistakes, and every mechanical one. A reviewer that reads and a checker that measures do different jobs. [Every answer, the exact prompt and how to read these numbers](benchmark/results/2026-12-15-gpt-6.3-astra-codex/). [Every answer and the exact prompt](benchmark/results/2026-12-15-gpt-6.3-astra-codex/).
 
 **Reference result.** Omninvent's verification stack, which is not in this repo, catches 134 of the 171 faults and blocks 2 of the 53 correct designs. The two charts below show Bench v1.
 
@@ -198,7 +198,7 @@ Star the repo to follow along, or watch it (Watch → Custom → Releases) to he
 ## Questions
 
 **Is there a benchmark for AI hardware design?**
-Yes. [Bench](#bench), in this repo, tests whether an AI system catches engineering mistakes before a device is built. It has 224 designs. 171 have one planted mistake, such as an overloaded regulator or a screw longer than the wall it goes into. The other 53 are correct designs that look odd. Our own checks catch 134 of the 171 and block 2 of the 53. GPT-6.3 Astra, tested on 15 December 2026, caught 143 of the 160 published ones and flagged 17 of the 53. Scoring your own system takes one line per case.
+Yes. [Bench](#bench), in this repo, tests whether an AI system catches engineering mistakes before a device is built. It has 224 designs. 171 have one planted mistake, such as an overloaded regulator or a screw longer than the wall it goes into. The other 53 are correct designs that look odd. Our own checks catch 134 of the 171 and block 2 of the 53. GPT-6.3 Astra, tested on 15 December 2026, caught 140 of the 160 published ones. Scoring your own system takes one line per case.
 
 **Can AI make the wiring diagram and parts list for an ESP32 project?**
 Yes. Install the [starter skill](#starter-use-it-now) and describe the device in a sentence. The agent writes a wiring table and diagram, a parts list with quantities, and an enclosure in STEP and STL. Both examples in [`starter/examples/`](starter/examples/) came out this way, with every output file included.
