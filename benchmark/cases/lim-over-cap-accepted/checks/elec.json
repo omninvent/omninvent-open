@@ -1,6 +1,8 @@
 {
- "status": "unknown",
- "errors": [],
+ "status": "fail",
+ "errors": [
+  "PRESENCE：presence 用 5.0 伏供电，它的信号会以 5.0 伏打进主控 3.3 伏的脚，可能烧坏主控。加电平转换或分压，并在这个脚上写 level：{\"how\": \"shifter|divider|open_drain|tolerant\", \"note\": \"怎么做的、依据是什么\"}"
+ ],
  "unknowns": [
   "LED_DATA：主控用 3.3 伏的信号去驱动一个 5.0 伏供电的零件（ring）。它认不认得出高电平要看规格书的门限，到货后量一下；或者加电平转换"
  ],
@@ -15,16 +17,24 @@
    "handled": null
   },
   {
+   "pin": "PRESENCE",
+   "part": "presence",
+   "part_v": 5.0,
+   "io_v": 3.3,
+   "dir": "in",
+   "handled": null
+  },
+  {
    "ldo": "ldo",
-   "heat_mw": 145
+   "heat_mw": 136
   }
  ],
  "scope": "只按接线表里写的供电电压、方向和地址做比较。零件实际的输入门限、能不能耐 5 伏、地址能不能改，要看规格书，程序没有查。稳压器只算了它发多少热，没有算它会升到多少度（那取决于封装和铺铜）。",
  "_meta": {
   "inputs": {
-   "04-wiring/interface.json": "172fb4d189ce7876"
+   "04-wiring/interface.json": "417ad4625fcc6300"
   },
   "rules": 2,
-  "at": "2026-12-15 17:19:11"
+  "at": "2026-12-15 19:00:14"
  }
 }

@@ -1,4 +1,7 @@
 名称,数量
-a,1
-b,1
-c,1
+mcu（X）,1
+ring（Y）,1
+btn（Z）,2
+bat（B）,1
+chg（TP4056 充电保护板（带 DW01））,1
+boost（C）,1

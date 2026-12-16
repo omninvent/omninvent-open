@@ -4,7 +4,7 @@
  "errors": [],
  "unknowns": [],
  "warnings": [
-  "电源 usb 峰值用到了 90%，余量不到两成"
+  "电源 usb 峰值用到了 96%，余量不到两成"
  ],
  "structure_errors": [],
  "rails": [
@@ -13,11 +13,12 @@
    "v_nom": 5.0,
    "from": "usb",
    "loads": [
-    "ring"
+    "ring",
+    "presence"
    ],
-   "avg_ma": 145,
-   "peak_ma": 450,
-   "v_min_needed": 4.0,
+   "avg_ma": 170,
+   "peak_ma": 480,
+   "v_min_needed": 4.5,
    "peak_ms": null
   },
   {
@@ -25,11 +26,10 @@
    "v_nom": 3.3,
    "from": "ldo",
    "loads": [
-    "mcu",
-    "presence"
+    "mcu"
    ],
-   "avg_ma": 85,
-   "peak_ma": 250,
+   "avg_ma": 80,
+   "peak_ma": 240,
    "v_min_needed": 3.0,
    "peak_ms": null
   }
@@ -39,8 +39,8 @@
    "id": "usb",
    "kind": "usb",
    "v_nom": 5.0,
-   "avg_ma": 145,
-   "peak_ma": 450,
+   "avg_ma": 170,
+   "peak_ma": 480,
    "i_max_ma": 500
   }
  ],
@@ -48,10 +48,10 @@
   {
    "id": "ldo",
    "kind": "ldo",
-   "out_avg_ma": 85,
-   "out_peak_ma": 250,
+   "out_avg_ma": 80,
+   "out_peak_ma": 240,
    "i_out_max_ma": 600,
-   "heat_mw": 145
+   "heat_mw": 136
   }
  ],
  "runtime_h": null,
@@ -61,9 +61,9 @@
  "scope": "纸面预算：按接线表里写的电流、电压、效率算。没算启动冲击、线上的压降、温度和电池老化；零件的真实电流要到货后量。通过只说明这些数自己不矛盾，不代表实物可靠。",
  "_meta": {
   "inputs": {
-   "04-wiring/interface.json": "172fb4d189ce7876"
+   "04-wiring/interface.json": "417ad4625fcc6300"
   },
   "rules": 2,
-  "at": "2026-12-15 17:19:11"
+  "at": "2026-12-15 19:00:14"
  }
 }

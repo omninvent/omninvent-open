@@ -1,4 +1,5 @@
 名称,数量
-a,1
-b,1
-c,1
+mcu（X）,1
+ring（Y）,1
+btn（Z）,2
+presence（W）,1

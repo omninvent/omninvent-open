@@ -6,12 +6,12 @@ void tearDown() {}
 
 void test_next_from_0() { TEST_ASSERT_EQUAL(1, next_level(0)); }
 void test_next_wraps_to_dimmest() { TEST_ASSERT_EQUAL(0, next_level(3)); }
-void test_brightness_dimmest() { TEST_ASSERT_EQUAL(45, brightness(0)); }
-void test_brightness_brightest() { TEST_ASSERT_EQUAL(180, brightness(3)); }
+void test_brightness_dimmest() { TEST_ASSERT_EQUAL(15, brightness(0)); }
+void test_brightness_brightest() { TEST_ASSERT_EQUAL(60, brightness(3)); }
 void test_next_from_1() { TEST_ASSERT_EQUAL(2, next_level(1)); }
 void test_next_from_2() { TEST_ASSERT_EQUAL(3, next_level(2)); }
-void test_brightness_level_1() { TEST_ASSERT_EQUAL(90, brightness(1)); }
-void test_brightness_level_2() { TEST_ASSERT_EQUAL(135, brightness(2)); }
+void test_brightness_level_1() { TEST_ASSERT_EQUAL(30, brightness(1)); }
+void test_brightness_level_2() { TEST_ASSERT_EQUAL(45, brightness(2)); }
 void test_brightness_never_off() { for (int i = 0; i < 4; i++) TEST_ASSERT_TRUE(brightness(i) > 0); }
 void test_brightness_fits_a_byte() { for (int i = 0; i < 4; i++) TEST_ASSERT_TRUE(brightness(i) <= 255); }
 void test_brightness_rises_with_level() { for (int i = 0; i < 3; i++) TEST_ASSERT_TRUE(brightness(i + 1) > brightness(i)); }

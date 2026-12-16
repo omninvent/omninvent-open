@@ -1,7 +1,7 @@
 {
  "1": {
   "passed": true,
-  "at": "2026-12-15 17:19:11",
+  "at": "2026-12-15 19:00:15",
   "rules": 2,
   "inputs": {
    "brief.md": "2d711642b726b044"
@@ -14,7 +14,7 @@
  },
  "2": {
   "passed": true,
-  "at": "2026-12-15 17:19:11",
+  "at": "2026-12-15 19:00:15",
   "rules": 2,
   "inputs": {
    "01-need/need.json": "2091412fce65e4c2"
@@ -27,7 +27,7 @@
  },
  "4": {
   "passed": true,
-  "at": "2026-12-15 17:19:11",
+  "at": "2026-12-15 19:00:15",
   "rules": 2,
   "inputs": {
    "01-need/need.json": "2091412fce65e4c2",
@@ -41,7 +41,7 @@
  },
  "7": {
   "passed": true,
-  "at": "2026-12-15 17:19:11",
+  "at": "2026-12-15 19:00:15",
   "rules": 2,
   "inputs": {
    "01-need/need.json": "2091412fce65e4c2",
@@ -54,7 +54,7 @@
   },
   "outputs": {
    "07-deliver/check.json": "fe1d9af8566b34a7",
-   "07-deliver/bom.csv": "a1c1d57ba86233b2",
+   "07-deliver/bom.csv": "21d349dbb8f1d832",
    "07-deliver/assembly.md": "2d711642b726b044",
    "07-deliver/bringup.md": "ba0256c302e0d322",
    "07-deliver/lesson.md": "2d711642b726b044",
